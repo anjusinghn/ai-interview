@@ -82,3 +82,87 @@ export default function EditJobPostingPage() {
     if (!formData.employmentType) newErrors.employmentType = "Employment type is required"
     if (!formData.experienceLevel) newErrors.experienceLevel = "Experience level is required"
     if (!formData.summary.trim()) newErrors.summary = "Summary is required"
+    if (formData.responsibilities.length === 0) newErrors.responsibilities = "At least one responsibility is required"
+    if (formData.requiredSkills.length === 0) newErrors.requiredSkills = "At least one required skill is needed"
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
+  const handleSaveDraft = () => {
+    // Save to localStorage or API
+    console.log("Saving draft:", formData)
+    alert("Draft saved successfully!")
+  }
+
+  const handleUpdate = () => {
+    if (validateForm()) {
+      console.log("Updating job posting:", id, formData)
+      alert("Job posting updated successfully!")
+      router.push("/dashboard/job-postings")
+    } else {
+      // Scroll to first error
+      const firstErrorKey = Object.keys(errors)[0]
+      const element = document.getElementById(firstErrorKey)
+      element?.scrollIntoView({ behavior: "smooth", block: "center" })
+    }
+  }
+
+  const addResponsibility = () => {
+    if (currentResponsibility.trim()) {
+      setFormData({
+        ...formData,
+        responsibilities: [...formData.responsibilities, currentResponsibility.trim()],
+      })
+      setCurrentResponsibility("")
+      if (errors.responsibilities) {
+        setErrors({ ...errors, responsibilities: "" })
+      }
+    }
+  }
+
+  const removeResponsibility = (index: number) => {
+    setFormData({
+      ...formData,
+      responsibilities: formData.responsibilities.filter((_, i) => i !== index),
+    })
+  }
+
+  const addRequiredSkill = () => {
+    if (currentRequiredSkill.trim()) {
+      setFormData({
+        ...formData,
+        requiredSkills: [...formData.requiredSkills, currentRequiredSkill.trim()],
+      })
+      setCurrentRequiredSkill("")
+      if (errors.requiredSkills) {
+        setErrors({ ...errors, requiredSkills: "" })
+      }
+    }
+  }
+
+  const removeRequiredSkill = (index: number) => {
+    setFormData({
+      ...formData,
+      requiredSkills: formData.requiredSkills.filter((_, i) => i !== index),
+    })
+  }
+
+  const addPreferredSkill = () => {
+    if (currentPreferredSkill.trim()) {
+      setFormData({
+        ...formData,
+        preferredSkills: [...formData.preferredSkills, currentPreferredSkill.trim()],
+      })
+      setCurrentPreferredSkill("")
+    }
+  }
+
+  const removePreferredSkill = (index: number) => {
+    setFormData({
+      ...formData,
+      preferredSkills: formData.preferredSkills.filter((_, i) => i !== index),
+    })
+  }
+
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
