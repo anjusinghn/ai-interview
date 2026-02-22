@@ -63,3 +63,68 @@ export function renderMarkdownToHtml(src: string): string {
     tableRows = []
     inTable = false
   }
+
+  const closeAllBlocks = () => {
+    flushParagraph(pbuf)
+    flushList()
+    flushBlockquote()
+    flushTable()
+  }
+
+  while (i < lines.length) {
+    let line = lines[i]
+    const raw = line
+
+    // code fences
+    if (/^```/.test(raw)) {
+      if (!inCode) {
+        closeAllBlocks()
+        inCode = true
+        out.push('<pre><code>')
+      } else {
+        inCode = false
+        out.push('</code></pre>')
+      }
+      i++
+      continue
+    }
+    if (inCode) {
+      out.push(`${escapeHtml(raw)}\n`)
+      i++
+      continue
+    }
+
+    // table row detection: contains at least one pipe with text around
+    if (/[^|]\|[^|]/.test(raw)) {
+      flushParagraph(pbuf)
+      flushList()
+      flushBlockquote()
+      const cells = raw.split('|').map(s => s.trim()).filter((_c, idx, arr) => !(idx === 0 && raw.trimStart().startsWith('|')) && !(idx === arr.length - 1 && raw.trimEnd().endsWith('|')))
+      tableRows.push(cells)
+      inTable = true
+      i++
+      // check next lines; we'll flush when a non-table line appears
+      // so continue loop
+      // if next line not a table, flush below after determining
+      if (i < lines.length && !/[^|]\|[^|]/.test(lines[i])) {
+        flushTable()
+      }
+      continue
+    } else if (inTable) {
+      flushTable()
+    }
+
+    // headings
+    const h = raw.match(/^(#{1,6})\s+(.*)$/)
+    if (h) {
+      closeAllBlocks()
+      const level = Math.min(6, h[1].length)
+      const text = h[2].trim()
+      out.push(`<h${level}>${renderInline(escapeHtml(text))}</h${level}>`)
+      i++
+      continue
+    }
+
+    // blockquote
+    const bq = raw.match(/^>\s+(.*)$/)
+    if (bq) {

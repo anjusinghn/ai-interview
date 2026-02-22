@@ -26,3 +26,30 @@ https://react.dev/link/hydration-mismatch
                         <ul ref={null} data-sidebar="menu" className="flex w-ful...">
                           <NavItem>
                           <NavItem href="/dashboard..." label="Knowledge ..." active={true} badge={undefined} ...>
+                            <_c30 className="my-1">
+                              <li ref={null} data-sidebar="menu-item" className="group/menu...">
+-                               <div
+-                                 data-sidebar="menu-badge"
+-                                 className="absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md ..."
+-                               >
+                          ...
+                  ...
+          ...
+    throwOnHydrationMismatch webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:13311
+    popHydrationState webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:13449
+    completeWork webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:13744
+    runWithFiberInDEV webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1514
+    completeUnitOfWork webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:15256
+    performUnitOfWork webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:15137
+    workLoopConcurrentByScheduler webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:15114
+    renderRootConcurrent webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:15089
+    performWorkOnRoot webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:14410
+    performWorkOnRootViaSchedulerTask webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:16275
+    performWorkUntilDeadline webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/scheduler/cjs/scheduler.development.js:45
+    li unknown:0
+    _c30 webpack-internal:///(app-pages-browser)/./components/ui/sidebar.tsx:533
+    NavItem webpack-internal:///(app-pages-browser)/./app/dashboard/layout.tsx:28
+    DashboardLayout webpack-internal:///(app-pages-browser)/./app/dashboard/layout.tsx:164
+    ClientSegmentRoot webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/client-segment.js:18
+stitched-error.ts:23:20
+
