@@ -66,3 +66,71 @@ export async function POST(req: Request) {
     if (!url || typeof url !== "string") {
       return NextResponse.json({ error: "Missing 'url'" }, { status: 400 });
     }
+
+    const apiKey = process.env.FIRECRAWL_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "FIRECRAWL_API_KEY not set on server" },
+        { status: 500 }
+      );
+    }
+
+    // Use the single-page scrape endpoint for a direct fetch
+    const fcRes = await fetch("https://api.firecrawl.dev/v1/scrape", {
+      method: "POST",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        url,
+        formats: ["markdown"],
+      }),
+    });
+
+    if (!fcRes.ok) {
+      const text = await fcRes.text();
+      return NextResponse.json(
+        { error: `Firecrawl error`, status: fcRes.status, statusText: fcRes.statusText, detail: text },
+        { status: 502 }
+      );
+    }
+
+    const data = await fcRes.json();
+    let docs: FirecrawlDoc[] = []
+    if (Array.isArray(data)) docs = data
+    else if (Array.isArray(data?.documents)) docs = data.documents
+    else if (Array.isArray(data?.data)) docs = data.data
+
+    const first: any = docs[0]
+    const rawUrl = pickFirstString(
+      first?.metadata?.sourceURL,
+      first?.metadata?.sourceUrl,
+      first?.metadata?.url,
+      first?.metadata?.ogUrl,
+      first?.metadata?.canonical,
+      first?.metadata?.finalUrl,
+      first?.url,
+      first?.sourceUrl,
+      first?.pageUrl,
+      first?.href,
+      first?.link,
+      first?.metadata?.links
+    )
+    const page = first
+      ? {
+          title: pickFirstString(first?.metadata?.title, first?.metadata?.ogTitle, first?.title, first?.metadata?.heading) || url,
+          url: normalizeUrl(rawUrl, url),
+          content: cleanMarkdown(pickFirstString(first?.markdown, first?.content, first?.text, first?.data?.markdown) || ""),
+        }
+      : { title: url, url, content: "" }
+
+    return NextResponse.json({ page });
+  } catch (err: any) {
+    return NextResponse.json(
+      { error: "Unexpected error", detail: err?.message || String(err) },
+      { status: 500 }
+    );
+  }
+}
