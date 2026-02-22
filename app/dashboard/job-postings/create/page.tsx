@@ -92,3 +92,97 @@ export default function CreateJobPostingPage() {
 
   const handlePublish = () => {
     if (validateForm()) {
+      // Publish to API
+      console.log("Publishing:", formData)
+      alert("Job posting published!")
+      router.push("/dashboard/job-postings")
+    } else {
+      // Scroll to first error
+      const firstErrorKey = Object.keys(errors)[0]
+      const element = document.getElementById(firstErrorKey)
+      element?.scrollIntoView({ behavior: "smooth", block: "center" })
+    }
+  }
+
+  const addResponsibility = () => {
+    if (currentResponsibility.trim()) {
+      setFormData({
+        ...formData,
+        responsibilities: [...formData.responsibilities, currentResponsibility.trim()],
+      })
+      setCurrentResponsibility("")
+      if (errors.responsibilities) {
+        setErrors({ ...errors, responsibilities: "" })
+      }
+    }
+  }
+
+  const removeResponsibility = (index: number) => {
+    setFormData({
+      ...formData,
+      responsibilities: formData.responsibilities.filter((_, i) => i !== index),
+    })
+  }
+
+  const addRequiredSkill = () => {
+    if (currentRequiredSkill.trim()) {
+      setFormData({
+        ...formData,
+        requiredSkills: [...formData.requiredSkills, currentRequiredSkill.trim()],
+      })
+      setCurrentRequiredSkill("")
+      if (errors.requiredSkills) {
+        setErrors({ ...errors, requiredSkills: "" })
+      }
+    }
+  }
+
+  const removeRequiredSkill = (index: number) => {
+    setFormData({
+      ...formData,
+      requiredSkills: formData.requiredSkills.filter((_, i) => i !== index),
+    })
+  }
+
+  const addPreferredSkill = () => {
+    if (currentPreferredSkill.trim()) {
+      setFormData({
+        ...formData,
+        preferredSkills: [...formData.preferredSkills, currentPreferredSkill.trim()],
+      })
+      setCurrentPreferredSkill("")
+    }
+  }
+
+  const removePreferredSkill = (index: number) => {
+    setFormData({
+      ...formData,
+      preferredSkills: formData.preferredSkills.filter((_, i) => i !== index),
+    })
+  }
+
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setFormData({ ...formData, companyLogo: reader.result as string })
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  const isFormValid =
+    formData.title &&
+    formData.department &&
+    formData.location &&
+    formData.employmentType &&
+    formData.experienceLevel &&
+    formData.summary &&
+    formData.responsibilities.length > 0 &&
+    formData.requiredSkills.length > 0
+
+  const tabs = [
+    { id: "basics" as TabType, label: "Basics" },
+    { id: "description" as TabType, label: "Description" },
+    { id: "slots" as TabType, label: "Slots" },
