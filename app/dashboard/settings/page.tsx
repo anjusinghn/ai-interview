@@ -63,3 +63,68 @@ export default function SettingsPage() {
               className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40"
             />
           </div>
+          <div>
+            <label className="block text-sm font-medium text-white/80 mb-2">Company</label>
+            <input
+              value={companyName}
+              onChange={(e) => setCompanyName(e.target.value)}
+              placeholder="Acme Inc."
+              className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-white/80 mb-2">Work mail</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="jane@acme.com"
+              className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-white/80 mb-2">Phone</label>
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="+1 555 0100"
+              className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium text-white/80 mb-2">Logo URL</label>
+            <input
+              value={logoUrl}
+              onChange={(e) => setLogoUrl(e.target.value)}
+              placeholder="https://.../logo.png"
+              className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40"
+            />
+            {logoUrl && (
+              <div className="mt-3 flex items-center gap-3">
+                <img src={logoUrl} alt="Logo preview" className="w-10 h-10 rounded bg-white/10 border border-white/10 object-contain" />
+                <span className="text-xs text-white/70">Preview</span>
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <button onClick={save} className="px-4 py-2 rounded-lg border border-white/30 bg-white/20 hover:bg-white/30 text-sm font-semibold">
+            Save changes
+          </button>
+          {saved && <span className="text-green-300 text-sm">Saved</span>}
+        </div>
+      </div>
+
+      {/* Data actions */}
+      <div className="bg-[#00172B]/90 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-2xl space-y-4">
+        <div>
+          <h3 className="text-sm font-semibold mb-2">Data</h3>
+          <button onClick={reset} className="px-4 py-2 rounded-lg border border-white/30 bg-white/20 hover:bg-white/30 text-sm font-semibold">
+            Reset all local data
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
