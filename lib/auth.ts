@@ -49,3 +49,53 @@ export const authOptions: NextAuthOptions = {
       },
     }),
     CredentialsProvider({
+      name: "Credentials",
+      async authorize(raw) {
+        const parsed = credentialsSchema.safeParse(raw)
+        if (!parsed.success) {
+          return null
+        }
+        const { email, password } = parsed.data
+        const user = await prisma.user.findUnique({ where: { email } })
+        if (!user?.hashedPassword) {
+          return null
+        }
+        const valid = await compare(password, user.hashedPassword)
+        if (!valid) {
+          return null
+        }
+        return {
+          id: user.id,
+          email: user.email ?? undefined,
+          name: user.name ?? undefined,
+        }
+      },
+    }),
+  ],
+  pages: {
+    signIn: "/login",
+  },
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.sub = user.id
+        token.name = user.name ?? token.name
+        token.email = user.email ?? token.email
+      }
+      return token
+    },
+    async session({ session, token }) {
+      if (session.user && token.sub) {
+        session.user.id = token.sub
+        session.user.name = (token.name as string | null | undefined) ?? session.user.name
+        session.user.email = (token.email as string | null | undefined) ?? session.user.email
+      }
+      return session
+    },
+  },
+}
+
+const handler = NextAuth(authOptions)
+export { handler as GET, handler as POST }
+
+export const getAuthSession = () => getServerSession(authOptions)
