@@ -69,3 +69,73 @@ export default function ControlPanelPage() {
 
   useEffect(() => {
     if (!mounted || fetchedProfileRef.current) return
+    if (bio || intent || success || (agenda && agenda.length)) return
+    fetchedProfileRef.current = true
+    let cancelled = false
+    const load = async () => {
+      try {
+        const res = await fetch(`${backendUrl}/api/profile`)
+        const data = await res.json().catch(() => ({}))
+        if (!cancelled && res.ok && data?.profile) {
+          const profile = data.profile as any
+          appActions.setAssistant({
+            bio: profile.companyBio || profile.bio || "",
+            intent: profile.salesIntent || profile.intent || "",
+            success: profile.successCriteria || profile.success || "",
+            agenda: Array.isArray(profile.agenda) ? profile.agenda : [],
+          })
+        }
+      } catch {}
+    }
+    load()
+    return () => {
+      cancelled = true
+    }
+  }, [mounted, backendUrl, bio, intent, success, agenda])
+
+  // Removed local heuristic helpers; autofill is AI-only now
+
+  const fillFromKB = async () => {
+    if (filling) return
+    setFilling(true)
+    try {
+      // Trim payload to avoid oversize request; server will further cap
+      const pages = (kbPages as any[]).slice(0, 12).map(p => ({
+        title: p.title,
+        url: p.url,
+        content: typeof p.content === 'string' ? (p.content.length > 12000 ? p.content.slice(0, 12000) : p.content) : ''
+      }))
+      if (!pages || !pages.length) return
+      // AI-only: generate fields from KB via backend
+      try {
+        const res = await fetch(`${backendUrl}/api/assistant/autofill_refined`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kbPages: pages }),
+        })
+        const data = await res.json().catch(() => ({}))
+        if (res.ok && data?.ok) {
+          const { bio, intent, success, agenda } = data
+          appActions.setAssistant({ bio, intent, success, agenda: Array.isArray(agenda) ? agenda : undefined })
+          return
+        }
+        setAutoError((data?.error || `HTTP ${res.status}`) as string)
+      } catch (e: any) {
+        setAutoError(e?.message || 'Autofill failed')
+      }
+    } finally {
+      // small delay to avoid flicker
+      setTimeout(() => setFilling(false), 250)
+      if (autoError) setTimeout(() => setAutoError(null), 2500)
+    }
+  }
+
+  const addAgendaItem = () => {
+    const next = [...agenda, ""]
+    appActions.setAssistant({ agenda: next })
+  }
+
+  // Removed separate refine button; single autofill will generate + refine
+
+  const updateAgendaItem = (index: number, value: string) => {
+    const next = [...agenda]
