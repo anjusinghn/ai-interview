@@ -42,3 +42,46 @@ export default function Footer() {
               <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
               <li><a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a></li>
               <li><a href="#pricing" className="hover:text-white transition-colors">Pricing</a></li>
+              <li><a href="#comparison" className="hover:text-white transition-colors">Comparison</a></li>
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h4 className="font-semibold mb-4">Resources</h4>
+            <ul className="space-y-2 text-gray-400 text-sm">
+              <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Documentation</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">API</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Status</a></li>
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h4 className="font-semibold mb-4">Company</h4>
+            <ul className="space-y-2 text-gray-400 text-sm">
+              <li><a href="#" className="hover:text-white transition-colors">About</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Privacy</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom compact section */}
+        <div className="border-t border-white/10 pt-4 md:pt-6 flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2">
+            <img src="/logo.svg" alt="SalesLift" width={20} height={20} />
+            <p className="text-gray-400 text-xs md:text-sm">© 2024 Saleslift</p>
+          </div>
+          <div className="flex items-center space-x-3">
+            <a href="mailto:rishi@saleslift.in" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Mail size={16} /></a>
+            <a href="https://www.instagram.com/rishivhavle" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Instagram size={16} /></a>
+            <a href="https://www.linkedin.com/in/rishi-vhavle-35a166296/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Linkedin size={16} /></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
