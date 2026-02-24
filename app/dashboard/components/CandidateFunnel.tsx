@@ -53,3 +53,57 @@ export function CandidateFunnel({ stages }: CandidateFunnelProps) {
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${percentage}%` }}
+                      transition={{ delay: index * 0.1 + 0.2, duration: 0.5 }}
+                      className="h-full rounded-full"
+                      style={{ backgroundColor: stage.color }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export function getDefaultFunnelStages(candidates: any[]) {
+  return [
+    {
+      id: "invited",
+      label: "Invited",
+      count: candidates.length,
+      icon: Users,
+      color: "#3B82F6"
+    },
+    {
+      id: "invitation-sent",
+      label: "Interview Scheduled",
+      count: candidates.filter(c => c.status === "invitation-sent" || c.status === "scheduled").length,
+      icon: Calendar,
+      color: "#8B5CF6"
+    },
+    {
+      id: "screened",
+      label: "Interview Completed",
+      count: candidates.filter(c => c.status === "screened").length,
+      icon: CheckCircle2,
+      color: "#10B981"
+    },
+    {
+      id: "shortlisted",
+      label: "Shortlisted",
+      count: candidates.filter(c => c.status === "shortlisted").length,
+      icon: CheckCircle2,
+      color: "#F59E0B"
+    },
+    {
+      id: "rejected",
+      label: "Rejected",
+      count: candidates.filter(c => c.status === "rejected").length,
+      icon: XCircle,
+      color: "#EF4444"
+    }
+  ]
+}
