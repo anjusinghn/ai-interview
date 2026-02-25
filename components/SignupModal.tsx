@@ -76,3 +76,81 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
   const showDomainHint = workEmail && validateEmail(workEmail) && !emailDomain.includes("gmail") && !emailDomain.includes("yahoo") && !emailDomain.includes("hotmail")
 
   return (
+    <>
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-md bg-[#00172B]/95 border-white/20 backdrop-blur-xl text-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-light tracking-tight">Get Started</DialogTitle>
+          </DialogHeader>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="space-y-4 mt-4"
+          >
+            <div className="space-y-2">
+              <Label htmlFor="fullName" className="text-white/90">Full Name</Label>
+              <Input
+                id="fullName"
+                value={fullName}
+                onChange={(e) => {
+                  setFullName(e.target.value)
+                  if (errors.fullName) {
+                    setErrors({ ...errors, fullName: "" })
+                  }
+                }}
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-white/40 focus:ring-white/40"
+                placeholder="John Doe"
+                autoComplete="name"
+              />
+              <AnimatePresence>
+                {errors.fullName && (
+                  <motion.p
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="text-red-400 text-xs"
+                  >
+                    {errors.fullName}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="companyName" className="text-white/90">Company Name</Label>
+              <Input
+                id="companyName"
+                value={companyName}
+                onChange={(e) => {
+                  setCompanyName(e.target.value)
+                  if (errors.companyName) {
+                    setErrors({ ...errors, companyName: "" })
+                  }
+                }}
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-white/40 focus:ring-white/40"
+                placeholder="Acme Inc."
+                autoComplete="organization"
+              />
+              <AnimatePresence>
+                {errors.companyName && (
+                  <motion.p
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="text-red-400 text-xs"
+                  >
+                    {errors.companyName}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="workEmail" className="text-white/90">Work Email</Label>
+              <Input
+                id="workEmail"
+                type="email"
+                value={workEmail}
+                onChange={(e) => {
