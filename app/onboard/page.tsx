@@ -42,3 +42,46 @@ export default function OnboardPage() {
 
           <div>
             <label className="block text-sm font-medium text-white/80 mb-2">Your name</label>
+            <input
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="Jane Doe"
+              className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-white/80 mb-2">Your email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="jane@acme.com"
+              className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-white/80 mb-2">Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="w-full bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold px-4 py-3 rounded-lg hover:bg-white/30 transition-all duration-300"
+          >
+            Continue to Dashboard
+          </button>
+
+          <p className="text-[11px] text-white/60 text-center">By continuing you agree to the Terms and Privacy Policy.</p>
+        </form>
+      </div>
+    </div>
+  )
+}
