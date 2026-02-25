@@ -87,3 +87,92 @@ export default function BookingPage() {
   const handlePreviousMonth = () => {
     setCurrentMonth(prev => addMonths(prev, -1))
   }
+
+  const handleNextMonth = () => {
+    setCurrentMonth(prev => addMonths(prev, 1))
+  }
+
+  return (
+    <div className="min-h-screen bg-[#00172B] p-4 md:p-8">
+      <AnimatePresence mode="wait">
+        {!isBooked ? (
+          <motion.div
+            key="booking"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="max-w-7xl mx-auto"
+          >
+            {/* Header */}
+            <div className="text-center mb-6">
+              <motion.h1
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-4xl md:text-5xl font-light tracking-tight text-white mb-4"
+              >
+                Schedule Your Interview
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-white/70 text-lg"
+              >
+                Select a date and time that works best for you
+              </motion.p>
+            </div>
+
+            {/* 2-Column Layout */}
+            <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
+              {/* Left Column: Job Details */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+                className="space-y-6"
+              >
+                <div className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 md:p-8 space-y-6">
+                  {/* Company Header */}
+                  <div className="flex items-center gap-4 pb-6 border-b border-white/10">
+                    <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-400/30 flex items-center justify-center">
+                      <span className="text-2xl font-bold text-blue-400">A</span>
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-medium text-white">{jobData.companyName}</h2>
+                      <p className="text-white/60">Invites you to interview</p>
+                    </div>
+                  </div>
+
+                  {/* Job Title */}
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-light text-white mb-3">
+                      {jobData.title}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-3 text-sm text-white/70">
+                      <div className="flex items-center gap-1.5">
+                        <Briefcase className="w-4 h-4" />
+                        <span>{jobData.department}</span>
+                      </div>
+                      <span>•</span>
+                      <div className="flex items-center gap-1.5">
+                        <MapPin className="w-4 h-4" />
+                        <span className="capitalize">{jobData.location}</span>
+                      </div>
+                      <span>•</span>
+                      <span className="capitalize">{jobData.employmentType}</span>
+                    </div>
+                  </div>
+
+                  {/* Interview Duration */}
+                  <div className="flex items-center gap-3 px-4 py-4 rounded-xl bg-white/5 border border-white/10">
+                    <Clock className="w-6 h-6 text-white/70" />
+                    <div>
+                      <div className="text-xs text-white/60 uppercase tracking-wider">Interview Duration</div>
+                      <div className="text-white font-medium text-lg">{jobData.interviewDuration} minutes</div>
+                    </div>
+                  </div>
+
+                  {/* Salary */}
+                  {(jobData.salaryMin || jobData.salaryMax) && (
+                    <div className="flex items-center gap-3 px-4 py-4 rounded-xl bg-white/5 border border-white/10">

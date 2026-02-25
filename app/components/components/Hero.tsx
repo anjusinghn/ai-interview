@@ -59,3 +59,64 @@ export default function Hero() {
       <div className="relative z-10 max-w-6xl mx-auto text-center">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.5 }}>
           {/* Single Line Text Layout */}
+          <div className="mb-8">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+              {["AI", "that", "helps", "you", "during", "meetings,", "not", "after"].map((word, wordIndex) => (
+                <motion.span
+                  key={wordIndex}
+                  initial={{ opacity: 0, y: 50 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    delay: wordIndex * 0.1,
+                    type: "spring",
+                    stiffness: 100,
+                    damping: 12,
+                  }}
+                  className="inline-block mr-3 last:mr-0"
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </h1>
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 0.8 }}
+            className="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto leading-relaxed"
+          >
+            Cluely uses your screen and audio to provide intelligence
+            <br />
+            during meetings, sales calls, and everything on your computer.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.3, duration: 0.8 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+          >
+            <div className="inline-block group relative bg-gradient-to-b from-blue-600/10 to-purple-600/10 p-px rounded-2xl backdrop-blur-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Button className="rounded-[1.15rem] px-8 py-3 text-lg font-semibold backdrop-blur-md bg-gray-900 hover:bg-gray-800 text-white transition-all duration-300 group-hover:-translate-y-0.5 border border-gray-800/20">
+                <span className="opacity-90 group-hover:opacity-100 transition-opacity">See it in action</span>
+                <span className="ml-3 opacity-70 group-hover:opacity-100 group-hover:translate-x-1.5 transition-all duration-300">
+                  →
+                </span>
+              </Button>
+            </div>
+
+            <div className="inline-block group relative bg-gradient-to-b from-white/50 to-blue-50/50 p-px rounded-2xl backdrop-blur-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Button
+                variant="outline"
+                className="rounded-[1.15rem] px-8 py-3 text-lg font-semibold backdrop-blur-md bg-white/90 hover:bg-white/100 text-gray-900 transition-all duration-300 group-hover:-translate-y-0.5 border border-blue-200/50"
+              >
+                <span className="opacity-90 group-hover:opacity-100 transition-opacity">Book a demo</span>
+              </Button>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
