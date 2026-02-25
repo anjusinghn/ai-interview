@@ -79,3 +79,84 @@
 }
 
 /* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom gradient background */
+.gradient-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Curvy gradient background */
+.ocean-bg {
+  position: relative;
+  color: #f0f8ff; /* default text color */
+  background: 
+    radial-gradient(ellipse at 20% 80%, rgba(0, 112, 193, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 112, 193, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 40%, rgba(0, 112, 193, 0.15) 0%, transparent 50%),
+    linear-gradient(135deg, #00172B 0%, #002B4C 25%, #003E73 50%, #002B4C 75%, #00172B 100%);
+  background-size: 100% 100%;
+
+  background-attachment: fixed;
+}
+
+.ocean-bg * {
+  color: #f0f8ff !important; /* force white-ish text over dark bg */
+}
+
+/* Remove mobile tap highlight */
+html, body, a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Prevent unexpected white flash on active press for dark buttons */
+.ocean-bg a:active:not(.bg-white),
+.ocean-bg button:active:not(.bg-white) {
+  background-color: rgba(255,255,255,0.16) !important;
+}
+
+/* Sidebar legibility tweaks (no glass) */
+[data-sidebar="menu-button"] { font-size: 1.0625rem; font-weight: 500; }
+[data-sidebar="header"] span { font-size: 1.125rem; font-weight: 600; }
+
+/* Floating sidebar card look */
+[data-variant="floating"] [data-sidebar="sidebar"] {
+  /* Ocean glass look, lighter to match theme */
+  background: linear-gradient(180deg, rgba(0,23,43,0.65) 0%, rgba(0,23,43,0.5) 60%, rgba(0,23,43,0.65) 100%);
+  border-color: rgba(255,255,255,0.12);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.08), /* subtle inner highlight */
+    0 12px 28px rgba(0,0,0,0.35);
+}
+
+/* Removed left-side indicator bars */
+
+/* Sidebar uses default app font (reverted) */
+
+/* Fancy sidebar cards: subtle sheen + soft glow */
+[data-sidebar="menu-button"],
+.sidebar-profile {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Funky strap for Playground */
+.sb-strap-try:before {
+  content: "TRY NOW";
