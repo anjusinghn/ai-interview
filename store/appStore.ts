@@ -50,3 +50,54 @@ function notify() {
   for (const l of listeners) l()
 }
 
+function persist() {
+  if (typeof window === "undefined") return
+  try {
+    localStorage.setItem("sl_profile", JSON.stringify(state.profile))
+    localStorage.setItem("sl_assistant", JSON.stringify(state.assistant))
+    localStorage.setItem("sl_testcall_done", state.testCallDone ? "true" : "false")
+    localStorage.setItem("sl_kb_data", JSON.stringify(state.kb.pages))
+    if (state.kb.lastFetched)
+      localStorage.setItem("sl_kb_last_fetched", state.kb.lastFetched)
+  } catch {}
+}
+
+function initFromStorage() {
+  if (typeof window === "undefined") return
+  try {
+    const p = localStorage.getItem("sl_profile")
+    if (p) state.profile = JSON.parse(p)
+  } catch {}
+  try {
+    const a = localStorage.getItem("sl_assistant")
+    if (a) state.assistant = JSON.parse(a)
+  } catch {}
+  try {
+    const t = localStorage.getItem("sl_testcall_done")
+    state.testCallDone = t === "true"
+  } catch {}
+  try {
+    const k = localStorage.getItem("sl_kb_data")
+    if (k) state.kb.pages = JSON.parse(k)
+    const lf = localStorage.getItem("sl_kb_last_fetched")
+    state.kb.lastFetched = lf || null
+  } catch {}
+}
+
+let inited = false
+function ensureInit() {
+  if (inited) return
+  // Only initialize from storage on the client.
+  if (typeof window !== "undefined") {
+    initFromStorage()
+    inited = true
+  }
+}
+
+export const appActions: AppActions = {
+  setProfile(p) {
+    ensureInit()
+    state = { ...state, profile: { ...state.profile, ...p } }
+    persist()
+    notify()
+  },
