@@ -60,3 +60,64 @@ function normalizeUrl(candidate: string | null, fallback: string): string {
   return fallback
 }
 
+export async function POST(req: Request) {
+  try {
+    const { url } = await req.json();
+    if (!url || typeof url !== "string") {
+      return NextResponse.json({ error: "Missing 'url'" }, { status: 400 });
+    }
+
+    const apiKey = process.env.FIRECRAWL_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "FIRECRAWL_API_KEY not set on server" },
+        { status: 500 }
+      );
+    }
+
+    // Start a v2 crawl; Firecrawl returns id and a url to poll
+    // derive allowed domain from input URL
+    let host: string | undefined
+    try { host = new URL(url).hostname } catch {}
+
+    const start = await fetch("https://api.firecrawl.dev/v2/crawl", {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        url,
+        limit: 20,
+        scrapeOptions: {
+          formats: ["markdown", "html"],
+          proxy: "auto",
+          maxAge: 600000,
+          onlyMainContent: false,
+        },
+      }),
+    })
+
+    if (!start.ok) {
+      const text = await start.text();
+      return NextResponse.json(
+        { error: "Firecrawl start error", status: start.status, statusText: start.statusText, detail: text },
+        { status: start.status }
+      );
+    }
+
+    const started: any = await start.json()
+    const statusUrl: string | undefined = started?.url || (started?.id ? `https://api.firecrawl.dev/v2/crawl/${started.id}` : undefined)
+    if (!statusUrl) {
+      return NextResponse.json(
+        { error: "Invalid Firecrawl response", detail: started },
+        { status: 502 }
+      )
+    }
+
+    // Poll until docs arrive or timeout, follow pagination via `next`
+    const deadline = Date.now() + 90000
+    const maxPages = 20
+    let docs: FirecrawlDoc[] = []
+    while (Date.now() < deadline) {
