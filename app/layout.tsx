@@ -46,3 +46,50 @@ export const metadata: Metadata = {
         alt: "Saleslift Logo",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Saleslift - AI that Leads Your Meetings, Not Just Logs Them",
+    description:
+      "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
+    images: ["/metadatalogo.png", "/metalogo.png"],
+  },
+  generator: "v0.dev",
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en">
+      <head>
+        <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+        <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Saleslift",
+              "url": "https://saleslift.ai",
+              "logo": "https://saleslift.ai/metalogo.png",
+              "sameAs": [
+                "https://www.linkedin.com/company/salesliftai",
+                "https://www.instagram.com/salesliftai"
+              ]
+            })
+          }}
+        />
+      </head>
+      <body className={lexend.className}>
+        <Providers>
+          {children}
+          <Toaster />
+        </Providers>
+      </body>
+    </html>
+  )
+}
