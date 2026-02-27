@@ -62,3 +62,66 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0">
+        <FloatingPaths position={1} />
+        <FloatingPaths position={-1} />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4 md:px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="max-w-5xl mx-auto"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6, ease: "easeOut" }}
+            className="mb-6 inline-block"
+          >
+            <motion.span
+              initial={{ clipPath: "inset(0 50% 0 50% round 999px)" }}
+              animate={{ clipPath: "inset(0 0% 0 0% round 999px)" }}
+              transition={{ delay: 0.35, duration: 0.7, ease: "easeOut" }}
+              className="inline-block bg-white/10 backdrop-blur-sm border border-yellow-400/40 text-white/90 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-semibold relative overflow-hidden"
+            >
+              {/* animated wave theme inside pill */}
+              <svg viewBox="0 0 420 60" className="pointer-events-none absolute inset-0 opacity-40">
+                <defs>
+                  <linearGradient id="tagWave1" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stopColor="rgba(59,130,246,0.55)" />
+                    <stop offset="100%" stopColor="rgba(147,197,253,0.35)" />
+                  </linearGradient>
+                  <linearGradient id="tagWave2" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stopColor="rgba(59,130,246,0.35)" />
+                    <stop offset="100%" stopColor="rgba(147,197,253,0.22)" />
+                  </linearGradient>
+                  <clipPath id="pillClip"><rect x="0" y="0" rx="999" ry="999" width="100%" height="100%"/></clipPath>
+                </defs>
+                <g clipPath="url(#pillClip)">
+                  <motion.path d="M0,32 C30,20 60,44 90,32 C120,20 150,44 180,32 C210,20 240,44 270,32 C300,20 330,44 360,32 C390,20 420,44 450,32 L450,60 L0,60 Z" fill="url(#tagWave1)" initial={{ x: 0 }} animate={{ x: [-40, 0, -40] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} />
+                  <motion.path d="M0,40 C30,28 60,52 90,40 C120,28 150,52 180,40 C210,28 240,52 270,40 C300,28 330,52 360,40 C390,28 420,52 450,40 L450,60 L0,60 Z" fill="url(#tagWave2)" initial={{ x: 0 }} animate={{ x: [0, 40, 0] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }} />
+                </g>
+              </svg>
+              <span className="relative z-10">
+                The <span className="text-yellow-400">smartest</span> way to screen candidates
+              </span>
+            </motion.span>
+          </motion.div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-8 tracking-tight">
+            {words.map((word, wordIndex) => (
+              <span key={wordIndex} className="inline-block mr-3 last:mr-0">
+                {word.split("").map((letter, letterIndex) => (
+                  <motion.span
+                    key={`${wordIndex}-${letterIndex}`}
+                    initial={{ y: 15, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      delay: wordIndex * 0.1 + letterIndex * 0.03,
+                      type: "spring",
+                      stiffness: 150,
+                      damping: 25,
+                    }}
+                    className="inline-block text-white"
