@@ -47,3 +47,52 @@ export default function SignupPage() {
       const data = await response.json().catch(() => null)
       setFormError(data?.error?.message ?? "Unable to create account. Please try again.")
       return
+    }
+
+    setSuccess(true)
+    const loginResult = await signIn("credentials", {
+      email: values.email,
+      password: values.password,
+      redirect: false,
+      callbackUrl: "/dashboard",
+    })
+    if (loginResult?.error) {
+      router.push("/login")
+      return
+    }
+    router.push(loginResult?.url ?? "/dashboard")
+  }
+
+  return (
+    <div className="space-y-8 rounded-2xl border border-white/15 bg-white/5 p-8 shadow-2xl backdrop-blur">
+      <div className="space-y-2 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight">Create your account</h1>
+        <p className="text-sm text-white/70">Set up Saleslift in a couple of minutes.</p>
+      </div>
+      <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-white/80" htmlFor="name">
+            Full name
+          </label>
+          <input
+            id="name"
+            type="text"
+            autoComplete="name"
+            className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:border-white/50 focus:outline-none"
+            placeholder="Chris Johnson"
+            {...register("name")}
+          />
+          {errors.name && <p className="text-xs text-rose-300">{errors.name.message}</p>}
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-white/80" htmlFor="email">
+            Work email
+          </label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:border-white/50 focus:outline-none"
+            placeholder="you@example.com"
+            {...register("email")}
+          />
