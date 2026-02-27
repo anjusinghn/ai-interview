@@ -77,3 +77,81 @@ export default async function JobBookingPage({ params }: { params: Promise<{ id:
   const handleBooking = () => {
     if (selectedDate && selectedTime) {
       const formattedDate = format(selectedDate, "MMMM dd, yyyy")
+      alert(`Interview scheduled for ${formattedDate} at ${selectedTime}`)
+      // Here you would typically make an API call to book the slot
+    }
+  }
+
+  const handlePreviousMonth = () => {
+    setCurrentMonth(prev => addMonths(prev, -1))
+  }
+
+  const handleNextMonth = () => {
+    setCurrentMonth(prev => addMonths(prev, 1))
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center gap-4">
+        <Link href="/dashboard/job-postings">
+          <Button variant="ghost" size="icon" className="text-white/80 hover:text-white hover:bg-white/10">
+            <ArrowLeft className="w-5 h-5" />
+          </Button>
+        </Link>
+        <div>
+          <h1 className="text-3xl font-light tracking-tight text-white">Book Interview</h1>
+          <p className="text-white/70 text-sm mt-1">Select a date and time for your interview</p>
+        </div>
+      </div>
+
+      {/* 2-Column Layout */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        {/* Left Column: Job Details */}
+        <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-8 shadow-2xl space-y-6"
+          >
+            {/* Job Title */}
+            <div>
+              <h2 className="text-3xl font-light text-white mb-3">
+                {jobData.title}
+              </h2>
+              <div className="flex flex-wrap items-center gap-3 text-sm text-white/70">
+                <div className="flex items-center gap-1.5">
+                  <Briefcase className="w-4 h-4" />
+                  <span>{jobData.department}</span>
+                </div>
+                <span>•</span>
+                <div className="flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4" />
+                  <span className="capitalize">{jobData.location}</span>
+                </div>
+                <span>•</span>
+                <span className="capitalize">{jobData.employmentType}</span>
+                <span>•</span>
+                <span className="capitalize">{jobData.experienceLevel}</span>
+              </div>
+            </div>
+
+            {/* Salary */}
+            {(jobData.salaryMin || jobData.salaryMax) && (
+              <div className="flex items-center gap-2 px-4 py-3 rounded-lg bg-white/5 border border-white/10">
+                <DollarSign className="w-5 h-5 text-green-400" />
+                <div>
+                  <div className="text-xs text-white/60 uppercase tracking-wider">Salary Range</div>
+                  <div className="text-white font-medium">
+                    {jobData.salaryMin && `$${parseInt(jobData.salaryMin).toLocaleString()}`}
+                    {jobData.salaryMin && jobData.salaryMax && " - "}
+                    {jobData.salaryMax && `$${parseInt(jobData.salaryMax).toLocaleString()}`}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Interview Duration */}
+            <div className="flex items-center gap-2 px-4 py-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
+              <Clock className="w-5 h-5 text-blue-400" />
+              <div>
