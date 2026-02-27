@@ -60,3 +60,65 @@ function cleanMarkdown(raw, opts = {}) {
   // Convert <pre><code>...</code></pre> to fenced blocks as well
   txt = txt.replace(
     /<pre[^>]*>\s*<code[^>]*>([\s\S]*?)<\/code>\s*<\/pre>/gi,
+    (_, inner) => {
+      const token = `@@CODE_BLOCK_${codeBlocks.length}@@`;
+      codeBlocks.push(inner.replace(/<\/?[^>]+>/g, "")); // strip tags inside code
+      return token;
+    },
+  );
+
+  // Remove Markdown images and HTML <img>
+  txt = txt.replace(/!\[[^\]]*?\]\([^)]+?\)/g, ""); // ![alt](url)
+  txt = txt.replace(/<img\b[^>]*>/gi, "");
+
+  // Replace <br> with newlines
+  txt = txt.replace(/<br\s*\/?>/gi, "\n");
+
+  // Strip most HTML tags but keep their text
+  txt = txt.replace(
+    /<(?!\/?(?:h[1-6]|p|li|ul|ol|blockquote|table|thead|tbody|tr|th|td|em|strong|code)\b)[^>]*>/gi,
+    "",
+  );
+
+  // Convert basic HTML headings/paragraph/list tags to plain lines (best effort)
+  // We won't attempt a full HTML to MD conversion; just keep text.
+  txt = txt.replace(/<\/?(?:p|em|strong)>/gi, "");
+  // Keep table HTML lines as text (later filtered) if allowTables.
+
+  // Handle Markdown links
+  if (!keepLinks) {
+    // [text](url) -> text
+    txt = txt.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
+  }
+
+  // Handle bare URLs
+  if (!keepUrls) {
+    txt = txt.replace(/https?:\/\/\S+/g, "");
+  }
+
+  // Collapse spam like word.word.word... -> word…
+  txt = txt.replace(/\b([A-Za-z]{3,})(?:\.\1){2,}\b/g, "$1…");
+
+  // Restore fenced code blocks (as triple-backtick blocks)
+  txt = txt.replace(/@@CODE_BLOCK_(\d+)@@/g, (_, idx) => {
+    const inner = codeBlocks[Number(idx)] || "";
+    return (
+      "```" +
+      (inner.startsWith("\n") ? "" : "\n") +
+      inner.replace(/\n+$/, "") +
+      "\n```"
+    );
+  });
+
+  // Split into lines and normalize
+  let lines = txt
+    .split("\n")
+    .map((l) => l.replace(/\s+/g, " ").trim())
+    .map((l) => l.replace(/•/g, "-")) // bullets
+    .map((l) => l.replace(/\u00A0/g, " ")) // nbsp
+    .filter((l) => l.length > 0);
+
+  // Simple structural classifiers
+  const isHeading = (l) => /^#{1,6}\s+/.test(l);
+  const isList = (l) => /^(\-|\*|\d+\.)\s+/.test(l);
+  const isQuote = (l) => /^>\s+/.test(l);
