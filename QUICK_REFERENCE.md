@@ -72,3 +72,76 @@ Dashboard Sidebar → Screenings → [Select Screening]
 ---
 
 ### 3. Manage Integrations
+
+**Path**: `/dashboard/integrations`
+
+**Available integrations**:
+1. **Google Meet** - Video interviews
+2. **Google Calendar** - Auto-scheduling
+3. **LinkedIn** - Profile enrichment
+4. **Gmail** - Branded emails
+5. **ATS Integration** - Data sync
+
+**Actions**:
+- Click "Connect" to enable an integration
+- Click "Disconnect" to disable
+- Click ⚙️ (settings icon) to configure (if connected)
+
+**Use case**: Streamline workflows by connecting your existing tools
+
+---
+
+### 4. Track Candidate Pipeline
+
+**Path**: `/dashboard/screenings` → [Click on a screening]
+
+**Funnel stages visible**:
+1. **Invited** (Blue) - Total candidates invited
+2. **Interview Scheduled** (Purple) - Candidates who booked time
+3. **Interview Completed** (Green) - Completed interviews
+4. **Shortlisted** (Orange) - Top candidates selected
+5. **Rejected** (Red) - Candidates not moving forward
+
+**Visual elements**:
+- Progress bars showing percentage at each stage
+- Count and percentage for each stage
+- Color-coded icons
+
+**Use case**: Understand drop-off rates and pipeline health at a glance
+
+---
+
+## 🎨 Component Reference
+
+### CandidateFunnel Component
+
+**Import**:
+```tsx
+import { CandidateFunnel, getDefaultFunnelStages } from "../components/CandidateFunnel"
+```
+
+**Usage**:
+```tsx
+<CandidateFunnel stages={getDefaultFunnelStages(candidates)} />
+```
+
+**Props**:
+- `stages`: Array of funnel stages with count, label, icon, and color
+
+---
+
+### CandidateRanking Component
+
+**Import**:
+```tsx
+import { CandidateRanking, getMockRankedCandidates } from "../components/CandidateRanking"
+```
+
+**Usage**:
+```tsx
+<CandidateRanking candidates={rankedCandidates} />
+```
+
+**Props**:
+- `candidates`: Array of candidates with scores and recommendations
+
