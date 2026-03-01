@@ -83,3 +83,88 @@ export default function MeetingsPage() {
     }
   }, [])
 
+  const fetchCalendarEvents = useCallback(async () => {
+    setRefreshing(true)
+    setCalendarError(null)
+    try {
+      const response = await fetch("/api/calendar/events", {
+        method: "GET",
+        headers: {
+          "Cache-Control": "no-store",
+        },
+      })
+
+      const payload = await response.json().catch(() => null)
+      const connectedProvider =
+        payload && payload.connected ? (payload.provider ?? "google") : null
+
+      if (response.status === 401 || response.status === 404) {
+        setProvider(connectedProvider)
+        setCalendarMeetings([])
+        setCalendarError(payload?.error ?? "Please sign in again to sync your calendar.")
+        return
+      }
+
+      if (response.status === 409) {
+        setProvider(connectedProvider)
+        setCalendarMeetings([])
+        setCalendarError(
+          payload?.error ??
+            "Saleslift needs permission to view your Google Calendar. Click connect to grant access."
+        )
+        return
+      }
+
+      if (!response.ok || !payload) {
+        setProvider(connectedProvider)
+        setCalendarError(payload?.error ?? "Unable to sync Google Calendar right now.")
+        return
+      }
+
+      const events: Meeting[] = Array.isArray(payload?.events)
+        ? payload.events.map((event: any) => ({
+            id: `google-${event.id}`,
+            title: event.title,
+            when: event.start,
+            source: "calendar" as const,
+            link: event.hangoutLink ?? null,
+          }))
+        : []
+
+      setProvider(connectedProvider ?? payload?.provider ?? "google")
+      setCalendarMeetings(events)
+    } catch {
+      setCalendarError("Unable to reach the calendar service. Please try again.")
+    } finally {
+      setRefreshing(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+
+    loadManualMeetings()
+    fetchCalendarEvents()
+    setHydrated(true)
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "sl_meetings") loadManualMeetings()
+    }
+
+    window.addEventListener("storage", onStorage)
+    return () => window.removeEventListener("storage", onStorage)
+  }, [fetchCalendarEvents, loadManualMeetings])
+
+  const upcoming = useMemo(() => {
+    const now = Date.now()
+    return [...manualMeetings, ...calendarMeetings]
+      .map((meeting) => ({ ...meeting, timestamp: new Date(meeting.when).getTime() }))
+      .filter((meeting) => Number.isFinite(meeting.timestamp))
+      .sort((a, b) => a.timestamp - b.timestamp)
+      .filter((meeting) => meeting.timestamp >= now - 1000 * 60 * 60 * 12)
+  }, [manualMeetings, calendarMeetings])
+
+  const connect = (id: string) => {
+    if (typeof window === "undefined") return
+    setConnecting(id)
+    signIn("google", {
