@@ -75,3 +75,79 @@ export default function KnowledgeBasePage() {
         localStorage.setItem(STORAGE_LAST_FETCHED, ts)
         localStorage.setItem(STORAGE_SOURCE_URL, targetUrl)
       } catch {}
+      setLastFetched(ts)
+      appActions.setKBLastFetched(ts)
+    } catch (e: any) {
+      setError(e?.message || "Unexpected error")
+      toast({ title: "Error", description: e?.message || "Unexpected error" })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // live crawl removed per request
+
+  async function copyToClipboard(text: string): Promise<boolean> {
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text)
+      } else {
+        const ta = document.createElement('textarea')
+        ta.value = text
+        ta.style.position = 'fixed'
+        ta.style.left = '-9999px'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        document.body.removeChild(ta)
+      }
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  const saveEdits = () => {
+    try { localStorage.setItem(STORAGE_DATA, JSON.stringify(pages)) } catch {}
+    appActions.setKBPages(pages)
+  }
+
+  const clearKB = () => {
+    const ok = typeof window !== "undefined" && window.confirm("Clear knowledge base data?")
+    if (!ok) return
+    setPages([])
+    setInputUrl(assistantUrl || "")
+    try {
+      localStorage.removeItem(STORAGE_DATA)
+      localStorage.removeItem(STORAGE_LAST_FETCHED)
+      localStorage.removeItem(STORAGE_SOURCE_URL)
+    } catch {}
+  }
+
+  if (!hydrated) return null
+
+  function MarkdownPreview({ content }: { content: string }) {
+    const html = renderMarkdownToHtml(content || '')
+    return (
+      <div
+        className="markdown-body w-full bg-white/[0.02] border border-white/15 rounded-lg px-4 py-4 text-sm leading-relaxed overflow-x-auto"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    )
+  }
+
+  return (
+    <div className="space-y-3">
+      {/* Blended compact header + controls */}
+      <div className="bg-[#00172B]/85 backdrop-blur-xl border border-white/20 rounded-2xl p-3 sm:p-4 md:p-5 shadow-2xl">
+        <h2 className="text-base sm:text-lg font-light mb-1">Knowledge Base</h2>
+        <p className="text-white/70 text-[11px] sm:text-xs md:text-sm mb-3">Enter URL to auto‑fetch everything about your company using AI. You can edit or trim content after fetching.</p>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+          <input
+            value={inputUrl}
+            onChange={(e) => setInputUrl(e.target.value)}
+            placeholder="https://www.example.com"
+            disabled={hasPages}
+            className="flex-1 px-3 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-md text-white placeholder-white/50 focus:outline-none focus:border-white/40 text-sm min-h-[44px] disabled:bg-white/5 disabled:text-white/60 disabled:border-white/10 disabled:cursor-not-allowed"
+          />
+          <div className="flex items-stretch sm:items-center gap-2">
