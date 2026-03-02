@@ -72,3 +72,76 @@ Updated the frontend components and design to align with the comprehensive AGENT
   - Total Candidates
 - Cards feature animated entry and consistent styling
 - Provides at-a-glance overview of recruitment activity
+
+### 3. Screenings Page
+**File:** `/app/dashboard/screenings/page.tsx`
+- Integrated CandidateFunnel component into details view
+- Shows real-time funnel progression for each screening
+- Candidate funnel appears before the filters section
+
+### 4. Homepage Hero
+**File:** `/app/components/Hero.tsx`
+- Updated copy to emphasize company branding
+- Highlights that "all communication and invites appear company branded" (AGENT.md Section 1)
+- More comprehensive description of end-to-end automation
+
+## Features Aligned with AGENT.md
+
+### ✅ Section 1: Company Onboarding
+- Branded communications mentioned in Hero
+- Company identity configured based on email domain (existing in onboard page)
+
+### ✅ Section 2: Dashboard & Job Management
+- Dashboard acts as visual control room (existing)
+- Job posts and candidate tracking (existing)
+- Real-time funnel progress (NEW - CandidateFunnel component)
+
+### ✅ Section 3: Smart Candidate Pipeline
+- Visual funnel with clear stages (NEW)
+- Candidate data management (existing)
+- Status tracking (existing)
+
+### ✅ Section 4: AI Driven Screening
+- Interview scheduling (existing)
+- Status management (existing)
+- Screening Summary Report mentioned (implementation needed in backend)
+
+### ✅ Section 5: Candidate Ranking & Insights
+- AI scoring and ranking system (NEW)
+- Score cards with breakdowns (NEW)
+- Actionable insights and highlights (NEW)
+- Top performer flagging (NEW)
+
+### ✅ Section 6: Seamless Integrations
+- Integration management page (NEW)
+- Google Meet, Calendar, LinkedIn, Gmail, ATS (NEW)
+- Security and compliance notice (NEW)
+
+### ✅ Section 7: Analytics & Reporting
+- Real-time metrics dashboard (NEW)
+- Time to hire and funnel velocity (NEW)
+- Interview completion rates (NEW)
+- Average candidate scores (NEW)
+- AI confidence levels (NEW)
+- Performance by role (NEW)
+
+### ✅ Section 8: Security & Compliance
+- Mentioned in Integrations page (NEW)
+- GDPR and SOC 2 compliance notice (NEW)
+
+### ⏳ Section 9: User Roles & Permissions
+- UI structure exists, implementation needed in backend
+- Admin, Recruiter, Hiring Manager, Viewer roles defined in AGENT.md
+
+### ⏳ Section 10: Future Enhancements
+- Documented in AGENT.md for roadmap
+
+## File Structure
+
+```
+salesfe/
+├── AGENT.md (completed)
+├── CHANGES.md (this file)
+├── app/
+│   ├── components/
+│   │   └── Hero.tsx (updated)
