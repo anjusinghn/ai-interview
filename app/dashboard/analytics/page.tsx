@@ -67,3 +67,71 @@ export default function AnalyticsPage() {
       <div>
         <h1 className="text-3xl font-light tracking-tight text-white">Analytics & Reporting</h1>
         <p className="text-white/70 text-sm mt-1">Track recruitment metrics and performance</p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {metrics.map((metric, index) => {
+          const Icon = metric.icon
+          const isPositive = metric.change?.startsWith("+")
+          const isNegative = metric.change?.startsWith("-")
+          
+          return (
+            <motion.div
+              key={metric.title}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05 }}
+              className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div
+                  className="w-12 h-12 rounded-lg border-2 flex items-center justify-center"
+                  style={{ borderColor: metric.color, backgroundColor: `${metric.color}20` }}
+                >
+                  <Icon className="w-6 h-6" style={{ color: metric.color }} />
+                </div>
+                {metric.change && (
+                  <span
+                    className={`text-sm font-medium ${
+                      isPositive ? "text-green-400" : isNegative ? "text-red-400" : "text-white/70"
+                    }`}
+                  >
+                    {metric.change}
+                  </span>
+                )}
+              </div>
+              <p className="text-white/70 text-sm mb-1">{metric.title}</p>
+              <p className="text-3xl font-light text-white">{metric.value}</p>
+            </motion.div>
+          )
+        })}
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl"
+      >
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-light text-white">Funnel Velocity</h2>
+          <Calendar className="w-5 h-5 text-white/60" />
+        </div>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between py-3 border-b border-white/10">
+            <span className="text-white/70">Invitation → Scheduled</span>
+            <span className="text-white font-medium">2.3 days</span>
+          </div>
+          <div className="flex items-center justify-between py-3 border-b border-white/10">
+            <span className="text-white/70">Scheduled → Completed</span>
+            <span className="text-white font-medium">1.8 days</span>
+          </div>
+          <div className="flex items-center justify-between py-3 border-b border-white/10">
+            <span className="text-white/70">Completed → Shortlisted</span>
+            <span className="text-white font-medium">3.2 days</span>
+          </div>
+          <div className="flex items-center justify-between py-3">
+            <span className="text-white/70">Shortlisted → Hired</span>
+            <span className="text-white font-medium">5.5 days</span>
+          </div>
+        </div>
