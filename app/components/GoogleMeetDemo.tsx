@@ -44,3 +44,49 @@ export default function GoogleMeetDemo() {
             </div>
           </div>
 
+          {/* Participant 2 (Sales AI) */}
+          <div className="relative bg-blue-700 rounded-lg overflow-hidden aspect-video flex items-center justify-center text-white text-2xl font-bold shadow-sm">
+            <img
+              src="/placeholder.svg?height=200&width=300"
+              alt="Sales AI"
+              className="absolute inset-0 w-full h-full object-cover opacity-70"
+            />
+            <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-1 rounded-md text-sm">Sales AI</div>
+            <div className="absolute top-2 right-2 bg-black/60 p-1 rounded-full">
+              <MicOff size={16} className="text-white" />
+            </div>
+          </div>
+
+          {/* Participant 3 */}
+          <div className="relative bg-gray-800 rounded-lg overflow-hidden aspect-video flex items-center justify-center text-white text-2xl font-bold shadow-sm">
+            <img
+              src="/placeholder.svg?height=200&width=300"
+              alt="Participant 3"
+              className="absolute inset-0 w-full h-full object-cover opacity-70"
+            />
+            <div className="absolute bottom-2 left-2 bg-black/60 px-2 py-1 rounded-md text-sm">Bob</div>
+            <div className="absolute top-2 right-2 bg-black/60 p-1 rounded-full">
+              <Mic size={16} className="text-white" />
+            </div>
+          </div>
+        </div>
+
+        {/* Meet Controls */}
+        <div className="bg-white px-6 py-4 flex items-center justify-center space-x-6 border-t border-gray-200">
+          <Button variant="ghost" size="icon" className="bg-gray-100 hover:bg-gray-200 rounded-full p-2">
+            <Mic size={24} className="text-gray-700" />
+          </Button>
+          <Button variant="ghost" size="icon" className="bg-gray-100 hover:bg-gray-200 rounded-full p-2">
+            <Video size={24} className="text-gray-700" />
+          </Button>
+          <Button variant="ghost" size="icon" className="bg-red-500 hover:bg-red-600 rounded-full p-2">
+            <PhoneOff size={24} className="text-white" />
+          </Button>
+          <Button variant="ghost" size="icon" className="bg-gray-100 hover:bg-gray-200 rounded-full p-2">
+            <Hand size={24} className="text-gray-700" />
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
