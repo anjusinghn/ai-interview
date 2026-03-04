@@ -77,3 +77,82 @@ export function CandidateRanking({ candidates }: CandidateRankingProps) {
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-4">
+                  <div className={`w-10 h-10 rounded-full border-2 ${rankColors} flex items-center justify-center font-bold text-sm`}>
+                    #{index + 1}
+                  </div>
+                  <div>
+                    <h3 className="text-white font-medium text-lg">{candidate.name}</h3>
+                    <p className="text-white/60 text-sm">{candidate.email}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  {getConfidenceBadge(candidate.confidence)}
+                  <div className="text-right">
+                    <div className="text-3xl font-light text-white">{candidate.overallScore}</div>
+                    <div className="text-white/60 text-xs">Overall Score</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Score Breakdown */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Briefcase className="w-3.5 h-3.5 text-blue-400" />
+                    <span className="text-white/70 text-xs">Job Match</span>
+                  </div>
+                  <div className="text-white font-medium">{candidate.scores.jobMatch}/10</div>
+                </div>
+                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Star className="w-3.5 h-3.5 text-purple-400" />
+                    <span className="text-white/70 text-xs">Technical</span>
+                  </div>
+                  <div className="text-white font-medium">{candidate.scores.technicalCompetency}/10</div>
+                </div>
+                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                  <div className="flex items-center gap-2 mb-1">
+                    <MessageSquare className="w-3.5 h-3.5 text-green-400" />
+                    <span className="text-white/70 text-xs">Soft Skills</span>
+                  </div>
+                  <div className="text-white font-medium">{candidate.scores.softSkills}/10</div>
+                </div>
+                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Users className="w-3.5 h-3.5 text-orange-400" />
+                    <span className="text-white/70 text-xs">Culture Fit</span>
+                  </div>
+                  <div className="text-white font-medium">{candidate.scores.culturalFit}/10</div>
+                </div>
+              </div>
+
+              {/* Highlights */}
+              {candidate.highlights.length > 0 && (
+                <div>
+                  <p className="text-white/70 text-xs mb-2 font-medium">Key Highlights:</p>
+                  <ul className="space-y-1">
+                    {candidate.highlights.map((highlight, idx) => (
+                      <li key={idx} className="text-white/80 text-sm flex items-start gap-2">
+                        <span className="text-blue-400 mt-1">•</span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Recommendation */}
+              <div className={`mt-4 pt-4 border-t ${colors.border}`}>
+                <div className="flex items-center justify-between">
+                  <span className="text-white/70 text-sm">Recommendation:</span>
+                  <span className={`${colors.text} font-semibold capitalize`}>
+                    {candidate.recommendation.replace("-", " ")}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          )
+        })}
+      </div>
+    </div>
+  )
