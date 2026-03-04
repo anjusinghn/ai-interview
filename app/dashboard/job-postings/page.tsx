@@ -66,3 +66,70 @@ export default function JobPostingsPage() {
           </p>
           <Link href="/dashboard/job-postings/create">
             <Button className="font-semibold">
+              <Plus className="w-4 h-4 mr-2" />
+              Create Job Posting
+            </Button>
+          </Link>
+        </motion.div>
+      ) : (
+        <div className="grid gap-4">
+          {mockData.map((job, index) => (
+            <motion.div
+              key={job.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 hover:bg-white/5 transition-all hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-2">
+                    <h3 className="text-lg font-medium text-white">{job.title}</h3>
+                    <span
+                      className={`text-xs px-2 py-1 rounded-full border ${
+                        job.status === "published"
+                          ? "bg-green-400/10 border-green-400/20 text-green-400"
+                          : "bg-yellow-400/10 border-yellow-400/20 text-yellow-400"
+                      }`}
+                    >
+                      {job.status}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4 text-sm text-white/60">
+                    <span>{job.department}</span>
+                    <span>•</span>
+                    <span>{job.location}</span>
+                    <span>•</span>
+                    <span>{job.employmentType}</span>
+                    <span>•</span>
+                    <span>{job.experienceLevel}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Link href={`/booking/${job.id}`} target="_blank">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-white/80 hover:text-white hover:bg-white/10"
+                    >
+                      View
+                    </Button>
+                  </Link>
+                  <Link href={`/dashboard/job-postings/${job.id}/edit`}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-white/80 hover:text-white hover:bg-white/10"
+                    >
+                      Edit
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
