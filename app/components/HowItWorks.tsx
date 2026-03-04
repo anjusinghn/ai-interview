@@ -55,3 +55,59 @@ const steps = [
     step: "1",
   },
   {
+    icon: RunsIcon,
+    title: "AI Conducts Interviews",
+    description: "Schedules and runs natural screening conversations automatically.",
+    step: "2",
+  },
+  {
+    icon: AutoIcon,
+    title: "Get Ranked Insights",
+    description: "Review detailed reports with hiring recommendations and scores.",
+    step: "3",
+  },
+]
+
+export default function HowItWorks() {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, margin: "-100px" })
+
+  return (
+    <section id="how-it-works" className="ocean-bg pt-4 md:pt-6 pb-12 md:pb-16 relative overflow-hidden" ref={ref}>
+      {/* Different shade overlay with slanted bottom clip to blend edge */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(0,23,43,0.10), rgba(0,43,76,0.30), rgba(0,62,115,0.60))",
+          clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 80px), 0 100%)",
+        }}
+      />
+      <div className="container mx-auto px-4 max-w-6xl relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center mb-12 md:mb-16"
+        >
+          <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">
+            How It Works
+          </h2>
+          <p className="text-lg text-white/70 max-w-2xl mx-auto">
+            Three simple steps to automate your hiring pipeline
+          </p>
+        </motion.div>
+
+        <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+          {steps.map((step, index) => (
+            <motion.div
+              key={step.title}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.15,
+                ease: "easeOut",
+              }}
+              whileHover={{ y: -4 }}
+              className="relative flex flex-col items-center text-center max-w-xs w-full"
