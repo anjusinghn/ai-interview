@@ -64,3 +64,68 @@ async function refreshAccessToken(account: GoogleAccount) {
   }
 }
 
+function mapGoogleEvent(event: any) {
+  if (!event) return null
+
+  const start = event.start?.dateTime ?? event.start?.date ?? null
+  if (!start) return null
+
+  const end = event.end?.dateTime ?? event.end?.date ?? undefined
+
+  return {
+    id: String(event.id ?? ""),
+    title: event.summary ?? "Untitled meeting",
+    start,
+    end,
+    hangoutLink: event.hangoutLink ?? event.conferenceData?.entryPoints?.[0]?.uri ?? null,
+  }
+}
+
+export async function GET() {
+  const session = await getAuthSession()
+
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "Unauthorized", connected: false }, { status: 401 })
+  }
+
+  const account = await prisma.account.findFirst({
+    where: {
+      userId: session.user.id,
+      provider: PROVIDER_ID,
+    },
+  })
+
+  if (!account) {
+    return NextResponse.json({ error: "Google account not connected", connected: false }, { status: 404 })
+  }
+
+  if (!account.access_token) {
+    return NextResponse.json({
+      error: "Missing Google access token",
+      connected: true,
+      provider: PROVIDER_ID,
+      action: "reauthorize",
+    }, { status: 400 })
+  }
+
+  let accessToken = account.access_token
+
+  const params = new URLSearchParams({
+    maxResults: "15",
+    singleEvents: "true",
+    orderBy: "startTime",
+    timeMin: new Date().toISOString(),
+  })
+
+  const requestEvents = async (token: string) =>
+    fetch(`${CALENDAR_EVENTS_ENDPOINT}?${params.toString()}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    })
+
+  let eventsResponse = await requestEvents(accessToken)
+
+  if (eventsResponse.status === 401) {
