@@ -35,3 +35,40 @@ export function TagInput({ value, onChange, placeholder = "Add tag...", classNam
 
   const removeTag = (index: number) => {
     onChange(value.filter((_, i) => i !== index))
+  }
+
+  return (
+    <div className={cn("space-y-2", className)}>
+      <Input
+        type="text"
+        value={inputValue}
+        onChange={(e) => setInputValue(e.target.value)}
+        onKeyDown={handleKeyDown}
+        onBlur={addTag}
+        placeholder={placeholder}
+        className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-white/40"
+      />
+      {value.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {value.map((tag, index) => (
+            <Badge
+              key={index}
+              variant="secondary"
+              className="bg-white/20 text-white border-white/30 hover:bg-white/30 px-2 py-1 text-xs"
+            >
+              {tag}
+              <button
+                type="button"
+                onClick={() => removeTag(index)}
+                className="ml-1.5 hover:text-white/70 focus:outline-none"
+                aria-label={`Remove ${tag}`}
+              >
+                <X className="w-3 h-3" />
+              </button>
+            </Badge>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
