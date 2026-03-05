@@ -59,3 +59,63 @@ The conversation feels natural as the AI greets, discusses experience, asks situ
 The interviewer adjusts tone and depth based on candidate responses and role seniority
 
 It records metrics including
+
+Communication clarity
+
+Confidence and emotional tone
+
+Knowledge relevance
+
+Response time
+
+Attitude and fit assessment
+
+After each session, the AI generates a concise yet detailed Screening Summary Report for the recruiter
+
+5. Candidate Ranking & Insights
+
+The AI automatically scores and ranks all interviewed candidates based on:
+
+Job requirements match
+
+Technical competency
+
+Soft skills and communication
+
+Cultural fit indicators
+
+Overall hiring recommendation
+
+Recruiters see each candidate with a visual score card, transcript highlights, and actionable insights
+
+The system flags top performers and suggests next steps such as scheduling follow up interviews or sending offers
+
+6. Seamless Integrations
+
+The platform connects with popular tools to streamline workflows:
+
+Google Meet for video interviews
+
+Calendar APIs for automated scheduling
+
+LinkedIn for profile enrichment
+
+Email providers for branded outreach
+
+ATS systems for candidate data sync
+
+All integrations are secure, permission based, and require minimal setup
+
+7. Analytics & Reporting
+
+The dashboard provides real time metrics on:
+
+Time to hire and funnel velocity
+
+Interview completion and no show rates
+
+Average candidate scores by role
+
+AI confidence levels in recommendations
+
+Diversity and sourcing insights
