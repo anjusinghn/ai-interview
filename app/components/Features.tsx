@@ -66,3 +66,71 @@ function GlassGoogleMeet() {
       </div>
 
       {/* 2-person grid fills the remaining space */}
+      <div className="flex-1 grid grid-cols-2 gap-1 p-2 pt-4">
+        {/* Jamie */}
+        <div className="flex items-center justify-center bg-white/10 backdrop-blur-sm rounded-lg text-white text-sm">
+          Jamie
+        </div>
+
+        {/* You / Saleslift AI */}
+        <div className="flex items-center justify-center bg-indigo-400/20 backdrop-blur-sm rounded-lg text-white font-semibold text-sm">
+          Saleslift AI
+        </div>
+      </div>
+
+      {/* Control bar */}
+      <div className="bg-white/10 backdrop-blur-sm flex items-center justify-center gap-6 py-2 text-white/80">
+        <Mic className="w-4 h-4" />
+        <Phone className="w-4 h-4 rotate-135" />
+        <Video className="w-4 h-4" />
+      </div>
+    </div>
+  )
+}
+
+/* --------------------------------------------------------------------------- */
+/* Features Section                                                            */
+/* --------------------------------------------------------------------------- */
+export default function Features() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: "-80px" })
+
+  return (
+    <section id="features" ref={ref} className="ocean-bg pt-20 md:pt-24 pb-24 relative overflow-hidden">
+      {/* Different shade overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#00172B]/10 via-[#00172B]/25 to-[#002B4C]/50"></div>
+      <div className="container mx-auto px-4 max-w-6xl relative z-10">
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">
+            Features
+          </h2>
+          <p className="text-lg text-white/70 max-w-2xl mx-auto">
+            Automate every step of candidate screening with intelligent AI
+          </p>
+        </motion.div>
+
+        {/* Glass card grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 grid-flow-dense">
+          {features.map((f, i) => (
+            <motion.div
+              key={f.title}
+              initial={{ opacity: 0, y: 16 }}
+              animate={inView ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.4, delay: i * 0.08, ease: "easeOut" }}
+              className={[
+                f.large ? "col-span-2 row-span-2" : "",
+                f.wide ? "col-span-2 md:col-span-4" : "",
+              ].join(" ")}
+            >
+              <div className="h-full p-6 bg-white/5 backdrop-blur-lg border border-white/15 rounded-3xl shadow-lg flex flex-col">
+                {/* Icon */}
+                <div className="mb-4">
+                  <div className="w-9 h-9 rounded-lg bg-white/15 backdrop-blur-sm flex items-center justify-center">
+                    {f.title === "AI Sales Rep" ? (
+                      <div
