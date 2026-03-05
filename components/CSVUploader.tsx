@@ -67,3 +67,71 @@ export function CSVUploader({ onFileUpload, expectedHeaders = [], className }: C
     setUploadSuccess(false)
 
     try {
+      const text = await file.text()
+      const { headers, rows } = parseCSV(text)
+
+      // Validate headers
+      const headerErrors = validateHeaders(headers)
+      if (headerErrors.length > 0) {
+        setErrors(headerErrors)
+        setIsProcessing(false)
+        return
+      }
+
+      // Validate data (basic checks)
+      const dataErrors: string[] = []
+      rows.forEach((row, index) => {
+        // Check for email validity if Mail field exists
+        if (row.Mail && !row.Mail.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+          dataErrors.push(`Row ${index + 2}: Invalid email format`)
+        }
+        // Check for URL validity if Portfolio/LinkedIn exists
+        ;['Portfolio', 'Linkedin'].forEach(field => {
+          if (row[field] && !row[field].match(/^https?:\/\/.+/)) {
+            dataErrors.push(`Row ${index + 2}: Invalid ${field} URL`)
+          }
+        })
+      })
+
+      if (dataErrors.length > 0) {
+        setErrors(dataErrors.slice(0, 5)) // Show first 5 errors
+        if (dataErrors.length > 5) {
+          setErrors(prev => [...prev, `...and ${dataErrors.length - 5} more errors`])
+        }
+        setIsProcessing(false)
+        return
+      }
+
+      // Success
+      onFileUpload(rows, headers)
+      setUploadSuccess(true)
+      setTimeout(() => setUploadSuccess(false), 3000)
+    } catch (error) {
+      setErrors([error instanceof Error ? error.message : "Failed to parse CSV file"])
+    } finally {
+      setIsProcessing(false)
+    }
+  }
+
+  const handleDrop = useCallback((e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setDragActive(false)
+
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      const droppedFile = e.dataTransfer.files[0]
+      if (droppedFile.type === 'text/csv' || droppedFile.name.endsWith('.csv')) {
+        setFile(droppedFile)
+        processFile(droppedFile)
+      } else {
+        setErrors(["Please upload a CSV file"])
+      }
+    }
+  }, [])
+
+  const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const selectedFile = e.target.files[0]
+      setFile(selectedFile)
+      processFile(selectedFile)
+    }
