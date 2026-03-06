@@ -163,3 +163,85 @@ export default function PlaygroundPage() {
   }
 
   const toggleDoc = (id: string) => {
+    const next = new Set(selDocs)
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    setSelDocs(next)
+    try { localStorage.setItem("sl_pg_sel_docs", JSON.stringify(Array.from(next))) } catch {}
+  }
+
+  const selectAllKB = () => {
+    const all = new Set(kbPages.map(p => p.url))
+    setSelKB(all)
+    try { localStorage.setItem("sl_pg_sel_kb", JSON.stringify(Array.from(all))) } catch {}
+  }
+  const clearKB = () => { setSelKB(new Set()); try { localStorage.setItem("sl_pg_sel_kb", JSON.stringify([])) } catch {} }
+
+  const selectAllDocs = () => {
+    const all = new Set(docs.map(d => d.id))
+    setSelDocs(all)
+    try { localStorage.setItem("sl_pg_sel_docs", JSON.stringify(Array.from(all))) } catch {}
+  }
+  const clearDocs = () => { setSelDocs(new Set()); try { localStorage.setItem("sl_pg_sel_docs", JSON.stringify([])) } catch {} }
+
+  const send = async () => {
+    const q = input.trim()
+    if (!q || loading) return
+    setError(null)
+    setMessages(prev => [...prev, { role: "user", content: q }])
+    setInput("")
+    setLoading(true)
+    try {
+      const selectedKB = kbPages.filter(p => selKB.has(p.url)).map(p => ({ title: p.title, url: p.url, content: p.content }))
+      const selectedDocs = docs.filter(d => selDocs.has(d.id)).map(d => ({ id: d.id, title: d.title, body: d.body, filename: d.filename }))
+      const sourceFilter = selKB.size ? Array.from(selKB) : undefined
+      const res = await fetch(`${backendUrl}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: q,
+          reset: messages.length === 0,
+          kbPages: selectedKB,
+          documents: selectedDocs,
+          // guide backend to restrict retrieval to the selected KB pages
+          ...(sourceFilter ? { sources: sourceFilter } : {}),
+          profile: {
+            companyBio: assistant?.bio || undefined,
+            salesIntent: assistant?.intent || undefined,
+            successCriteria: assistant?.success || undefined,
+            agenda: Array.isArray(assistant?.agenda) && assistant.agenda.length ? assistant.agenda : undefined,
+          },
+        })
+      })
+      const data = await res.json()
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || `Request failed (${res.status})`)
+      }
+      setMessages(prev => [...prev, { role: "assistant", content: data.answer }])
+    } catch (e: any) {
+      setError(e?.message || "Failed to chat")
+      setMessages(prev => [...prev, { role: "assistant", content: "Sorry — I couldn’t get a response right now." }])
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const clearChat = () => {
+    setError(null)
+    setMessages([])
+    setInput("")
+  }
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault()
+      send()
+    }
+  }
+
+  return (
+    <>
+    <div className="space-y-4">
+      <div className="bg-[#00172B]/80 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-2xl">
+        <div className="flex items-start justify-between gap-3">
+          <div>
