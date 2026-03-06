@@ -166,3 +166,86 @@ export default function EditJobPostingPage() {
   }
 
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setFormData({ ...formData, companyLogo: reader.result as string })
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  const isFormValid =
+    formData.title &&
+    formData.department &&
+    formData.location &&
+    formData.employmentType &&
+    formData.experienceLevel &&
+    formData.summary &&
+    formData.responsibilities.length > 0 &&
+    formData.requiredSkills.length > 0
+
+  const tabs = [
+    { id: "basics" as TabType, label: "Basics" },
+    { id: "description" as TabType, label: "Description" },
+    { id: "slots" as TabType, label: "Slots" },
+  ]
+
+  const basicsCompleted = Boolean(
+    formData.title &&
+    formData.department
+  )
+  const descriptionCompleted = Boolean(
+    formData.summary && formData.responsibilities.length > 0
+  )
+  const slotsCompleted = Boolean(startDate && endDate && selectedTimeSlots.length > 0)
+  const completedCount = [basicsCompleted, descriptionCompleted, slotsCompleted].filter(Boolean).length
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center gap-4">
+        <Link href="/dashboard/job-postings">
+          <Button variant="ghost" size="icon" className="text-white/80 hover:text-white hover:bg-white/10">
+            <ArrowLeft className="w-5 h-5" />
+          </Button>
+        </Link>
+        <div>
+          <h1 className="text-3xl font-light tracking-tight text-white">Edit Job Posting</h1>
+          <p className="text-white/70 text-sm mt-1">Update job posting details</p>
+        </div>
+      </div>
+
+      {/* Horizontal Tabs */}
+      <div className="border-b border-white/10">
+        <div className="flex items-center justify-between">
+          <div className="flex gap-1">
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.id
+              const isCompleted = 
+                (tab.id === "basics" && formData.title && formData.department) ||
+                (tab.id === "description" && formData.summary && formData.responsibilities.length > 0) ||
+                (tab.id === "slots" && startDate && endDate && selectedTimeSlots.length > 0)
+              
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`
+                    px-6 py-3 text-sm font-medium transition-all relative
+                    ${isActive
+                      ? 'text-white bg-white/5'
+                      : 'text-white/60 hover:text-white/80 hover:bg-white/5'
+                    }
+                  `}
+                >
+                  {tab.label}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeTab"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500"
+                    />
+                  )}
+                  {isCompleted && !isActive && (
+                    <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-green-400" />
