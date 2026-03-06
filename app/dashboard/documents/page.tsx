@@ -141,3 +141,74 @@ export default function DocumentsPage() {
               <stop offset="0%" stopColor="rgba(59,130,246,0.35)" />
               <stop offset="100%" stopColor="rgba(147,197,253,0.22)" />
             </linearGradient>
+            <clipPath id="docClip"><rect x="0" y="0" rx="16" ry="16" width="100%" height="100%"/></clipPath>
+          </defs>
+          <g clipPath="url(#docClip)">
+            <path d="M0,120 C60,95 120,145 180,120 C240,95 300,145 360,120 C420,95 480,145 540,120 C600,95 660,145 720,120 L720,160 L0,160 Z" fill="url(#docWave1)">
+              <animate attributeName="transform" attributeType="XML" type="translate" from="-60 0" to="0 0" dur="12s" repeatCount="indefinite"/>
+            </path>
+            <path d="M0,136 C60,111 120,160 180,136 C240,111 300,160 360,136 C420,111 480,160 540,136 C600,111 660,160 720,136 L720,160 L0,160 Z" fill="url(#docWave2)">
+              <animate attributeName="transform" attributeType="XML" type="translate" from="0 0" to="60 0" dur="13s" repeatCount="indefinite"/>
+            </path>
+          </g>
+        </svg>
+
+        <div className="relative z-10 flex flex-col items-center text-center gap-4">
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            className="group relative inline-flex items-center gap-3 rounded-2xl px-5 py-3 border border-white/25 bg-white/10 hover:bg-white/15 transition-all shadow-lg"
+          >
+            <span className="relative">
+              <span className="absolute inset-0 rounded-xl blur-md bg-blue-400/30 opacity-0 group-hover:opacity-100 transition" />
+              <UploadCloud className="w-5 h-5 text-white/90" />
+            </span>
+            <span className="text-white font-semibold">Upload documents</span>
+            <span className="text-white/70 text-xs">TXT, MD, CSV, JSON, PDF, DOCX</span>
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept={accept}
+            multiple
+            className="hidden"
+            onChange={(e) => handleFiles(e.target.files)}
+          />
+          <p className="text-white/70 text-xs">or drag & drop here</p>
+        </div>
+      </div>
+
+      {/* Manual add removed per request */}
+
+      {docs.length > 0 && (
+        <div className="bg-[#00172B]/90 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-2xl">
+          <div className="grid md:grid-cols-2 gap-4">
+            {docs.map((d) => (
+              <div key={d.id} className="rounded-lg border border-white/15 bg-white/5 p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="font-medium text-sm truncate pr-2">
+                    {d.title}
+                    {d.filename ? <span className="ml-2 text-white/50 text-[11px]">({d.filename})</span> : null}
+                  </h4>
+                  <button onClick={() => remove(d.id)} className="text-white/70 hover:text-white text-xs border border-white/20 rounded px-2 py-1">
+                    Remove
+                  </button>
+                </div>
+                {d.error && (
+                  <p className="text-red-300 text-xs mb-2">{d.error}</p>
+                )}
+                <p className="text-white/80 text-sm whitespace-pre-wrap max-h-40 overflow-auto">
+                  {d.body || ""}
+                </p>
+                {d.size !== undefined && (
+                  <p className="text-white/50 text-[11px] mt-2">
+                    {d.type || ""} · {(d.size / 1024).toFixed(1)} KB
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
