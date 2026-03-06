@@ -128,3 +128,68 @@ export function renderMarkdownToHtml(src: string): string {
     // blockquote
     const bq = raw.match(/^>\s+(.*)$/)
     if (bq) {
+      flushParagraph(pbuf)
+      if (!inBlockquote) {
+        flushList()
+        inBlockquote = true
+        out.push('<blockquote>')
+      }
+      out.push(`<p>${renderInline(escapeHtml(bq[1]))}</p>`)
+      i++
+      // close if next line not a quote
+      if (i < lines.length && !/^>\s+/.test(lines[i])) {
+        flushBlockquote()
+      }
+      continue
+    } else if (inBlockquote) {
+      flushBlockquote()
+    }
+
+    // lists
+    let li: RegExpMatchArray | null
+    if ((li = raw.match(/^[-*]\s+(.*)$/))) {
+      flushParagraph(pbuf)
+      if (listType !== 'ul') {
+        flushList()
+        listType = 'ul'
+        out.push('<ul>')
+      }
+      out.push(`<li>${renderInline(escapeHtml(li[1]))}</li>`)
+      i++
+      if (i < lines.length && !/^([-*]|\d+\.)\s+/.test(lines[i])) {
+        flushList()
+      }
+      continue
+    }
+    if ((li = raw.match(/^(\d+)\.\s+(.*)$/))) {
+      flushParagraph(pbuf)
+      if (listType !== 'ol') {
+        flushList()
+        listType = 'ol'
+        out.push('<ol>')
+      }
+      out.push(`<li>${renderInline(escapeHtml(li[2]))}</li>`)
+      i++
+      if (i < lines.length && !/^([-*]|\d+\.)\s+/.test(lines[i])) {
+        flushList()
+      }
+      continue
+    }
+
+    // blank line -> paragraph break
+    if (/^\s*$/.test(raw)) {
+      flushParagraph(pbuf)
+      i++
+      continue
+    }
+
+    // otherwise accumulate paragraph
+    pbuf.push(raw)
+    i++
+  }
+
+  closeAllBlocks()
+
+  return out.join('')
+}
+
