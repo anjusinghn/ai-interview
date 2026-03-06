@@ -186,3 +186,96 @@ export default function CreateJobPostingPage() {
     { id: "basics" as TabType, label: "Basics" },
     { id: "description" as TabType, label: "Description" },
     { id: "slots" as TabType, label: "Slots" },
+  ]
+
+  const basicsCompleted = Boolean(
+    formData.title &&
+    formData.department
+  )
+  const descriptionCompleted = Boolean(
+    formData.summary && formData.responsibilities.length > 0
+  )
+  const slotsCompleted = Boolean(startDate && endDate && selectedTimeSlots.length > 0)
+  const completedCount = [basicsCompleted, descriptionCompleted, slotsCompleted].filter(Boolean).length
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center gap-4">
+        <Link href="/dashboard/job-postings">
+          <Button variant="ghost" size="icon" className="text-white/80 hover:text-white hover:bg-white/10">
+            <ArrowLeft className="w-5 h-5" />
+          </Button>
+        </Link>
+        <div>
+          <h1 className="text-3xl font-light tracking-tight text-white">Create Job Posting</h1>
+          <p className="text-white/70 text-sm mt-1">Fill in the details below</p>
+        </div>
+      </div>
+
+      {/* Horizontal Tabs */}
+      <div className="border-b border-white/10">
+        <div className="flex items-center justify-between">
+          <div className="flex gap-1">
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.id
+              const isCompleted = 
+                (tab.id === "basics" && formData.title && formData.department) ||
+                (tab.id === "description" && formData.summary && formData.responsibilities.length > 0) ||
+                (tab.id === "slots" && startDate && endDate && selectedTimeSlots.length > 0)
+              
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`
+                    px-6 py-3 text-sm font-medium transition-all relative
+                    ${isActive
+                      ? 'text-white bg-white/5'
+                      : 'text-white/60 hover:text-white/80 hover:bg-white/5'
+                    }
+                  `}
+                >
+                  {tab.label}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeTab"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500"
+                    />
+                  )}
+                  {isCompleted && !isActive && (
+                    <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-green-400" />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+          <div className="flex items-center gap-3 px-4 py-2">
+            <div className="w-28 h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-blue-500"
+                style={{ width: `${(completedCount / tabs.length) * 100}%` }}
+              />
+            </div>
+            <div className="text-xs text-white/60">
+              {completedCount} / {tabs.length} completed
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tab Content */}
+      <AnimatePresence mode="wait">
+        {activeTab === "basics" && (
+          <motion.div
+            key="basics"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            transition={{ duration: 0.3 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-4"
+          >
+            <h2 className="text-xl font-light text-white mb-4">Basics</h2>
+
+            {/* Company Logo Upload */}
+            <div className="space-y-2">
