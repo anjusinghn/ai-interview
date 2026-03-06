@@ -96,3 +96,100 @@ function CandidateManager({
           <Label className="text-white/90">Upload Candidates CSV *</Label>
           <CSVUploader
             onFileUpload={handleCSVUpload}
+            expectedHeaders={["Name", "Phno", "Mail", "Resume", "Portfolio", "Linkedin"]}
+          />
+          {errors.csv && <p className="text-red-400 text-xs">{errors.csv}</p>}
+          {candidates.length > 0 && (
+            <p className="text-green-400 text-sm">✓ {candidates.length} candidates loaded</p>
+          )}
+        </div>
+      </div>
+
+      {/* Candidates Table */}
+      {candidates.length > 0 && (
+        <div className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl overflow-hidden shadow-2xl">
+          {/* Filters */}
+          <div className="p-4 border-b border-white/10 flex items-center gap-4">
+            <div className="flex-1">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50" />
+                <Input
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value)
+                    setCurrentPage(1)
+                  }}
+                  placeholder="Search by name or email..."
+                  className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-white/60">Per page:</span>
+              <Select value={itemsPerPage.toString()} onValueChange={(value) => {
+                setItemsPerPage(parseInt(value))
+                setCurrentPage(1)
+              }}>
+                <SelectTrigger className="w-[80px] h-9 bg-white/10 border-white/20 text-white text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  <SelectItem value="5">5</SelectItem>
+                  <SelectItem value="10">10</SelectItem>
+                  <SelectItem value="25">25</SelectItem>
+                  <SelectItem value="50">50</SelectItem>
+                  <SelectItem value="100">100</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Table */}
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow className="border-white/10 hover:bg-white/5">
+                  <TableHead className="text-white/90 font-medium">Name</TableHead>
+                  <TableHead className="text-white/90 font-medium">Email</TableHead>
+                  <TableHead className="text-white/90 font-medium">Phone</TableHead>
+                  <TableHead className="text-white/90 font-medium">Resume</TableHead>
+                  <TableHead className="text-white/90 font-medium">Portfolio</TableHead>
+                  <TableHead className="text-white/90 font-medium">LinkedIn</TableHead>
+                  <TableHead className="text-white/90 font-medium w-20">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {paginatedCandidates.map((candidate, index) => (
+                  <motion.tr
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.02 }}
+                    className="border-white/10 hover:bg-white/5 transition-colors"
+                  >
+                    <TableCell 
+                      className="text-white font-medium cursor-pointer hover:text-blue-300 transition-colors"
+                      onClick={() => openCandidateEdit(candidate, startIndex + index)}
+                    >
+                      {candidate.Name}
+                    </TableCell>
+                    <TableCell className="text-white/80 text-sm">{candidate.Mail}</TableCell>
+                    <TableCell className="text-white/80 text-sm">{candidate.Phno}</TableCell>
+                    <TableCell>
+                      {candidate.Resume && (
+                        <a
+                          href={candidate.Resume}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-xs"
+                        >
+                          <FileText className="w-3 h-3" />
+                          View
+                        </a>
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      {candidate.Portfolio && (
+                        <a
+                          href={candidate.Portfolio}
+                          target="_blank"
