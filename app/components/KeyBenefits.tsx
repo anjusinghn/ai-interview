@@ -100,3 +100,53 @@ export default function KeyBenefits() {
                 <p className="text-xs opacity-70 leading-relaxed text-white/70">
                   {b.description}
                 </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Mobile: Horizontal infinite loop */}
+        <div className="relative overflow-hidden md:hidden">
+          <motion.div
+            animate={{
+              x: [0, -50 * benefits.length],
+            }}
+            transition={{
+              duration: 7,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="flex gap-3"
+          >
+            {/* Duplicate items for seamless loop */}
+            {[...benefits, ...benefits].map((b, idx) => (
+              <motion.div
+                key={`mobile-${b.title}-${idx}`}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={inView ? { opacity: 1, scale: 1 } : {}}
+                transition={{ duration: 0.3, delay: (idx % benefits.length) * 0.1, ease: "easeOut" }}
+                className="flex-shrink-0 w-56 p-3.5 bg-white/8 backdrop-blur-xl border border-white/20 rounded-xl shadow-lg"
+              >
+                <div className="mb-3">
+                  <div className="w-7 h-7 bg-white/10 backdrop-blur-sm border border-white/20 rounded-md flex items-center justify-center">
+                    <b.icon className="w-3.5 h-3.5 text-white/80" />
+                  </div>
+                </div>
+                <h3 className="text-xs font-medium mb-1.5 leading-tight text-white/90">
+                  {b.title}
+                </h3>
+                <p className="text-[11px] opacity-70 leading-relaxed text-white/70">
+                  {b.description}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+      {/* section separator line - inset from edges */}
+      <div className="mt-6 md:mt-8 mb-0 px-4">
+        <div className="mx-auto h-px w-[88%] md:w-[80%] bg-white/25 rounded-full" />
+      </div>
+    </section>
+  )
+}

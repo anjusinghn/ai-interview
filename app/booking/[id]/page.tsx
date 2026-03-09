@@ -176,3 +176,92 @@ export default function BookingPage() {
                   {/* Salary */}
                   {(jobData.salaryMin || jobData.salaryMax) && (
                     <div className="flex items-center gap-3 px-4 py-4 rounded-xl bg-white/5 border border-white/10">
+                      <DollarSign className="w-6 h-6 text-white/70" />
+                      <div>
+                        <div className="text-xs text-white/60 uppercase tracking-wider">Salary Range</div>
+                        <div className="text-white font-medium text-lg">
+                          {jobData.salaryMin && `$${parseInt(jobData.salaryMin).toLocaleString()}`}
+                          {jobData.salaryMin && jobData.salaryMax && " - "}
+                          {jobData.salaryMax && `$${parseInt(jobData.salaryMax).toLocaleString()}`}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Summary */}
+                  <div className="border-t border-white/10 pt-6">
+                    <h4 className="text-lg font-medium text-white mb-3">About the Role</h4>
+                    <div className="text-white/70 text-sm leading-relaxed space-y-2">
+                      {jobData.summary.split('\n').map((point, index) => (
+                        <div key={index} className="flex items-start gap-2">
+                          <span className="text-blue-400 mt-1">•</span>
+                          <span>{point.replace('• ', '')}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Responsibilities */}
+                  {jobData.responsibilities.length > 0 && (
+                    <div className="border-t border-white/10 pt-6">
+                      <h4 className="text-lg font-medium text-white mb-3">Key Responsibilities</h4>
+                      <div className="space-y-2">
+                        {jobData.responsibilities.map((responsibility, index) => (
+                          <div key={index} className="flex items-start gap-2 text-white/70 text-sm">
+                            <span className="text-blue-400 mt-0.5">•</span>
+                            <span>{responsibility}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+
+              {/* Right Column: Booking Interface */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4 }}
+                className="lg:sticky lg:top-8 h-fit"
+              >
+                <div className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl overflow-hidden">
+                  {/* Calendar Section */}
+                  <div className="p-6 md:p-8 space-y-6">
+                    <div>
+                      <h4 className="text-sm font-medium text-white mb-4 uppercase tracking-wider">Select a date</h4>
+                      
+                      {/* Month Navigation */}
+                      <div className="flex items-center justify-between mb-6">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={handlePreviousMonth}
+                          className="text-white/80 hover:text-white hover:bg-white/10"
+                        >
+                          <ChevronLeft className="w-5 h-5" />
+                        </Button>
+                        <span className="text-white font-medium text-lg">
+                          {format(currentMonth, "MMMM yyyy")}
+                        </span>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={handleNextMonth}
+                          className="text-white/80 hover:text-white hover:bg-white/10"
+                        >
+                          <ChevronRight className="w-5 h-5" />
+                        </Button>
+                      </div>
+
+                      {/* Calendar */}
+                      <div className="flex justify-center">
+                        <div className="[&_.rdp]:w-full [&_.rdp-month]:w-full [&_.rdp-weekdays]:grid [&_.rdp-weekdays]:grid-cols-7 [&_.rdp-week]:grid [&_.rdp-week]:grid-cols-7 [&_.rdp-day]:aspect-square w-full max-w-md">
+                          <Calendar
+                            mode="single"
+                            selected={selectedDate}
+                            onSelect={setSelectedDate}
+                            month={currentMonth}
+                            onMonthChange={setCurrentMonth}
+                            disabled={(date) => date < new Date()}
+                            className="rounded-lg bg-white/5 border border-white/10 text-white mx-auto"
