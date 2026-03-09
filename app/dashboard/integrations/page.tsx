@@ -106,3 +106,56 @@ export default function IntegrationsPage() {
                 </div>
               </div>
               
+              <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                {integration.connected ? (
+                  <div className="flex items-center gap-2 text-green-400 text-sm">
+                    <Check className="w-4 h-4" />
+                    <span>Connected</span>
+                  </div>
+                ) : (
+                  <span className="text-white/60 text-sm">Not connected</span>
+                )}
+                
+                <div className="flex items-center gap-2">
+                  {integration.connected && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-white/70 hover:text-white hover:bg-white/10"
+                    >
+                      <Settings className="w-4 h-4" />
+                    </Button>
+                  )}
+                  <Button
+                    size="sm"
+                    variant={integration.connected ? "ghost" : "default"}
+                    onClick={() => toggleConnection(integration.id)}
+                    className={integration.connected 
+                      ? "border border-white/20 text-white hover:bg-white/10 bg-transparent"
+                      : "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
+                    }
+                  >
+                    {integration.connected ? "Disconnect" : "Connect"}
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          )
+        })}
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="rounded-xl border border-blue-500/20 bg-blue-500/10 p-6"
+      >
+        <h3 className="text-blue-300 font-medium mb-2">Secure & Compliant</h3>
+        <p className="text-blue-200/80 text-sm">
+          All integrations are encrypted and require permission-based access. We are GDPR and SOC 2 compliant, 
+          ensuring your data and candidates' information remain secure.
+        </p>
+      </motion.div>
+    </div>
+  )
+}
