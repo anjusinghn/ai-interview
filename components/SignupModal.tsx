@@ -154,3 +154,81 @@ export function SignupModal({ open, onOpenChange }: SignupModalProps) {
                 type="email"
                 value={workEmail}
                 onChange={(e) => {
+                  setWorkEmail(e.target.value)
+                  if (errors.workEmail) {
+                    setErrors({ ...errors, workEmail: "" })
+                  }
+                }}
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-white/40 focus:ring-white/40"
+                placeholder="you@company.com"
+                autoComplete="email"
+              />
+              <AnimatePresence>
+                {errors.workEmail && (
+                  <motion.p
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="text-red-400 text-xs"
+                  >
+                    {errors.workEmail}
+                  </motion.p>
+                )}
+                {showDomainHint && !errors.workEmail && (
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-blue-400 text-xs"
+                  >
+                    ✓ Work email from {emailDomain}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <Button
+              onClick={handleGoogleSignIn}
+              disabled={!isFormValid || isLoading}
+              className="w-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:-translate-y-0.5"
+            >
+              {isLoading ? (
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span>Processing...</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <img src="/google.svg" alt="Google" className="w-4 h-4" />
+                  <span>Continue with Google</span>
+                </div>
+              )}
+            </Button>
+
+            <p className="text-xs text-white/60 text-center">
+              By continuing, you agree to our Terms of Service and Privacy Policy
+            </p>
+          </motion.div>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog open={showMismatchDialog} onOpenChange={setShowMismatchDialog}>
+        <AlertDialogContent className="bg-[#00172B]/95 border-white/20 text-white">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Email Domain Mismatch</AlertDialogTitle>
+            <AlertDialogDescription className="text-white/70">
+              The email domain from your Google account doesn't match the work email you entered. Do you want to continue anyway?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction
+              onClick={() => setShowMismatchDialog(false)}
+              className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700"
+            >
+              Continue
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  )
+}
