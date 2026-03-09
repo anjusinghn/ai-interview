@@ -134,3 +134,71 @@ export function AgendaComponent({
                   )}
                 </div>
                 {/* Remove connection line */}
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={addAgendaItem}
+              className="w-full py-2 border border-dashed border-white/20 rounded-lg text-white/60 hover:text-white hover:border-white/40 transition-colors text-sm"
+            >
+              + Add Agenda Item
+            </button>
+          </div>
+
+          {/* Right side: Questions cards */}
+          <div className="w-72 space-y-2">
+            <h4 className="text-sm font-medium text-white/90 mb-3">Follow-up Questions</h4>
+            {agendaItems.map((item, agendaIdx) => (
+              <div key={`questions-${agendaIdx}`} className="space-y-1">
+                <div className="text-xs text-white/60 mb-1">
+                  Agenda #{agendaIdx + 1}: {item.text.slice(0, 25)}{item.text.length > 25 ? '...' : ''}
+                </div>
+                {item.questions.length > 0 ? (
+                  <div className="space-y-1">
+                    {item.questions.map((question, questionIdx) => (
+                      <div
+                        key={`question-${agendaIdx}-${questionIdx}`}
+                        className="flex items-start gap-2 p-2 rounded bg-white/5 border border-white/10"
+                      >
+                        <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full bg-white/10 border border-white/20 text-[10px] font-semibold text-white/70 mt-0.5">
+                          {questionIdx + 1}
+                        </span>
+                        <textarea
+                          value={question}
+                          onChange={(e) => updateQuestion(agendaIdx, questionIdx, e.target.value)}
+                          placeholder="Add a follow-up question..."
+                          rows={1}
+                          className="flex-1 resize-none rounded border-0 bg-transparent px-1 py-0.5 text-xs text-white placeholder-white/45 focus:outline-none focus:ring-1 focus:ring-blue-500/50"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeQuestion(agendaIdx, questionIdx)}
+                          className="inline-flex items-center justify-center rounded-full p-0.5 text-white/50 hover:text-red-200 hover:bg-red-400/10 transition-colors mt-0.5"
+                          title="Remove question"
+                        >
+                          <IconTrash className="h-2.5 w-2.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => addQuestion(agendaIdx)}
+                  className="w-full py-1 text-xs border border-dashed border-white/20 rounded text-white/50 hover:text-white hover:border-white/40 transition-colors"
+                >
+                  + Add Question
+                </button>
+              </div>
+            ))}
+            {agendaItems.length === 0 && (
+              <div className="text-center py-4 text-white/50 text-xs">
+                Add agenda items to see questions here
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
