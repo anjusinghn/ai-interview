@@ -139,3 +139,73 @@ export default function ControlPanelPage() {
 
   const updateAgendaItem = (index: number, value: string) => {
     const next = [...agenda]
+    next[index] = value
+    appActions.setAssistant({ agenda: next })
+  }
+
+  const removeAgendaItem = (index: number) => {
+    const next = agenda.filter((_, i) => i !== index)
+    appActions.setAssistant({ agenda: next })
+  }
+
+  return (
+    <div className="space-y-3">
+      <div className="bg-[#00172B]/90 backdrop-blur-xl border border-white/20 rounded-2xl p-4 md:p-6 shadow-2xl">
+        <h2 className="text-lg md:text-xl font-light mb-1">Control Panel</h2>
+        <p className="text-white/70 text-xs md:text-sm">Set Bio, Intent, and Success criteria for your AI.</p>
+        <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] md:text-[12px] ${
+            mounted ? (kbReady ? "border-emerald-300/40 bg-emerald-400/10 text-emerald-200" : "border-amber-300/40 bg-amber-400/10 text-amber-100") : "border-white/20 bg-white/10 text-white/70"
+          }`}>
+            <span className={`inline-block w-2 h-2 rounded-full ${mounted ? (kbReady ? "bg-emerald-300 animate-pulse" : "bg-amber-300") : "bg-white/50"}`} />
+            {mounted ? kbStatus : 'Knowledge Base status…'}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={!mounted || !kbReady || filling}
+              onClick={fillFromKB}
+              className={[
+                lexed.className,
+              "relative inline-flex items-center justify-center px-4 py-2 text-sm font-semibold tracking-wide rounded-xl transition-all overflow-hidden border",
+              "bg-[linear-gradient(135deg,rgba(9,35,64,0.95),rgba(14,64,109,0.95))]",
+              "border-cyan-200/20 text-white",
+              "shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:shadow-[0_0_32px_rgba(125,211,252,0.45)]",
+              "hover:-translate-y-[1px] hover:bg-[linear-gradient(135deg,rgba(13,48,82,0.95),rgba(21,86,136,0.95))]",
+              "disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0",
+              "before:absolute before:inset-0 before:rounded-xl before:bg-[radial-gradient(circle_at_20%_0%,rgba(255,255,255,0.35),transparent_60%)] before:opacity-0 before:transition-opacity",
+              "after:absolute after:-left-1/3 after:top-1/2 after:h-[220%] after:w-[120%] after:bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.45),transparent)] after:-translate-y-1/2 after:opacity-0 after:rotate-[20deg] after:transition-opacity",
+              "hover:before:opacity-80 hover:after:opacity-70"
+            ].join(" ")}
+          >
+            <span className="relative z-[1] flex items-center gap-1.5">
+              {filling ? (
+                <span className="inline-block w-3.5 h-3.5 rounded-full border-2 border-white/60 border-t-transparent animate-spin" aria-hidden />
+              ) : (
+                <span className="text-cyan-200 text-base" aria-hidden>✦</span>
+              )}
+              {filling ? 'Autofilling…' : 'Autofill using AI'}
+            </span>
+            </button>
+          </div>
+          {autoError && <span className="text-xs text-red-300">{autoError}</span>}
+        </div>
+      </div>
+
+      <div className="bg-[#00172B]/90 backdrop-blur-xl border border-white/20 rounded-2xl p-4 md:p-6 shadow-2xl space-y-4">
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <label className="block text-xs md:text-sm font-medium text-white/80">Company Bio</label>
+            <button
+              type="button"
+              onClick={() => appActions.setAssistant({ bio: "" })}
+              className="text-[11px] md:text-xs text-white/60 hover:text-white/90"
+            >
+              Clear
+            </button>
+          </div>
+          <textarea
+            value={mounted ? bio : ""}
+            onChange={(e) => appActions.setAssistant({ bio: e.target.value })}
+            placeholder="Briefly describe your company, offerings, and who you serve."
+            rows={5}
