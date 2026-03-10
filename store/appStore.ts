@@ -101,3 +101,54 @@ export const appActions: AppActions = {
     persist()
     notify()
   },
+  setAssistant(a) {
+    ensureInit()
+    const next = { ...state.assistant, ...a }
+    const done = Boolean((next.bio?.trim() || next.companyUrl?.trim()) && next.intent?.trim() && next.success?.trim())
+    state = { ...state, assistant: next, testCallDone: state.testCallDone || done }
+    persist()
+    notify()
+  },
+  setTestCallDone(v) {
+    ensureInit()
+    state = { ...state, testCallDone: v }
+    persist()
+    notify()
+  },
+  setKBPages(pages) {
+    ensureInit()
+    state = { ...state, kb: { ...state.kb, pages } }
+    persist()
+    notify()
+  },
+  setKBLastFetched(iso) {
+    ensureInit()
+    state = { ...state, kb: { ...state.kb, lastFetched: iso } }
+    persist()
+    notify()
+  },
+  resetAll() {
+    state = { ...defaultState }
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem("sl_profile")
+        localStorage.removeItem("sl_assistant")
+        localStorage.removeItem("sl_testcall_done")
+        localStorage.removeItem("sl_kb_data")
+        localStorage.removeItem("sl_kb_last_fetched")
+      } catch {}
+    }
+    notify()
+  },
+}
+
+export function useAppStore<T>(selector: (s: AppState) => T): T {
+  ensureInit()
+  const subscribe = useCallback((cb: () => void) => {
+    listeners.add(cb)
+    return () => listeners.delete(cb)
+  }, [])
+  const getSnapshot = useCallback(() => state, [])
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
+  return selector(snapshot)
+}
