@@ -160,3 +160,84 @@ html, body, a, button { -webkit-tap-highlight-color: transparent; }
 /* Funky strap for Playground */
 .sb-strap-try:before {
   content: "TRY NOW";
+  position: absolute;
+  top: 4px;
+  right: -28px;
+  transform: rotate(20deg);
+  background: linear-gradient(90deg, #22d3ee, #60a5fa);
+  color: #00172B;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding: 2px 24px;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(34,211,238,0.4);
+  pointer-events: none;
+}
+
+/* Markdown preview styles */
+.markdown-body h1 { font-size: 1.5rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
+.markdown-body h2 { font-size: 1.25rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
+.markdown-body h3 { font-size: 1.125rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
+.markdown-body p { margin: 0.5rem 0; color: rgba(255,255,255,0.92); }
+.markdown-body ul, .markdown-body ol { margin: 0.5rem 0 0.5rem 1.25rem; }
+.markdown-body li { margin: 0.25rem 0; }
+.markdown-body blockquote { border-left: 3px solid rgba(255,255,255,0.25); margin: 0.75rem 0; padding: 0.25rem 0 0.25rem 0.75rem; color: rgba(255,255,255,0.8); }
+.markdown-body pre { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 0.5rem; padding: 0.75rem; overflow: auto; }
+.markdown-body code { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 0.25rem; padding: 0.1rem 0.3rem; }
+.markdown-body table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.markdown-body th, .markdown-body td { border: 1px solid rgba(255,255,255,0.15); padding: 0.5rem; text-align: left; }
+.markdown-body thead th { background: rgba(255,255,255,0.08); }
+
+/* Animated sheen sweeping across on hover */
+[data-sidebar="menu-button"]::after,
+.sidebar-profile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.08) 44%,
+    rgba(255,255,255,0.16) 50%,
+    rgba(255,255,255,0.08) 56%,
+    rgba(255,255,255,0) 100%
+  );
+  transform: translateX(-120%);
+  transition: transform 600ms ease;
+  pointer-events: none;
+}
+
+/* Unique aurora overlay on sidebar */
+[data-variant="floating"] [data-sidebar="sidebar"]::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  /* Neutral, theme-matching soft overlays (no hue shift) */
+  background:
+    radial-gradient(60% 50% at 120% 10%, rgba(255,255,255,0.06) 0%, transparent 60%),
+    radial-gradient(50% 40% at -10% 30%, rgba(255,255,255,0.05) 0%, transparent 60%);
+  filter: blur(20px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Gradient-border cards for sidebar items */
+.sb-card {
+  border-color: transparent !important;
+  background:
+    /* slightly darker inner surface */
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)) padding-box,
+    /* slightly dimmer neutral animated border */
+    linear-gradient(120deg, rgba(255,255,255,0.14), rgba(255,255,255,0.10), rgba(255,255,255,0.14)) border-box;
+  background-size: 180% 180%;
+  animation: sbGradient 18s ease infinite;
+}
+
+.sb-card[data-active="true"],
+[data-sidebar="menu-button"][data-active="true"].sb-card {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04)) padding-box,
+    linear-gradient(120deg, rgba(255,255,255,0.22), rgba(255,255,255,0.14), rgba(255,255,255,0.22)) border-box;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.10);
+}
