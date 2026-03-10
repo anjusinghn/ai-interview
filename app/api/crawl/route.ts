@@ -121,3 +121,64 @@ export async function POST(req: Request) {
     const maxPages = 20
     let docs: FirecrawlDoc[] = []
     while (Date.now() < deadline) {
+      const st = await fetch(statusUrl, { headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" } })
+      if (!st.ok) { await new Promise(r => setTimeout(r, 1200)); continue }
+      const sj: any = await st.json()
+      const extractDocs = (o: any): any[] => Array.isArray(o)
+        ? o
+        : Array.isArray(o?.data)
+          ? o.data
+          : Array.isArray(o?.documents)
+            ? o.documents
+            : []
+      const combined: any[] = extractDocs(sj)
+      // Follow pagination links if present
+      let nextUrl: string | undefined = sj?.next
+      while (nextUrl && combined.length < maxPages && Date.now() < deadline) {
+        const nx = await fetch(nextUrl, { headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" } })
+        if (!nx.ok) break
+        const nj: any = await nx.json()
+        const more = extractDocs(nj)
+        if (!more.length) break
+        const room = maxPages - combined.length
+        combined.push(...more.slice(0, Math.max(0, room)))
+        nextUrl = nj?.next
+      }
+      docs = combined.slice(0, maxPages) as any
+      const state = sj?.status || sj?.state || sj?.job?.status
+      const completed = typeof sj?.completed === 'number' ? sj.completed : combined.length
+      const total = typeof sj?.total === 'number' ? sj.total : combined.length
+      const done = ["completed", "finished", "done", "failed"].includes(String(state))
+      if (docs.length >= maxPages || done || completed >= total) break
+      await new Promise(r => setTimeout(r, 1200))
+    }
+
+    const pages = (docs || []).map((d: any, i: number) => {
+      const rawUrl = pickFirstString(
+        d?.metadata?.sourceURL,
+        d?.metadata?.sourceUrl,
+        d?.metadata?.url,
+        d?.metadata?.ogUrl,
+        d?.metadata?.canonical,
+        d?.metadata?.finalUrl,
+        d?.url,
+        d?.sourceUrl,
+        d?.pageUrl,
+        d?.href,
+        d?.link,
+        d?.metadata?.links
+      )
+      const pageUrl = normalizeUrl(rawUrl, url)
+      const raw = pickFirstString(d?.markdown, d?.content, d?.text, d?.data?.markdown) || ""
+      const content = cleanMarkdown(raw)
+      const title = pickFirstString(d?.metadata?.title, d?.metadata?.ogTitle, d?.title, d?.metadata?.heading) || `Page ${i + 1}`
+      return { title, url: pageUrl, content }
+    })
+    return NextResponse.json({ pages })
+  } catch (err: any) {
+    return NextResponse.json(
+      { error: "Unexpected error", detail: err?.message || String(err) },
+      { status: 500 }
+    );
+  }
+}
