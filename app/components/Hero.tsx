@@ -125,3 +125,66 @@ export default function Hero() {
                       damping: 25,
                     }}
                     className="inline-block text-white"
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </span>
+            ))}
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.6, ease: "easeOut" }}
+            className="text-base sm:text-lg md:text-xl text-gray-900 mb-12 max-w-4xl mx-auto font-light tracking-tight leading-relaxed"
+          >
+            Your intelligent hiring companion that automates recruitment end-to-end. Companies can post jobs or upload applicants—our AI handles scheduling, conducts natural interviews, and delivers ranked hiring recommendations with your company branding.
+          </motion.p>
+
+          {/* Badge below subheading */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.0, duration: 0.5, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border shadow-sm text-sm font-medium mb-8"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(59,130,246,0.18), rgba(59,130,246,0.10))",
+              borderColor: "rgba(59,130,246,0.35)",
+              color: "#E0F2FE",
+              boxShadow: "0 0 0 1px rgba(59,130,246,0.25) inset, 0 6px 18px rgba(59,130,246,0.15)",
+            }}
+          >
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#3B82F6] text-white text-[10px] font-bold">
+              AI
+            </span>
+            Powered by advanced voice & conversational AI
+            <Rocket className="w-4 h-4 opacity-90" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.2, duration: 0.6, ease: "easeOut" }}
+            className="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center w-full max-w-xl mx-auto px-4"
+          >
+            
+            <button
+              className="bg-[#00172B] border border-white/40 text-white px-4 py-3 text-sm font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#00172B]/90 rounded-lg w-full sm:flex-1 sm:max-w-[200px]"
+              onClick={openCalendly}
+            >
+              Book Demo
+            </button>
+            <a
+              href="/onboard"
+              className="bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold px-4 py-3 text-sm rounded-full hover:bg-white/20 hover:-translate-y-0.5 transition-all duration-200 w-full sm:flex-1 sm:max-w-[200px] text-center"
+            >
+              Get Started
+            </a>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}

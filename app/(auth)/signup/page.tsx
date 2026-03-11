@@ -96,3 +96,52 @@ export default function SignupPage() {
             placeholder="you@example.com"
             {...register("email")}
           />
+          {errors.email && <p className="text-xs text-rose-300">{errors.email.message}</p>}
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-white/80" htmlFor="password">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            autoComplete="new-password"
+            className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:border-white/50 focus:outline-none"
+            placeholder="At least 8 characters"
+            {...register("password")}
+          />
+          {errors.password && <p className="text-xs text-rose-300">{errors.password.message}</p>}
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-white/80" htmlFor="confirmPassword">
+            Confirm password
+          </label>
+          <input
+            id="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-white/50 focus:border-white/50 focus:outline-none"
+            placeholder="Repeat your password"
+            {...register("confirmPassword")}
+          />
+          {errors.confirmPassword && <p className="text-xs text-rose-300">{errors.confirmPassword.message}</p>}
+        </div>
+        {formError && <p className="text-sm text-rose-300">{formError}</p>}
+        {success && <p className="text-sm text-emerald-300">Account created! Signing you in…</p>}
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full rounded-lg bg-white/90 py-2.5 text-sm font-semibold text-[#00172B] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSubmitting ? "Creating account…" : "Create account"}
+        </button>
+      </form>
+      <p className="text-center text-sm text-white/70">
+        Already have an account?{" "}
+        <Link href="/login" className="font-semibold text-white hover:underline">
+          Sign in
+        </Link>
+      </p>
+    </div>
+  )
+}
