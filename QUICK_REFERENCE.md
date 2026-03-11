@@ -145,3 +145,76 @@ import { CandidateRanking, getMockRankedCandidates } from "../components/Candida
 **Props**:
 - `candidates`: Array of candidates with scores and recommendations
 
+**Data structure**:
+```typescript
+{
+  name: string
+  email: string
+  overallScore: number (0-10)
+  scores: {
+    jobMatch: number
+    technicalCompetency: number
+    softSkills: number
+    culturalFit: number
+  }
+  recommendation: "strong-hire" | "hire" | "maybe" | "pass"
+  highlights: string[]
+  confidence: "high" | "medium" | "low"
+}
+```
+
+---
+
+## 🔧 Customization
+
+### Color Scheme
+
+All components use consistent colors:
+
+```typescript
+const colors = {
+  blue: "#3B82F6",      // Primary, Invited
+  purple: "#8B5CF6",    // Scheduled
+  green: "#10B981",     // Completed, Success
+  orange: "#F59E0B",    // Shortlisted, Warning
+  red: "#EF4444",       // Rejected, Error
+  cyan: "#06B6D4",      // Info
+}
+```
+
+### Adding Custom Metrics
+
+To add a new metric card in Analytics:
+
+```tsx
+{
+  title: "Your Metric",
+  value: "42",
+  change: "+10%",
+  icon: YourIcon,
+  color: "#3B82F6"
+}
+```
+
+---
+
+## 📊 Data Flow
+
+```
+User Action → Component → (Future: API Call) → Update State → Re-render
+
+Current: Mock Data
+Future: Real-time API integration
+```
+
+---
+
+## 🐛 Troubleshooting
+
+### Candidate Funnel not showing?
+- Ensure screening has candidates
+- Check that candidates have status field
+- Verify `getDefaultFunnelStages()` is called
+
+### Rankings page empty?
+- Currently uses mock data via `getMockRankedCandidates()`
