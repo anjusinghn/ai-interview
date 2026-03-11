@@ -122,3 +122,65 @@ function cleanMarkdown(raw, opts = {}) {
   const isHeading = (l) => /^#{1,6}\s+/.test(l);
   const isList = (l) => /^(\-|\*|\d+\.)\s+/.test(l);
   const isQuote = (l) => /^>\s+/.test(l);
+  const isTableLine = (l) => /\|/.test(l) && /[^|]\|[^|]/.test(l); // contains at least one cell sep
+  const isFenceStart = (l) => /^```/.test(l);
+
+  // If code disabled, drop fenced blocks
+  if (!allowCode) {
+    const cleaned = [];
+    let inFence = false;
+    for (const l of lines) {
+      if (isFenceStart(l)) {
+        inFence = !inFence;
+        continue;
+      }
+      if (!inFence) cleaned.push(l);
+    }
+    lines = cleaned;
+  }
+
+  // Filter lines based on content
+  const filtered = [];
+  let inFence = false;
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+
+    if (isFenceStart(l)) {
+      inFence = !inFence;
+      if (allowCode) filtered.push(l);
+      continue;
+    }
+    if (inFence) {
+      if (allowCode) filtered.push(l);
+      continue;
+    }
+
+    if (!allowHeadings && isHeading(l)) continue;
+    if (!allowLists && isList(l)) continue;
+    if (!allowQuotes && isQuote(l)) continue;
+    if (!allowTables && isTableLine(l)) continue;
+
+    // Drop trivial CTA-like lines (very generic heuristic; conservative)
+    if (
+      /^\b(get|download|book|start|try|signup|sign up|log in|login|contact|subscribe)\b/i.test(
+        l,
+      ) &&
+      l.split(/\s+/).length <= 6
+    ) {
+      continue;
+    }
+
+    // Keep headings/lists/quotes/tables regardless of length
+    if (isHeading(l) || isList(l) || isQuote(l) || isTableLine(l)) {
+      filtered.push(l);
+      continue;
+    }
+
+    // Keep substantive paragraphs
+    const wordCount = l.split(/\s+/).filter(Boolean).length;
+    if (wordCount >= minWords || l.length >= 25) {
+      filtered.push(l);
+    }
+  }
+
+  // De-duplicate consecutive identical lines
