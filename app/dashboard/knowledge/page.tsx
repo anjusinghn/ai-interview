@@ -151,3 +151,79 @@ export default function KnowledgeBasePage() {
             className="flex-1 px-3 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-md text-white placeholder-white/50 focus:outline-none focus:border-white/40 text-sm min-h-[44px] disabled:bg-white/5 disabled:text-white/60 disabled:border-white/10 disabled:cursor-not-allowed"
           />
           <div className="flex items-stretch sm:items-center gap-2">
+            <button
+              onClick={crawl}
+              disabled={!inputUrl || loading}
+              className={`px-3 py-2 rounded-md border text-xs font-semibold transition-all w-full sm:w-auto ${
+                inputUrl && !loading
+                  ? "bg-white/20 text-white border-white/30 hover:bg-white/30"
+                  : "bg-white/10 text-white/70 border-white/20 cursor-not-allowed"
+              }`}
+            >
+              {loading ? "Fetching…" : "Fetch"}
+            </button>
+            {pages.length > 0 && (
+              <>
+                <button onClick={saveEdits} className="px-3 py-2 rounded-md border border-white/20 bg-white/10 text-white/90 text-xs w-full sm:w-auto">
+                  Save
+                </button>
+                <button onClick={clearKB} className="px-3 py-2 rounded-md border border-white/20 bg-white/10 text-white/90 text-xs w-full sm:w-auto">
+                  Clear
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+        {error && <p className="text-red-300 text-xs mt-2">{error}</p>}
+        {loading && (
+          <div className="flex items-center gap-2 text-white/80 mt-2">
+            <span className="inline-block w-3 h-3 rounded-full border-2 border-white/60 border-t-transparent animate-spin" />
+            <span className="text-xs">Fetching info using AI…</span>
+          </div>
+        )}
+      </div>
+
+      {pages.length > 0 && (
+        <div key={refreshKey} className="bg-[#00172B]/90 backdrop-blur-xl border border-white/20 rounded-2xl p-3 sm:p-4 md:p-5 shadow-2xl max-h-[60vh] md:max-h-[70vh] overflow-y-auto overflow-x-hidden">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-light tracking-tight mb-2 sm:mb-3">Crawled Content</h3>
+          <div className="pr-1 space-y-3">
+            {pages.map((p, idx) => (
+              <div key={p.url || idx} className="border border-white/10 rounded-xl bg-white/[0.04]">
+                {/* Summary row */}
+                <div
+                  className="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-white/[0.06] rounded-xl cursor-pointer"
+                  onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-sm md:text-base font-medium">{p.title || `Page ${idx + 1}`}</div>
+                    <div className="truncate text-[11px] md:text-xs text-white/70">{p.url}</div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      className="text-xs border border-white/20 rounded px-2 py-1 bg-white/10 hover:bg-white/20"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setOpenIndex(openIndex === idx ? null : idx)
+                      }}
+                    >
+                      {openIndex === idx ? 'Hide' : 'Edit'}
+                    </button>
+                    <button
+                      className="text-xs border border-red-300/30 text-red-200 rounded px-2 py-1 bg-red-400/10 hover:bg-red-400/20"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        const next = pages.slice()
+                        next.splice(idx, 1)
+                        setPages(next)
+                        try { localStorage.setItem(STORAGE_DATA, JSON.stringify(next)) } catch {}
+                        appActions.setKBPages(next)
+                        setOpenIndex(null)
+                      }}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+
+                {/* Details (preview + editable) */}
+                {openIndex === idx && (
