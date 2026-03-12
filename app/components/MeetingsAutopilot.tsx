@@ -176,3 +176,91 @@ export default function MeetingsAutopilot() {
                       ) : it.title === 'Meeting notes' ? (
                         <img src="/ai-notes.svg" alt="Meeting notes" className="w-6 h-6 object-contain" />
                       ) : it.title === 'Post-meeting actions' ? (
+                        <img src="/post-actions.svg" alt="Post-meeting actions" className="w-6 h-6 object-contain" />
+                      ) : it.title === 'Ask anything' ? (
+                        <img src="/ask.png" alt="Ask anything" className="w-6 h-6 object-contain" />
+                      ) : (
+                        <it.icon className={`${it.title === 'AI Transcription' ? 'w-5 h-5' : 'w-6 h-6'} text-white/80`} />
+                      )}
+                    </div>
+                  </div>
+                  <h3 className="text-lg font-medium text-white mb-2 leading-tight">{it.title}</h3>
+                  <p className="text-sm text-white/70 mb-3">{it.body}</p>
+                  <div className={it.title === 'AI Transcription' ? "mt-2 flex-1 flex flex-col min-h-0" : it.title === 'Meeting notes' ? "mt-2 flex-1 flex flex-col min-h-0" : it.title === 'Ask anything' ? "mt-2 flex-1 flex flex-col min-h-0" : "mt-auto"}>
+                    {/* reuse same bodies via simple conditional render by title */}
+                    {it.title === 'AI Transcription' ? (
+                      <div className="mt-3 flex-1 flex flex-col min-h-0 rounded-xl border border-white/10 bg-black/60 overflow-hidden font-light">
+                        <div className="flex items-center justify-between px-3 py-2 bg-black/70 border-b border-white/10 flex-shrink-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-2 w-2 rounded-full bg-white/30" />
+                            <span className="h-2 w-2 rounded-full bg-white/30" />
+                            <span className="h-2 w-2 rounded-full bg-white/30" />
+                          </div>
+                          <span className="text-[10px] text-white/60">Live transcript</span>
+                        </div>
+                        <div className="relative flex-1 min-h-0 overflow-y-auto">
+                          <div className="absolute inset-0 pointer-events-none" style={{ background: 'repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 28px)' }} />
+                          <div className="absolute top-0 bottom-0 left-10 w-px bg-red-300/30" />
+                          <div className="relative py-2">
+                            {/* transcript rows */}
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[00:12]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">AI Interviewer</span><p className="text-xs text-white/90">Welcome Sarah! Let's start with your experience with React. I’ll walk you through a quick overview.</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[02:08]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-white/80 border border-white/20">Sarah (Candidate)</span><p className="text-xs text-white/90">I've been working with React for <span className="text-blue-200">5 years</span>, focusing on component architecture.</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[03:16]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">AI Interviewer</span><p className="text-xs text-white/90">Can you describe a <span className="text-blue-200">key moments</span>.</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[05:44]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-white/80 border border-white/20">Alex (Prospect)</span><p className="text-xs text-white/90">We also need help with <span className="text-blue-200">follow‑ups</span> after calls.</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[07:22]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">You</span><p className="text-xs text-white/90">We generate summaries, action items, and a ready email draft.</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[09:31]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-white/80 border border-white/20">Alex (Prospect)</span><p className="text-xs text-white/90">Great—can we schedule a pilot next week?</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[12:10]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">You</span><p className="text-xs text-white/90">Absolutely—Tuesday 3pm works. I’ll send an invite.</p></div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : it.title === 'Meeting notes' ? (
+                      <div className="mt-2 flex-1 flex flex-col min-h-[420px] rounded-xl border border-white/10 bg-black/60 overflow-hidden font-light">
+                        {/* header - match desktop style */}
+                        <div className="px-3 py-2 bg-black/70 border-b border-white/10 flex items-center justify-between flex-shrink-0">
+                          <div className="flex items-center gap-2 text-white/80 text-xs">
+                            <FileText className="w-3.5 h-3.5 text-white/70" />
+                            Meeting notes
+                          </div>
+                          <div className="text-[10px] text-white/50">Today • 2:45 AM • Jim, Michaela +5</div>
+                        </div>
+                        {/* body - scrollable like desktop content, mobile friendly */}
+                        <div className="p-4 space-y-5 flex-1 min-h-0 overflow-y-auto">
+                          {/* section */}
+                          <div>
+                            <h4 className="text-sm font-light text-white mb-2">About them</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-2/3" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h4 className="text-sm font-light text-white mb-2">Key takeaways</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-3/4" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-1/2" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h4 className="text-sm font-light text-white mb-2">Decision-making insights</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-4/6" />
