@@ -135,3 +135,71 @@ export default function AnalyticsPage() {
             <span className="text-white font-medium">5.5 days</span>
           </div>
         </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl"
+      >
+        <h2 className="text-xl font-light text-white mb-6">Performance by Role</h2>
+        <div className="space-y-4">
+          {roleMetrics.map((role, index) => (
+            <div
+              key={index}
+              className="rounded-lg border border-white/10 bg-white/5 p-4"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-white font-medium">{role.role}</h3>
+                <div className="flex items-center gap-4 text-sm">
+                  <span className="text-white/70">
+                    Avg Score: <span className="text-white font-medium">{role.avgScore}</span>
+                  </span>
+                  <span className="text-white/70">
+                    Candidates: <span className="text-white font-medium">{role.candidates}</span>
+                  </span>
+                  <span className="text-green-400 font-medium">
+                    {role.hired} Hired
+                  </span>
+                </div>
+              </div>
+              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full"
+                  style={{ width: `${(role.avgScore / 10) * 100}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl"
+      >
+        <h2 className="text-xl font-light text-white mb-6">AI Confidence Levels</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-lg border border-green-500/20 bg-green-500/10 p-4">
+            <p className="text-green-400 text-sm mb-2">High Confidence</p>
+            <p className="text-3xl font-light text-white">156</p>
+            <p className="text-white/60 text-xs mt-1">Candidates</p>
+          </div>
+          <div className="rounded-lg border border-yellow-500/20 bg-yellow-500/10 p-4">
+            <p className="text-yellow-400 text-sm mb-2">Medium Confidence</p>
+            <p className="text-3xl font-light text-white">72</p>
+            <p className="text-white/60 text-xs mt-1">Candidates</p>
+          </div>
+          <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-4">
+            <p className="text-red-400 text-sm mb-2">Low Confidence</p>
+            <p className="text-3xl font-light text-white">20</p>
+            <p className="text-white/60 text-xs mt-1">Candidates</p>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  )
+}

@@ -142,3 +142,75 @@ export default function DashboardPage() {
                 d="M0,20 C60,-5 120,45 180,20 C240,-5 300,45 360,20 C420,-5 480,45 540,20 C600,-5 660,45 720,20 L720,160 L0,160 Z"
                 fill="url(#dashWave1)"
                 initial={{ x: 0 }}
+                animate={{ x: [-80, 0, -80] }}
+                transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+                opacity={0.55}
+              />
+              <motion.path
+                d="M0,36 C60,10 120,60 180,36 C240,10 300,60 360,36 C420,10 480,60 540,36 C600,10 660,60 720,36 L720,160 L0,160 Z"
+                fill="url(#dashWave2)"
+                initial={{ x: 0 }}
+                animate={{ x: [0, 80, 0] }}
+                transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+                opacity={0.5}
+              />
+
+              {/* Middle layer */}
+              <motion.path
+                d="M0,80 C60,55 120,105 180,80 C240,55 300,105 360,80 C420,55 480,105 540,80 C600,55 660,105 720,80 L720,160 L0,160 Z"
+                fill="url(#dashWave1)"
+                initial={{ x: 0 }}
+                animate={{ x: [-60, 0, -60] }}
+                transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                opacity={0.5}
+              />
+              <motion.path
+                d="M0,98 C60,73 120,123 180,98 C240,73 300,123 360,98 C420,73 480,123 540,98 C600,73 660,123 720,98 L720,160 L0,160 Z"
+                fill="url(#dashWave2)"
+                initial={{ x: 0 }}
+                animate={{ x: [0, 60, 0] }}
+                transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
+                opacity={0.45}
+              />
+
+              {/* Bottom layer */}
+              <motion.path
+                d="M0,130 C60,105 120,155 180,130 C240,105 300,155 360,130 C420,105 480,155 540,130 C600,105 660,155 720,130 L720,160 L0,160 Z"
+                fill="url(#dashWave1)"
+                initial={{ x: 0 }}
+                animate={{ x: [-40, 0, -40] }}
+                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                opacity={0.4}
+              />
+              <motion.path
+                d="M0,146 C60,121 120,160 180,146 C240,121 300,160 360,146 C420,121 480,160 540,146 C600,121 660,160 720,146 L720,160 L0,160 Z"
+                fill="url(#dashWave2)"
+                initial={{ x: 0 }}
+                animate={{ x: [0, 40, 0] }}
+                transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+                opacity={0.35}
+              />
+            </g>
+          </svg>
+
+          {/* Edge fade overlay (soften right corner and sides) */}
+          <div
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              background:
+                // Radial fade at top-right + gentle right-edge linear fade
+                "radial-gradient(60% 60% at 100% 0%, rgba(0,23,43,0.9) 0%, rgba(0,23,43,0.6) 40%, rgba(0,23,43,0.2) 60%, rgba(0,23,43,0) 75%), " +
+                "linear-gradient(90deg, rgba(0,23,43,0) 0%, rgba(0,23,43,0.25) 85%, rgba(0,23,43,0.55) 95%, rgba(0,23,43,0.75) 100%)",
+            }}
+          />
+
+          <div className="relative z-10">
+            <h2 className="text-2xl md:text-3xl font-light mb-1 tracking-tight">
+              Welcome{profile.fullName ? `, ${profile.fullName}` : " to Saleslift"}
+            </h2>
+            {profile.companyName && (
+              <p className="text-white/75 text-sm">Workspace: {profile.companyName}</p>
+            )}
+          </div>
+        </div>
+
