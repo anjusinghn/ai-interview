@@ -161,3 +161,84 @@ export default async function JobPostingViewPage({ params }: { params: Promise<{
           >
             <Link href={`/booking/${jobData.id}`} className="flex-1 sm:flex-none">
               <Button className="w-full sm:w-auto bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-8 py-6 text-lg shadow-2xl hover:shadow-blue-500/25 transition-all hover:-translate-y-0.5">
+                <Calendar className="w-5 h-5 mr-2" />
+                Schedule Interview
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Left Column: Main Content */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Salary Card */}
+            {(jobData.salaryMin || jobData.salaryMax) && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="rounded-2xl border border-white/20 bg-gradient-to-br from-green-500/10 to-emerald-500/10 backdrop-blur-xl p-6 shadow-xl"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-green-500/20 border border-green-400/30 flex items-center justify-center">
+                    <DollarSign className="w-6 h-6 text-green-400" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-white/60 uppercase tracking-wider mb-1">Salary Range</div>
+                    <div className="text-2xl font-semibold text-white">
+                      {jobData.salaryMin && `$${parseInt(jobData.salaryMin).toLocaleString()}`}
+                      {jobData.salaryMin && jobData.salaryMax && " - "}
+                      {jobData.salaryMax && `$${parseInt(jobData.salaryMax).toLocaleString()}`}
+                    </div>
+                    <p className="text-xs text-white/60 mt-1">Per year</p>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {/* About the Role */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-8 shadow-xl"
+            >
+              <h2 className="text-2xl font-light text-white mb-4 flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                  <Briefcase className="w-4 h-4 text-blue-400" />
+                </div>
+                About the Role
+              </h2>
+              <p className="text-white/80 leading-relaxed text-lg">
+                {jobData.summary}
+              </p>
+            </motion.div>
+
+            {/* Responsibilities */}
+            {jobData.responsibilities.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-8 shadow-xl"
+              >
+                <h2 className="text-2xl font-light text-white mb-6 flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                    <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  </div>
+                  Key Responsibilities
+                </h2>
+                <ul className="space-y-4">
+                  {jobData.responsibilities.map((resp, index) => (
+                    <motion.li
+                      key={index}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.6 + index * 0.1 }}
+                      className="flex items-start gap-3 text-white/80 text-base"
+                    >
+                      <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-400/30 flex items-center justify-center flex-shrink-0 mt-0.5">
