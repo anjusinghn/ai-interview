@@ -177,3 +177,92 @@ export const demoCandidates = [
   },
   {
     Name: "Felix Rivera",
+    Phno: "+1 505-555-0145",
+    Mail: "felix.rivera@email.com",
+    Resume: "https://example.com/resumes/felix-rivera.pdf",
+    Portfolio: "https://felixrivera.dev",
+    Linkedin: "https://linkedin.com/in/felix-rivera-nm"
+  },
+  {
+    Name: "Gabriella Scott",
+    Phno: "+1 406-555-0146",
+    Mail: "gabriella.scott@email.com",
+    Resume: "https://example.com/resumes/gabriella-scott.pdf",
+    Portfolio: "https://gabriellascott.io",
+    Linkedin: "https://linkedin.com/in/gabriella-scott-mt"
+  },
+  {
+    Name: "Henry Turner",
+    Phno: "+1 615-555-0147",
+    Mail: "henry.turner@email.com",
+    Resume: "https://example.com/resumes/henry-turner.pdf",
+    Portfolio: "https://henryturner.tech",
+    Linkedin: "https://linkedin.com/in/henry-turner-nashville"
+  },
+  {
+    Name: "Isabella Murphy",
+    Phno: "+1 207-555-0148",
+    Mail: "isabella.murphy@email.com",
+    Resume: "https://example.com/resumes/isabella-murphy.pdf",
+    Portfolio: "https://isabellamurphy.dev",
+    Linkedin: "https://linkedin.com/in/isabella-murphy-maine"
+  },
+  {
+    Name: "Jackson Reed",
+    Phno: "+1 307-555-0149",
+    Mail: "jackson.reed@email.com",
+    Resume: "https://example.com/resumes/jackson-reed.pdf",
+    Portfolio: "https://jacksonreed.design",
+    Linkedin: "https://linkedin.com/in/jackson-reed-wy"
+  },
+  {
+    Name: "Katherine Brooks",
+    Phno: "+1 603-555-0150",
+    Mail: "katherine.brooks@email.com",
+    Resume: "https://example.com/resumes/katherine-brooks.pdf",
+    Portfolio: "https://katherinebrooks.io",
+    Linkedin: "https://linkedin.com/in/katherine-brooks-nh"
+  },
+  {
+    Name: "Liam Sanders",
+    Phno: "+1 304-555-0151",
+    Mail: "liam.sanders@email.com",
+    Resume: "https://example.com/resumes/liam-sanders.pdf",
+    Portfolio: "https://liamsanders.tech",
+    Linkedin: "https://linkedin.com/in/liam-sanders-wv"
+  },
+  {
+    Name: "Madison Powell",
+    Phno: "+1 401-555-0152",
+    Mail: "madison.powell@email.com",
+    Resume: "https://example.com/resumes/madison-powell.pdf",
+    Portfolio: "https://madisonpowell.dev",
+    Linkedin: "https://linkedin.com/in/madison-powell-ri"
+  },
+  {
+    Name: "Nathan Hughes",
+    Phno: "+1 802-555-0153",
+    Mail: "nathan.hughes@email.com",
+    Resume: "https://example.com/resumes/nathan-hughes.pdf",
+    Portfolio: "https://nathanhughes.design",
+    Linkedin: "https://linkedin.com/in/nathan-hughes-vt"
+  },
+  {
+    Name: "Olivia Russell",
+    Phno: "+1 701-555-0154",
+    Mail: "olivia.russell@email.com",
+    Resume: "https://example.com/resumes/olivia-russell.pdf",
+    Portfolio: "https://oliviarussell.io",
+    Linkedin: "https://linkedin.com/in/olivia-russell-nd"
+  },
+  {
+    Name: "Patrick Simmons",
+    Phno: "+1 605-555-0155",
+    Mail: "patrick.simmons@email.com",
+    Resume: "https://example.com/resumes/patrick-simmons.pdf",
+    Portfolio: "https://patricksimmons.tech",
+    Linkedin: "https://linkedin.com/in/patrick-simmons-sd"
+  },
+  {
+    Name: "Quinn Bennett",
+    Phno: "+1 785-555-0156",
