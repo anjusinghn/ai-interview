@@ -130,3 +130,68 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               badge={renderProgressBadge(kbPct)}
               icon={IconBook2}
             />
+            <NavItem href="/dashboard/control" label="Control Panel" active={pathname?.startsWith("/dashboard/control") || false} icon={IconAdjustments} badge={renderProgressBadge(cpPct)} />
+            <NavItem href="/dashboard/documents" label="Documents" active={pathname?.startsWith("/dashboard/documents") || false} icon={IconFileText} badge={renderProgressBadge(docsPct)} />
+            <NavItem href="/dashboard/job-postings" label="Job Postings" active={pathname?.startsWith("/dashboard/job-postings") || false} icon={IconBriefcase} />
+            <NavItem href="/dashboard/screenings" label="Screenings" active={pathname?.startsWith("/dashboard/screenings") || false} icon={IconCalendar} />
+            <NavItem href="/dashboard/rankings" label="Rankings" active={pathname?.startsWith("/dashboard/rankings") || false} icon={IconTrophy} />
+            <NavItem href="/dashboard/analytics" label="Analytics" active={pathname?.startsWith("/dashboard/analytics") || false} icon={IconChartBar} />
+            <NavItem href="/dashboard/integrations" label="Integrations" active={pathname?.startsWith("/dashboard/integrations") || false} icon={IconPlug} />
+            <NavItem href="/dashboard/settings" label="Settings" active={pathname?.startsWith("/dashboard/settings") || false} icon={IconSettings} />
+          </SidebarMenu>
+        </SidebarContent>
+        {/* Profile footer */}
+        <SidebarFooter>
+          <div className="px-2 pb-2">
+            <div
+              className="sidebar-profile relative overflow-hidden flex items-center gap-3 rounded-xl border h-12 px-2 bg-white/[0.06] border-white/10 hover:bg-white/[0.12] backdrop-blur-md hover:-translate-y-0.5 hover:shadow-md transition-all group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:h-14"
+            >
+              <img
+                src="/placeholder-user.jpg"
+                alt="Profile avatar"
+                className="w-8 h-8 rounded-full object-cover group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:h-10"
+              />
+              <span className="text-sm font-medium truncate group-data-[collapsible=icon]:hidden">
+                {fullName}
+              </span>
+            </div>
+          </div>
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+      <SidebarInset className={jakarta.className}>
+        <div className="ocean-bg min-h-screen">
+          {/* Floating Top Bar (non-sticky) */}
+          <div className="px-4 mt-4 mb-4">
+            <div className="max-w-6xl mx-auto">
+              <div className="rounded-2xl border border-white/15 bg-[#00172B]/80 backdrop-blur-xl shadow-xl px-4 py-2 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <SidebarTrigger className="text-white/80" />
+                  <span className="text-white/90 text-sm">Dashboard</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/dashboard/settings"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/20 bg-white/10 text-white/80 hover:text-white hover:bg-white/15"
+                    title="Settings"
+                  >
+                    <IconSettings className="w-4 h-4" />
+                  </Link>
+                  <button
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/20 bg-white/10 text-white/80 hover:text-white hover:bg-white/15"
+                    title="Notifications"
+                    aria-label="Notifications"
+                  >
+                    <IconBell className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="max-w-6xl mx-auto p-4">{children}</div>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}
