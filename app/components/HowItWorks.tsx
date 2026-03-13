@@ -111,3 +111,59 @@ export default function HowItWorks() {
               }}
               whileHover={{ y: -4 }}
               className="relative flex flex-col items-center text-center max-w-xs w-full"
+            >
+              {/* Icon */}
+              <div className="relative mb-6">
+                <div className="w-16 h-16 bg-white/10 backdrop-blur-lg border border-white/20 rounded-full flex items-center justify-center">
+                  <step.icon className="w-8 h-8 text-white" />
+                </div>
+                <div className={`absolute -top-2 -right-2 w-8 h-8 bg-white/15 backdrop-blur-lg text-white rounded-full flex items-center justify-center border border-white/25 transform -rotate-6 ${hand.className} text-lg md:text-xl font-normal`}>
+                  {step.step}
+                </div>
+              </div>
+
+              <h3 className="text-xl font-light text-white tracking-tight mb-2">
+                {step.title}
+              </h3>
+              <p className="text-white/70 leading-relaxed">
+                {step.description}
+              </p>
+
+              {/* Arrow Connector */}
+              {index < steps.length - 1 && (
+                <>
+                  {/* Desktop horizontal arrow */}
+                  <ArrowRight className="hidden lg:block absolute top-1/2 -right-8 transform -translate-y-1/2 h-6 w-6 text-white/60" />
+                  {/* Mobile vertical arrow */}
+                  <ArrowDown className="lg:hidden mt-6 mb-2 h-6 w-6 text-white/60" />
+                </>
+              )}
+
+              {/* Connector */}
+              {index < steps.length - 1 && (
+                <motion.div
+                  className="hidden"
+                  initial={{ scaleX: 0 }}
+                  animate={isInView ? { scaleX: 1 } : {}}
+                  transition={{ duration: 0.4, delay: 0.4 + index * 0.15 }}
+                  style={{ originX: 0 }}
+                >
+                  <motion.div
+                    className="absolute top-0 right-0 w-2 h-2 bg-white/50 rounded-full"
+                    animate={{ x: [0, 8, 0] }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 2,
+                      delay: 0.8 + index * 0.15,
+                      ease: "easeInOut",
+                    }}
+                  />
+                </motion.div>
+              )}
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
