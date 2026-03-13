@@ -134,3 +134,70 @@ export function cleanMarkdown(raw: string, opts: CleanMarkdownOptions = {}): str
     }
 
     if (!allowHeadings && isHeading(l)) continue
+    if (!allowLists && isList(l)) continue
+    if (!allowQuotes && isQuote(l)) continue
+    if (!allowTables && isTableLine(l)) continue
+
+    // Drop trivial CTA-like lines (very generic heuristic; conservative)
+    if (/^\b(get|download|book|start|try|signup|sign up|log in|login|contact|subscribe)\b/i.test(l) && l.split(/\s+/).length <= 6) {
+      continue
+    }
+
+    // Keep headings/lists/quotes/tables regardless of length
+    if (isHeading(l) || isList(l) || isQuote(l) || isTableLine(l)) {
+      filtered.push(l)
+      continue
+    }
+
+    // Keep substantive paragraphs
+    const wordCount = l.split(/\s+/).filter(Boolean).length
+    if (wordCount >= minWords || l.length >= 25) {
+      filtered.push(l)
+    }
+  }
+
+  // De-duplicate consecutive identical lines
+  const dedup: string[] = []
+  for (const l of filtered) {
+    if (!dedup.length || dedup[dedup.length - 1] !== l) dedup.push(l)
+  }
+
+  // Insert blank lines between blocks: headings vs text/list/quote/table/code
+  const out: string[] = []
+  const prevType = (): string | null => {
+    if (!out.length) return null
+    const p = out[out.length - 1]
+    if (/^#{1,6}\s+/.test(p)) return "h"
+    if (/^(\-|\*|\d+\.)\s+/.test(p)) return "l"
+    if (/^>\s+/.test(p)) return "q"
+    if (/^```/.test(p)) return "c"
+    if (/\|/.test(p) && /[^|]\|[^|]/.test(p)) return "t"
+    return "p"
+  }
+
+  for (let i = 0; i < dedup.length; i++) {
+    const l = dedup[i]
+    const thisType = /^#{1,6}\s+/.test(l)
+      ? "h"
+      : /^(\-|\*|\d+\.)\s+/.test(l)
+        ? "l"
+        : /^>\s+/.test(l)
+          ? "q"
+          : /^```/.test(l)
+            ? "c"
+            : /\|/.test(l) && /[^|]\|[^|]/.test(l)
+              ? "t"
+              : "p"
+    const pType = prevType()
+
+    if (out.length) {
+      // put a blank line between different block types or after a heading
+      if (pType !== thisType || thisType === "h" || pType === "h") out.push("")
+    }
+    out.push(l)
+  }
+
+  // Collapse multiple blank lines to max 2
+  return (out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n")
+}
+
