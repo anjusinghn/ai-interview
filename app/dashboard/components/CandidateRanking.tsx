@@ -156,3 +156,82 @@ export function CandidateRanking({ candidates }: CandidateRankingProps) {
       </div>
     </div>
   )
+}
+
+// Mock data generator
+export function getMockRankedCandidates(): CandidateScore[] {
+  return [
+    {
+      name: "Sarah Johnson",
+      email: "sarah.j@email.com",
+      overallScore: 9.2,
+      scores: {
+        jobMatch: 9.5,
+        technicalCompetency: 9.0,
+        softSkills: 9.2,
+        culturalFit: 9.1
+      },
+      recommendation: "strong-hire",
+      highlights: [
+        "8+ years React experience with TypeScript",
+        "Led 3 major product launches",
+        "Excellent communication and leadership skills",
+        "Strong cultural alignment with company values"
+      ],
+      confidence: "high"
+    },
+    {
+      name: "Michael Chen",
+      email: "m.chen@email.com",
+      overallScore: 8.7,
+      scores: {
+        jobMatch: 8.8,
+        technicalCompetency: 9.0,
+        softSkills: 8.2,
+        culturalFit: 8.8
+      },
+      recommendation: "hire",
+      highlights: [
+        "Solid full-stack experience",
+        "Good problem-solving approach",
+        "Team player with positive attitude"
+      ],
+      confidence: "high"
+    },
+    {
+      name: "Emily Rodriguez",
+      email: "emily.r@email.com",
+      overallScore: 8.3,
+      scores: {
+        jobMatch: 8.5,
+        technicalCompetency: 8.2,
+        softSkills: 8.5,
+        culturalFit: 8.0
+      },
+      recommendation: "hire",
+      highlights: [
+        "Strong frontend skills",
+        "Quick learner",
+        "Good cultural fit"
+      ],
+      confidence: "medium"
+    },
+    {
+      name: "David Kim",
+      email: "d.kim@email.com",
+      overallScore: 7.1,
+      scores: {
+        jobMatch: 7.0,
+        technicalCompetency: 7.5,
+        softSkills: 6.8,
+        culturalFit: 7.2
+      },
+      recommendation: "maybe",
+      highlights: [
+        "Decent technical skills",
+        "Needs more experience in leadership"
+      ],
+      confidence: "medium"
+    }
+  ]
+}
