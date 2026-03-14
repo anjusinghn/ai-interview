@@ -135,3 +135,72 @@ export function CSVUploader({ onFileUpload, expectedHeaders = [], className }: C
       setFile(selectedFile)
       processFile(selectedFile)
     }
+  }
+
+  const removeFile = () => {
+    setFile(null)
+    setErrors([])
+    setUploadSuccess(false)
+  }
+
+  return (
+    <div className={cn("space-y-3", className)}>
+      <div
+        onDragEnter={handleDrag}
+        onDragLeave={handleDrag}
+        onDragOver={handleDrag}
+        onDrop={handleDrop}
+        className={cn(
+          "relative border-2 border-dashed rounded-xl p-8 text-center transition-all duration-200",
+          dragActive
+            ? "border-blue-400 bg-blue-400/10"
+            : "border-white/20 bg-white/5 hover:border-white/30 hover:bg-white/10",
+          file && "border-white/30 bg-white/10"
+        )}
+      >
+        <input
+          type="file"
+          id="csv-upload"
+          accept=".csv"
+          onChange={handleFileInput}
+          className="hidden"
+        />
+
+        {!file ? (
+          <label htmlFor="csv-upload" className="cursor-pointer">
+            <Upload className="w-12 h-12 mx-auto mb-4 text-white/60" />
+            <p className="text-white/90 font-medium mb-2">
+              Drag and drop CSV file here
+            </p>
+            <p className="text-white/60 text-sm mb-4">or click to browse</p>
+            <Button
+              type="button"
+              variant="secondary"
+              className="bg-white/20 text-white border-white/30 hover:bg-white/30"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('csv-upload')?.click()
+              }}
+            >
+              Choose File
+            </Button>
+          </label>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="flex items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-3">
+              <FileText className="w-8 h-8 text-blue-400" />
+              <div className="text-left">
+                <p className="text-white font-medium">{file.name}</p>
+                <p className="text-white/60 text-sm">
+                  {(file.size / 1024).toFixed(1)} KB
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={removeFile}
+              className="p-2 rounded-lg hover:bg-white/10 transition-colors"
