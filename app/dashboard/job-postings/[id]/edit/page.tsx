@@ -249,3 +249,87 @@ export default function EditJobPostingPage() {
                   )}
                   {isCompleted && !isActive && (
                     <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-green-400" />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+          <div className="flex items-center gap-3 px-4 py-2">
+            <div className="w-28 h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-blue-500"
+                style={{ width: `${(completedCount / tabs.length) * 100}%` }}
+              />
+            </div>
+            <div className="text-xs text-white/60">
+              {completedCount} / {tabs.length} completed
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tab Content */}
+      <AnimatePresence mode="wait">
+        {activeTab === "basics" && (
+          <motion.div
+            key="basics"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            transition={{ duration: 0.3 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-4"
+          >
+            <h2 className="text-xl font-light text-white mb-4">Basics</h2>
+
+            {/* Company Logo Upload */}
+            <div className="space-y-2">
+              <Label className="text-white/90">Company Logo (Optional)</Label>
+              <div className="flex items-center gap-4">
+                {formData.companyLogo ? (
+                  <div className="relative">
+                    <img 
+                      src={formData.companyLogo} 
+                      alt="Company logo" 
+                      className="w-20 h-20 rounded-lg object-cover border-2 border-white/20"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setFormData({ ...formData, companyLogo: null })}
+                      className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center transition-colors"
+                    >
+                      <X className="w-3 h-3 text-white" />
+                    </button>
+                  </div>
+                ) : (
+                  <label className="w-20 h-20 rounded-lg border-2 border-dashed border-white/30 hover:border-white/50 flex items-center justify-center cursor-pointer transition-colors bg-white/5 hover:bg-white/10">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleLogoUpload}
+                      className="hidden"
+                    />
+                    <Upload className="w-8 h-8 text-white/60" />
+                  </label>
+                )}
+                <div className="text-xs text-white/60">
+                  <p>Upload your company logo</p>
+                  <p>Recommended: Square image, max 2MB</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2" id="title">
+              <Label htmlFor="title" className="text-white/90">Job Title *</Label>
+              <Input
+                id="title"
+                value={formData.title}
+                onChange={(e) => {
+                  setFormData({ ...formData, title: e.target.value })
+                  if (errors.title) setErrors({ ...errors, title: "" })
+                }}
+                placeholder="e.g., Senior Frontend Developer"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              />
+              {errors.title && <p className="text-red-400 text-xs">{errors.title}</p>}
+            </div>
+
