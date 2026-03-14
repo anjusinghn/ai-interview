@@ -129,3 +129,68 @@ export async function GET() {
   let eventsResponse = await requestEvents(accessToken)
 
   if (eventsResponse.status === 401) {
+    const refreshed = await refreshAccessToken(account)
+    if (!refreshed?.access_token) {
+      return NextResponse.json({
+        error: "Failed to refresh Google access token",
+        connected: true,
+        provider: PROVIDER_ID,
+        action: "reauthorize",
+      }, { status: 401 })
+    }
+
+    accessToken = refreshed.access_token
+
+    await prisma.account.update({
+      where: { id: account.id },
+      data: {
+        access_token: refreshed.access_token,
+        expires_at: refreshed.expires_at,
+        refresh_token: refreshed.refresh_token,
+        scope: refreshed.scope,
+      },
+    })
+
+    eventsResponse = await requestEvents(accessToken)
+  }
+
+  if (eventsResponse.status === 401) {
+    return NextResponse.json({
+      error: "Google authorization expired",
+      connected: true,
+      provider: PROVIDER_ID,
+      action: "reauthorize",
+    }, { status: 401 })
+  }
+  if (eventsResponse.status === 403) {
+    return NextResponse.json({
+      error: "Missing Google Calendar permission",
+      action: "reauthorize",
+      connected: true,
+      provider: PROVIDER_ID,
+    }, { status: 409 })
+  }
+
+  const payload = await eventsResponse.json()
+
+  if (!eventsResponse.ok) {
+    return NextResponse.json({
+      error: "Failed to fetch Google Calendar events",
+      details: payload?.error ?? payload,
+      connected: true,
+      provider: PROVIDER_ID,
+    }, { status: eventsResponse.status })
+  }
+
+  const events = Array.isArray(payload?.items)
+    ? payload.items
+        .map(mapGoogleEvent)
+        .filter((event): event is NonNullable<ReturnType<typeof mapGoogleEvent>> => Boolean(event))
+    : []
+
+  return NextResponse.json({
+    provider: PROVIDER_ID,
+    connected: true,
+    events,
+  })
+}
