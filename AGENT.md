@@ -119,3 +119,63 @@ Average candidate scores by role
 AI confidence levels in recommendations
 
 Diversity and sourcing insights
+
+Exportable reports help hiring teams optimize their process and demonstrate ROI
+
+8. Security & Compliance
+
+All candidate data is encrypted at rest and in transit
+
+GDPR and SOC 2 compliant architecture
+
+Role based access controls for team members
+
+Audit logs for all actions and decisions
+
+Candidates can request data deletion at any time
+
+9. User Roles & Permissions
+
+Admin: Full control over company settings, billing, and user management
+
+Recruiter: Create jobs, manage candidates, view insights, and conduct screening workflows
+
+Hiring Manager: View assigned candidates, access reports, and provide feedback
+
+Viewer: Read only access to dashboards and analytics
+
+10. Future Enhancements
+
+Multi language interview support
+
+Custom interview question banks per role
+
+Live recruiter shadowing of AI interviews
+
+Integration with background check services
+
+Advanced predictive analytics for retention forecasting
+
+Technical Stack
+
+This platform is built with modern, scalable technologies:
+
+Next.js and React for the frontend
+
+TypeScript for type safety
+
+Tailwind CSS for styling
+
+Prisma as the ORM
+
+PostgreSQL for the database
+
+OpenAI APIs for conversational AI
+
+Google Meet API for video interviews
+
+Vercel for deployment and hosting
+
+Conclusion
+
+The AI Candidate Screener transforms hiring from a manual, time consuming process into an intelligent, automated system that scales effortlessly. It saves recruiters hours per role, improves candidate experience with instant scheduling and natural conversations, and delivers data driven hiring decisions that reduce bias and improve quality of hire.
