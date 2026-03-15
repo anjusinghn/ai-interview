@@ -265,3 +265,92 @@ export default function BookingPage() {
                             onMonthChange={setCurrentMonth}
                             disabled={(date) => date < new Date()}
                             className="rounded-lg bg-white/5 border border-white/10 text-white mx-auto"
+                            classNames={{
+                              months: "flex flex-col w-full",
+                              month: "w-full",
+                            caption: "hidden",
+                            caption_label: "text-white text-sm font-medium",
+                            nav: "flex items-center gap-1",
+                            nav_button: "h-8 w-8 bg-transparent p-0 text-white/60 hover:text-white hover:bg-white/10 rounded-md",
+                            table: "w-full border-collapse",
+                            head_row: "grid grid-cols-7 gap-1",
+                            head_cell: "text-white/50 rounded-md w-full font-normal text-xs uppercase tracking-wider py-2",
+                            row: "grid grid-cols-7 gap-1 mt-1",
+                            cell: "relative p-0 text-center text-sm focus-within:relative focus-within:z-20 [&:has([aria-selected])]:bg-white/15 rounded-lg",
+                            day: "h-full w-full p-0 font-normal rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors",
+                            day_selected: "bg-white/20 text-white hover:bg-white/25 hover:text-white focus:bg-white/20 focus:text-white",
+                            day_today: "bg-white/10 text-white font-medium",
+                            day_outside: "text-white/30 opacity-50",
+                            day_disabled: "text-white/20 opacity-30 hover:bg-transparent",
+                            day_hidden: "invisible",
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Time Slots Section */}
+                    {selectedDate && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        className="border-t border-white/10 pt-6"
+                      >
+                        <h4 className="text-sm font-medium text-white mb-4 uppercase tracking-wider">
+                          Available times for {format(selectedDate, "EEEE, MMMM d")}
+                        </h4>
+                        <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-2 custom-scrollbar">
+                          {availableTimeSlots.map((slot, index) => (
+                            <button
+                              key={index}
+                              onClick={() => slot.available && setSelectedTime(slot.time)}
+                              disabled={!slot.available}
+                              className={`
+                                p-3 rounded-lg text-sm font-medium transition-all border
+                                ${selectedTime === slot.time
+                                  ? "bg-white/20 text-white border-white/30"
+                                  : slot.available
+                                  ? "bg-white/5 text-white border-white/20 hover:bg-white/10 hover:border-white/30"
+                                  : "bg-white/5 text-white/30 border-white/10 cursor-not-allowed opacity-50"
+                                }
+                              `}
+                            >
+                              <Clock className="w-4 h-4 inline-block mr-1.5" />
+                              {slot.time}
+                            </button>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {/* Booking Summary */}
+                    {selectedDate && selectedTime && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="border-t border-white/10 pt-6 space-y-4"
+                      >
+                        <div className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-2">
+                          <div className="text-xs text-white/60 uppercase tracking-wider">Selected slot</div>
+                          <div className="text-white font-medium text-lg">
+                            {format(selectedDate, "EEEE, MMMM d, yyyy")}
+                          </div>
+                          <div className="text-white/80">{selectedTime}</div>
+                        </div>
+
+                        <Button
+                          onClick={handleBooking}
+                          className="w-full bg-white/10 hover:bg-white/20 text-white font-semibold py-6 text-lg"
+                        >
+                          Confirm Booking
+                        </Button>
+                      </motion.div>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        ) : (
+          // Success State
+          <motion.div
