@@ -184,3 +184,65 @@ function cleanMarkdown(raw, opts = {}) {
   }
 
   // De-duplicate consecutive identical lines
+  const dedup = [];
+  for (const l of filtered) {
+    if (!dedup.length || dedup[dedup.length - 1] !== l) dedup.push(l);
+  }
+
+  // Insert blank lines between blocks: headings vs text/list/quote/table/code
+  const out = [];
+  const prevType = () => {
+    if (!out.length) return null;
+    const p = out[out.length - 1];
+    if (/^#{1,6}\s+/.test(p)) return "h";
+    if (/^(\-|\*|\d+\.)\s+/.test(p)) return "l";
+    if (/^>\s+/.test(p)) return "q";
+    if (/^```/.test(p)) return "c";
+    if (/\|/.test(p) && /[^|]\|[^|]/.test(p)) return "t";
+    return "p";
+  };
+
+  for (let i = 0; i < dedup.length; i++) {
+    const l = dedup[i];
+    const thisType = /^#{1,6}\s+/.test(l)
+      ? "h"
+      : /^(\-|\*|\d+\.)\s+/.test(l)
+        ? "l"
+        : /^>\s+/.test(l)
+          ? "q"
+          : /^```/.test(l)
+            ? "c"
+            : /\|/.test(l) && /[^|]\|[^|]/.test(l)
+              ? "t"
+              : "p";
+    const pType = prevType();
+
+    if (out.length) {
+      // put a blank line between different block types or after a heading
+      if (pType !== thisType || thisType === "h" || pType === "h") out.push("");
+    }
+    out.push(l);
+  }
+
+  // Collapse multiple blank lines to max 2
+  return (
+    out
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim() + "\n"
+  );
+}
+
+// --- CLI runner ---
+if (require.main === module) {
+  const flags = parseFlags(process.argv.slice(2));
+  let data = "";
+  process.stdin.setEncoding("utf8");
+  process.stdin.on("data", (chunk) => (data += chunk));
+  process.stdin.on("end", () => {
+    const cleaned = cleanMarkdown(data, flags);
+    process.stdout.write(cleaned);
+  });
+}
+
+module.exports = { cleanMarkdown };
