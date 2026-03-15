@@ -234,3 +234,81 @@ export default async function JobBookingPage({ params }: { params: Promise<{ id:
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl shadow-2xl overflow-hidden"
+          >
+            {/* Header */}
+            <div className="p-6 border-b border-white/10">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                  <CalendarIcon className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-medium text-white">{jobData.interviewDuration} minute interview</h3>
+                  <p className="text-sm text-white/60">with {jobData.department} team</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Calendar Section */}
+            <div className="p-6 space-y-6">
+              <div>
+                <h4 className="text-sm font-medium text-white mb-4 uppercase tracking-wider">Select a date</h4>
+                
+                {/* Month Navigation */}
+                <div className="flex items-center justify-between mb-4">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={handlePreviousMonth}
+                    className="text-white/80 hover:text-white hover:bg-white/10"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </Button>
+                  <span className="text-white font-medium">
+                    {format(currentMonth, "MMMM yyyy")}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={handleNextMonth}
+                    className="text-white/80 hover:text-white hover:bg-white/10"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </Button>
+                </div>
+
+                {/* Calendar */}
+                <div className="[&_.rdp]:w-full [&_.rdp-month]:w-full [&_.rdp-weekdays]:grid [&_.rdp-weekdays]:grid-cols-7 [&_.rdp-week]:grid [&_.rdp-week]:grid-cols-7 [&_.rdp-day]:aspect-square">
+                  <Calendar
+                    mode="single"
+                    selected={selectedDate}
+                    onSelect={setSelectedDate}
+                    month={currentMonth}
+                    onMonthChange={setCurrentMonth}
+                    disabled={(date) => date < new Date()}
+                    className="rounded-lg bg-white/5 border border-white/10 text-white"
+                    classNames={{
+                      months: "flex flex-col w-full",
+                      month: "w-full",
+                      caption: "hidden",
+                      caption_label: "text-white text-sm font-medium",
+                      nav: "flex items-center gap-1",
+                      nav_button: "h-8 w-8 bg-transparent p-0 text-white/60 hover:text-white hover:bg-white/10 rounded-md",
+                      table: "w-full border-collapse",
+                      head_row: "grid grid-cols-7 gap-1",
+                      head_cell: "text-white/50 rounded-md w-full font-normal text-xs uppercase tracking-wider py-2",
+                      row: "grid grid-cols-7 gap-1 mt-1",
+                      cell: "relative p-0 text-center text-sm focus-within:relative focus-within:z-20 [&:has([aria-selected])]:bg-blue-500/20 rounded-lg",
+                      day: "h-full w-full p-0 font-normal rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition-colors",
+                      day_selected: "bg-blue-500 text-white hover:bg-blue-600 hover:text-white focus:bg-blue-500 focus:text-white",
+                      day_today: "bg-white/10 text-white font-medium",
+                      day_outside: "text-white/30 opacity-50",
+                      day_disabled: "text-white/20 opacity-30 hover:bg-transparent",
+                      day_hidden: "invisible",
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Time Slots Section */}
+              {selectedDate && (
+                <motion.div
