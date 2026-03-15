@@ -209,3 +209,73 @@ export default function ControlPanelPage() {
             onChange={(e) => appActions.setAssistant({ bio: e.target.value })}
             placeholder="Briefly describe your company, offerings, and who you serve."
             rows={5}
+            className={[lexed.className, "w-full px-3 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 text-sm tracking-[0.01em] leading-relaxed"].join(" ")}
+            style={{ wordSpacing: '0.02em' }}
+          />
+        </div>
+
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <label className="block text-xs md:text-sm font-medium text-white/80">Intent</label>
+            <button
+              type="button"
+              onClick={() => appActions.setAssistant({ intent: "" })}
+              className="text-[11px] md:text-xs text-white/60 hover:text-white/90"
+            >
+              Clear
+            </button>
+          </div>
+          <textarea
+            value={mounted ? intent : ""}
+            onChange={(e) => appActions.setAssistant({ intent: e.target.value })}
+            placeholder="What should the assistant achieve on calls?"
+            rows={4}
+            className={[lexed.className, "w-full px-3 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 text-sm tracking-[0.01em] leading-relaxed"].join(" ")}
+            style={{ wordSpacing: '0.02em' }}
+          />
+        </div>
+
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <label className="block text-xs md:text-sm font-medium text-white/80">Success criteria</label>
+            <button
+              type="button"
+              onClick={() => appActions.setAssistant({ success: "" })}
+              className="text-[11px] md:text-xs text-white/60 hover:text-white/90"
+            >
+              Clear
+            </button>
+          </div>
+          <textarea
+            value={mounted ? success : ""}
+            onChange={(e) => appActions.setAssistant({ success: e.target.value })}
+            placeholder="Define measurable outcomes: booked next steps, demo scheduled, trial started, etc."
+            rows={4}
+            className={[lexed.className, "w-full px-3 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-white/40 text-sm tracking-[0.01em] leading-relaxed"].join(" ")}
+            style={{ wordSpacing: '0.02em' }}
+          />
+        </div>
+
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <label className="block text-xs md:text-sm font-medium text-white/80">Agenda</label>
+            {agenda.length > 0 && (
+              <button
+                type="button"
+                onClick={() => appActions.setAssistant({ agenda: [] })}
+                className="text-[11px] md:text-xs text-white/60 hover:text-white/90"
+              >
+                Clear all
+              </button>
+            )}
+          </div>
+          {(mounted ? agenda.length === 0 : true) ? (
+            <div className="border border-dashed border-white/15 rounded-xl bg-white/[0.03] px-4 py-4 text-xs text-white/70 flex items-center justify-between gap-3">
+              <span>No agenda items yet. Click Add to outline the talking points you want covered.</span>
+              {mounted && (
+                <button
+                  type="button"
+                  onClick={addAgendaItem}
+                  title="Add first agenda item"
+                  className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 border border-white/20 bg-white/10 text-white/90 hover:bg-white/20 transition-colors"
+                >
