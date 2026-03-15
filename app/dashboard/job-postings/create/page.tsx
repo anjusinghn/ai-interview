@@ -279,3 +279,97 @@ export default function CreateJobPostingPage() {
 
             {/* Company Logo Upload */}
             <div className="space-y-2">
+              <Label className="text-white/90">Company Logo (Optional)</Label>
+              <div className="flex items-center gap-4">
+                {formData.companyLogo ? (
+                  <div className="relative">
+                    <img 
+                      src={formData.companyLogo} 
+                      alt="Company logo" 
+                      className="w-20 h-20 rounded-lg object-cover border-2 border-white/20"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setFormData({ ...formData, companyLogo: null })}
+                      className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center transition-colors"
+                    >
+                      <X className="w-3 h-3 text-white" />
+                    </button>
+                  </div>
+                ) : (
+                  <label className="w-20 h-20 rounded-lg border-2 border-dashed border-white/30 hover:border-white/50 flex items-center justify-center cursor-pointer transition-colors bg-white/5 hover:bg-white/10">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleLogoUpload}
+                      className="hidden"
+                    />
+                    <Upload className="w-8 h-8 text-white/60" />
+                  </label>
+                )}
+                <div className="text-xs text-white/60">
+                  <p>Upload your company logo</p>
+                  <p>Recommended: Square image, max 2MB</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2" id="title">
+              <Label htmlFor="title" className="text-white/90">Job Title *</Label>
+              <Input
+                id="title"
+                value={formData.title}
+                onChange={(e) => {
+                  setFormData({ ...formData, title: e.target.value })
+                  if (errors.title) setErrors({ ...errors, title: "" })
+                }}
+                placeholder="e.g., Senior Frontend Developer"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              />
+              {errors.title && <p className="text-red-400 text-xs">{errors.title}</p>}
+            </div>
+
+            <div className="space-y-2" id="department">
+              <Label htmlFor="department" className="text-white/90">Department *</Label>
+              <Input
+                id="department"
+                value={formData.department}
+                onChange={(e) => {
+                  setFormData({ ...formData, department: e.target.value })
+                  if (errors.department) setErrors({ ...errors, department: "" })
+                }}
+                placeholder="e.g., Engineering"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              />
+              {errors.department && <p className="text-red-400 text-xs">{errors.department}</p>}
+            </div>
+
+            <div className="space-y-2" id="location">
+              <Label htmlFor="location" className="text-white/90">Location *</Label>
+              <Select value={formData.location} onValueChange={(v) => {
+                setFormData({ ...formData, location: v })
+                if (errors.location) setErrors({ ...errors, location: "" })
+              }}>
+                <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="Select location" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  <SelectItem value="onsite">Onsite</SelectItem>
+                  <SelectItem value="remote">Remote</SelectItem>
+                  <SelectItem value="hybrid">Hybrid</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.location && <p className="text-red-400 text-xs">{errors.location}</p>}
+            </div>
+
+            <div className="space-y-2" id="employmentType">
+              <Label htmlFor="employmentType" className="text-white/90">Employment Type *</Label>
+              <Select value={formData.employmentType} onValueChange={(v) => {
+                setFormData({ ...formData, employmentType: v })
+                if (errors.employmentType) setErrors({ ...errors, employmentType: "" })
+              }}>
+                <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="Select type" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  <SelectItem value="full-time">Full-time</SelectItem>
