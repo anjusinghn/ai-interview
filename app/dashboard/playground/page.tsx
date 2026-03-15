@@ -245,3 +245,86 @@ export default function PlaygroundPage() {
       <div className="bg-[#00172B]/80 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
+            <h2 className="text-xl font-light mb-2 flex items-center gap-2">
+              <IconFlask className="w-5 h-5 opacity-90" />
+              Playground
+            </h2>
+            <p className="text-white/80 text-sm">Speak exactly like your client would in the meeting, and watch the AI respond.</p>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="text-xs px-2 py-1 rounded border border-white/15 bg-white/5 text-white/80">Loaded: {loadedCount} page{loadedCount === 1 ? '' : 's'}</span>
+            <Link href="/dashboard/control" className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-white/15 bg-white/5 text-white/90 hover:bg-white/10 text-xs">
+              <IconAdjustments className="w-4 h-4" /> Control Panel
+            </Link>
+            <Link href="/dashboard/documents" className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-white/15 bg-white/5 text-white/90 hover:bg-white/10 text-xs">
+              <IconFileText className="w-4 h-4" /> Docs
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Prompt merged into selection card; big Load button appears after selection */}
+
+      {/* Knowledge source picker: side-by-side with collapsible lists */}
+      <div className={"glass-card bg-[#00172B]/60 border border-white/20 rounded-2xl p-6 shadow-2xl relative " + (indexing ? " blur-sm pointer-events-none select-none" : "") }>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* KB Column */}
+          <div className="border border-white/10 rounded-xl bg-white/[0.03]">
+            <div
+              role="button"
+              tabIndex={0}
+              className="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-white/[0.06] rounded-xl"
+              onClick={() => setOverlay('kb')}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setOverlay('kb') }}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <IconChevronDown className="w-4 h-4 text-white/70" />
+                <span className="text-white/90 font-medium truncate">Knowledge Base Pages</span>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="text-xs text-white/70">{Array.from(selKB).length} / {kbPages.length} selected</span>
+                <div className="flex items-center gap-2 text-xs">
+                  <button onClick={(e) => { e.stopPropagation(); selectAllKB() }} className="px-2 py-1 rounded border border-white/20 text-white/80 hover:bg-white/10">Select all</button>
+                  <button onClick={(e) => { e.stopPropagation(); clearKB() }} className="px-2 py-1 rounded border border-white/20 text-white/70 hover:bg-white/10">Clear</button>
+                </div>
+              </div>
+            </div>
+            {(indexing || indexMsg) && (
+              <div className="px-4 pb-3 -mt-1 text-xs text-white/70 flex items-center gap-2">
+                {indexing && <span className="inline-block w-3 h-3 rounded-full border-2 border-white/60 border-t-transparent animate-spin" />}
+                <span>{indexMsg || (indexing ? 'Loading…' : '')}</span>
+              </div>
+            )}
+          </div>
+
+          {/* Docs Column */}
+          <div className="border border-white/10 rounded-xl bg-white/[0.03]">
+            <div
+              role="button"
+              tabIndex={0}
+              className="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-white/[0.06] rounded-xl"
+              onClick={() => setOverlay('docs')}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setOverlay('docs') }}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <IconChevronDown className="w-4 h-4 text-white/70" />
+                <span className="text-white/90 font-medium truncate">Uploaded Documents</span>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="text-xs text-white/70">{Array.from(selDocs).length} / {docs.length} selected</span>
+                <div className="flex items-center gap-2 text-xs">
+                  <button onClick={(e) => { e.stopPropagation(); selectAllDocs() }} className="px-2 py-1 rounded border border-white/20 text-white/80 hover:bg-white/10">Select all</button>
+                  <button onClick={(e) => { e.stopPropagation(); clearDocs() }} className="px-2 py-1 rounded border border-white/20 text-white/70 hover:bg-white/10">Clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* Big Load/Unload actions inside selection card */}
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <div className="text-xs text-white/70">
+            {Array.from(selKB).length > 0 ? `${Array.from(selKB).length} page${Array.from(selKB).length === 1 ? '' : 's'} selected` : 'Select pages to enable Load'}
+          </div>
+          <div className="flex items-center gap-2">
+            {loadedCount > 0 && (
+              <button
