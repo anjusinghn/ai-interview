@@ -264,3 +264,92 @@ export default function MeetingsAutopilot() {
                               <div className="flex items-center gap-2">
                                 <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
                                 <div className="h-2 bg-white/20 rounded-full w-4/6" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-2/3" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h4 className="text-sm font-light text-white mb-2">Budget & Timeline</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-3/4" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h4 className="text-sm font-light text-white mb-2">Next Steps</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-2/3" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-1/2" />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : it.title === 'Ask anything' ? (
+                      <div className="mt-2 flex-1 flex flex-col min-h-0 rounded-xl border border-white/10 bg-black/60 overflow-hidden font-light text-[13px] md:text-[14px]">
+                        <div className="px-3 py-2 bg-black/70 border-b border-white/10 flex items-center justify-between flex-shrink-0"><div className="flex items-center gap-2 text-white/80 text-xs">Chat about this meeting</div><div className="text-[10px] text-white/50">Instant</div></div>
+                        <div className="p-3 space-y-2 flex-1 min-h-0 overflow-y-auto">
+                          {askMessages.map((m, i)=>(<div key={i} className={`flex items-start gap-2 ${m.role==='user'?'justify-end':''}`}><div className={`${m.role==='user'?'bg-blue-400/20 border-blue-300/20 rounded-br-sm':'bg-white/10 border-white/20 rounded-bl-sm'} max-w-[78%] rounded-xl px-3 py-2 text-xs text-white/90 shadow-sm border`}>{m.text}</div></div>))}
+                          {/* suggestion chips */}
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {askSuggestions.map((s, i) => (
+                              <motion.button
+                                key={s}
+                                onClick={() => handleAskSuggestion(s)}
+                                initial={{ opacity: 0, y: 4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.05 * i }}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-white/85 border border-white/20 text-[11px] shadow-sm hover:bg-white/15"
+                              >
+                                <Sparkles className="w-3 h-3 text-white/70" />
+                                {s}
+                              </motion.button>
+                            ))}
+                          </div>
+                        </div>
+                        {/* input */}
+                        <div className="px-3 pb-3 flex-shrink-0">
+                          <div className="flex items-center justify-between gap-2 bg-white/10 border border-white/20 rounded-xl px-3 py-2">
+                            <div className="flex items-center gap-2 text-white/90">
+                              <span className="h-5 w-[2px] bg-green-300 rounded-full" />
+                              <input value={askInput} onChange={(e)=>setAskInput(e.target.value)} className="bg-transparent outline-none text-xs md:text-sm placeholder-white/60 text-white w-48 md:w-72" placeholder="Ask about the meeting..." />
+                            </div>
+                            <button onClick={handleAskSend} className="p-2 rounded-lg bg-white/15 border border-white/20 text-white/90 hover:bg-white/20 transition-colors">
+                              <Send className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ) : it.title === 'Post-meeting actions' ? (
+                      <div className="mt-2 rounded-xl border border-white/10 bg-black/60 overflow-hidden p-3 relative font-light min-h-[420px]">
+                        <div className="relative z-10 space-y-3">
+                          {/* suggestions grid (mobile-friendly) */}
+                          <div className="rounded-lg border border-white/10 bg-black/50 p-2 min-h-[7rem]">
+                            <div className="flex flex-wrap gap-2">
+                              {actionSuggestions.length === 0 ? (
+                                <span className="text-xs text-white/60">All set. Add more from the basket below.</span>
+                              ) : (
+                                actionSuggestions.map((s, idx) => (
+                                  <motion.button
+                                    key={s}
+                                    type="button"
+                                    onClick={() => {
+                                      setActionSuggestions((prev) => prev.filter((t) => t !== s))
+                                      setBasket((prev) => [...prev, s])
+                                    }}
