@@ -214,3 +214,75 @@ export default function DashboardPage() {
           </div>
         </div>
 
+      {/* Quick Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-xl"
+        >
+          <div className="flex items-start justify-between mb-4">
+            <div
+              className="w-12 h-12 rounded-lg border-2 flex items-center justify-center"
+              style={{ borderColor: "#3B82F6", backgroundColor: "#3B82F620" }}
+            >
+              <Briefcase className="w-6 h-6" style={{ color: "#3B82F6" }} />
+            </div>
+          </div>
+          <p className="text-white/70 text-sm mb-1">Active Job Postings</p>
+          <p className="text-3xl font-light text-white">1</p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-xl"
+        >
+          <div className="flex items-start justify-between mb-4">
+            <div
+              className="w-12 h-12 rounded-lg border-2 flex items-center justify-center"
+              style={{ borderColor: "#8B5CF6", backgroundColor: "#8B5CF620" }}
+            >
+              <Calendar className="w-6 h-6" style={{ color: "#8B5CF6" }} />
+            </div>
+          </div>
+          <p className="text-white/70 text-sm mb-1">Screenings in Progress</p>
+          <p className="text-3xl font-light text-white">1</p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-xl"
+        >
+          <div className="flex items-start justify-between mb-4">
+            <div
+              className="w-12 h-12 rounded-lg border-2 flex items-center justify-center"
+              style={{ borderColor: "#10B981", backgroundColor: "#10B98120" }}
+            >
+              <Users className="w-6 h-6" style={{ color: "#10B981" }} />
+            </div>
+          </div>
+          <p className="text-white/70 text-sm mb-1">Total Candidates</p>
+          <p className="text-3xl font-light text-white">50</p>
+        </motion.div>
+      </div>
+
+      {/* Getting Started Timeline */}
+      <div className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 md:p-8 shadow-2xl">
+        <h2 className="text-2xl font-light text-white mb-2">Getting Started</h2>
+        <p className="text-white/70 text-sm mb-8">Follow these steps to set up your screening process</p>
+
+        {/* Timeline */}
+        <div className="space-y-8">
+          {timelineSteps.map((step, index) => {
+            const Icon = step.icon
+            const isLast = index === timelineSteps.length - 1
+
+            return (
+              <motion.div
+                key={step.id}
+                initial={{ opacity: 0, x: -20 }}
