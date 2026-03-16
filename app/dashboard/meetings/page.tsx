@@ -253,3 +253,87 @@ export default function MeetingsPage() {
                         {isActive && <span className="text-[11px] text-emerald-200">Connected</span>}
                         {connecting === prov.id && <span className="text-[11px] text-white/60">Linking…</span>}
                       </div>
+                      <p className="text-xs text-white/60 mt-1">{prov.description}</p>
+                    </div>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+          {calendarError ? (
+            <p className="text-xs text-rose-200/80 bg-rose-400/10 border border-rose-400/30 rounded-lg px-3 py-2">
+              {calendarError}
+            </p>
+          ) : (
+            <p className="text-xs text-white/50">Need another calendar? Let us know which platform you use.</p>
+          )}
+        </div>
+
+        <div className="glass-card bg-[#00172B]/60 border border-white/20 rounded-2xl p-6 shadow-2xl flex flex-col">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <h3 className="text-lg font-light text-white/90 flex items-center gap-2">
+              <IconCalendarEvent className="w-5 h-5" /> Upcoming meetings
+            </h3>
+            <button
+              onClick={refresh}
+              disabled={refreshing}
+              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
+                refreshing ? "border-white/10 text-white/40 cursor-wait" : "border-white/15 text-white/70 hover:bg-white/10"
+              }`}
+            >
+              <IconRefresh className="w-3.5 h-3.5" /> Sync
+            </button>
+          </div>
+
+          {isConnected ? (
+            upcoming.length ? (
+              <div className="space-y-3 overflow-y-auto pr-1">
+                {upcoming.map((meeting) => (
+                  <div key={meeting.id} className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm text-white/90 font-medium truncate">
+                          {meeting.title || "Untitled meeting"}
+                        </p>
+                        <p className="text-xs text-white/60 mt-1 flex items-center gap-1">
+                          <IconClock className="w-3.5 h-3.5" /> {formatDate(meeting.when)}
+                        </p>
+                      </div>
+                      {meeting.link ? (
+                        <a
+                          href={meeting.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs text-sky-300 hover:text-sky-200 underline"
+                        >
+                          Join link
+                        </a>
+                      ) : null}
+                    </div>
+                    <div className="mt-2">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/10 px-2 py-0.5 text-[11px] text-white/60">
+                        {meeting.source === "calendar" ? "Google Calendar" : "Manual"}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex-1 rounded-xl border border-dashed border-white/15 bg-white/5 px-4 py-5 text-center text-sm text-white/60">
+                No meetings yet. Add one from the dashboard or import a calendar file.
+              </div>
+            )
+          ) : (
+            <div className="flex-1 rounded-xl border border-dashed border-white/15 bg-white/5 px-4 py-5 text-center text-sm text-white/60">
+              Connect a calendar to see the next meetings you’re hosting.
+            </div>
+          )}
+
+          <div className="mt-4 text-xs text-white/60">
+            Need to create a prep call? <Link href="/dashboard" className="underline">Add it from the main dashboard</Link> and it’ll show up here.
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -242,3 +242,84 @@ export default async function JobPostingViewPage({ params }: { params: Promise<{
                       className="flex items-start gap-3 text-white/80 text-base"
                     >
                       <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-400/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
+                      </div>
+                      <span className="leading-relaxed">{resp}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+
+            {/* Required Skills */}
+            {jobData.requiredSkills.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 }}
+                className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-8 shadow-xl"
+              >
+                <h2 className="text-2xl font-light text-white mb-6">Required Skills</h2>
+                <div className="flex flex-wrap gap-3">
+                  {jobData.requiredSkills.map((skill, index) => (
+                    <motion.span
+                      key={index}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.7 + index * 0.05 }}
+                      className="px-4 py-2.5 rounded-xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 text-blue-300 text-sm border border-blue-500/30 font-medium hover:scale-105 transition-transform cursor-default"
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {/* Preferred Skills */}
+            {jobData.preferredSkills.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+                className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-8 shadow-xl"
+              >
+                <h2 className="text-2xl font-light text-white mb-6">Nice to Have</h2>
+                <div className="flex flex-wrap gap-3">
+                  {jobData.preferredSkills.map((skill, index) => (
+                    <motion.span
+                      key={index}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.8 + index * 0.05 }}
+                      className="px-4 py-2.5 rounded-xl bg-white/10 text-white/70 text-sm border border-white/20 font-medium hover:bg-white/15 transition-colors cursor-default"
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </div>
+
+          {/* Right Column: Sidebar */}
+          <div className="space-y-6">
+            {/* Quick Apply Card */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.9 }}
+              className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-xl sticky top-8"
+            >
+              <h3 className="text-xl font-medium text-white mb-4">Ready to Apply?</h3>
+              <p className="text-white/70 text-sm mb-6">
+                Schedule an interview with our team and take the next step in your career.
+              </p>
+              <Link href={`/booking/${jobData.id}`}>
+                <Button className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-6 text-base shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5">
+                  <Calendar className="w-5 h-5 mr-2" />
+                  Schedule Interview
+                </Button>
+              </Link>
+
+              <div className="mt-6 pt-6 border-t border-white/10 space-y-4">
