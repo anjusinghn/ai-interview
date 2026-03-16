@@ -227,3 +227,79 @@ export default function KnowledgeBasePage() {
 
                 {/* Details (preview + editable) */}
                 {openIndex === idx && (
+                  <div className="px-4 pb-4 space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <input
+                        value={p.title}
+                        onChange={(e) => {
+                          const next = [...pages]
+                          next[idx] = { ...next[idx], title: e.target.value }
+                          setPages(next)
+                          try { localStorage.setItem(STORAGE_DATA, JSON.stringify(next)) } catch {}
+                          appActions.setKBPages(next)
+                        }}
+                        className="w-full bg-transparent text-xl md:text-2xl font-light tracking-tight border border-white/15 rounded px-3 py-2 focus:outline-none focus:border-white/30"
+                      />
+                      {/* Refetch removed per request */}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <a href={p.url} target="_blank" rel="noreferrer" className="text-xs text-white/70 underline hover:text-white">
+                        {p.url}
+                      </a>
+                      <button
+                        className="text-[11px] border border-white/20 rounded px-2 py-1 bg-white/10 hover:bg-white/20"
+                        onClick={async () => {
+                          const ok = await copyToClipboard(p.url)
+                          if (ok) {
+                            setCopiedUrlFor(idx)
+                            setTimeout(() => {
+                              setCopiedUrlFor((v) => (v === idx ? null : v))
+                            }, 1500)
+                          }
+                        }}
+                        disabled={copiedUrlFor === idx}
+                      >
+                        {copiedUrlFor === idx ? 'Copied' : 'Copy URL'}
+                      </button>
+                      <button
+                        className="text-[11px] border border-white/20 rounded px-2 py-1 bg-white/10 hover:bg-white/20"
+                        onClick={async () => {
+                          const ok = await copyToClipboard(p.content)
+                          if (ok) {
+                            setCopiedContentFor(idx)
+                            setTimeout(() => {
+                              setCopiedContentFor((v) => (v === idx ? null : v))
+                            }, 1500)
+                          }
+                        }}
+                        disabled={copiedContentFor === idx}
+                      >
+                        {copiedContentFor === idx ? 'Copied' : 'Copy Content'}
+                      </button>
+                    </div>
+                    {/* Read-only preview of cleaned markdown (rendered) */}
+                    <MarkdownPreview key={`${p.url}:${p.content.length}`} content={p.content} />
+                    {/* Editor (optional tweak) */}
+                    <textarea
+                      value={p.content}
+                      onChange={(e) => {
+                        const val = e.target.value
+                        const next = [...pages]
+                        next[idx] = { ...next[idx], content: val }
+                        setPages(next)
+                        try { localStorage.setItem(STORAGE_DATA, JSON.stringify(next)) } catch {}
+                        appActions.setKBPages(next)
+                      }}
+                      rows={10}
+                      className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-sm leading-relaxed focus:outline-none focus:border-white/30 whitespace-pre-wrap"
+                    />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
