@@ -266,3 +266,92 @@ export const demoCandidates = [
   {
     Name: "Quinn Bennett",
     Phno: "+1 785-555-0156",
+    Mail: "quinn.bennett@email.com",
+    Resume: "https://example.com/resumes/quinn-bennett.pdf",
+    Portfolio: "https://quinnbennett.dev",
+    Linkedin: "https://linkedin.com/in/quinn-bennett-ks"
+  },
+  {
+    Name: "Rachel Fisher",
+    Phno: "+1 316-555-0157",
+    Mail: "rachel.fisher@email.com",
+    Resume: "https://example.com/resumes/rachel-fisher.pdf",
+    Portfolio: "https://rachelfisher.design",
+    Linkedin: "https://linkedin.com/in/rachel-fisher-wichita"
+  },
+  {
+    Name: "Samuel Hayes",
+    Phno: "+1 913-555-0158",
+    Mail: "samuel.hayes@email.com",
+    Resume: "https://example.com/resumes/samuel-hayes.pdf",
+    Portfolio: "https://samuelhayes.io",
+    Linkedin: "https://linkedin.com/in/samuel-hayes-kc"
+  },
+  {
+    Name: "Taylor Morgan",
+    Phno: "+1 651-555-0159",
+    Mail: "taylor.morgan@email.com",
+    Resume: "https://example.com/resumes/taylor-morgan.pdf",
+    Portfolio: "https://taylormorgan.tech",
+    Linkedin: "https://linkedin.com/in/taylor-morgan-mn"
+  },
+  {
+    Name: "Ursula Nelson",
+    Phno: "+1 507-555-0160",
+    Mail: "ursula.nelson@email.com",
+    Resume: "https://example.com/resumes/ursula-nelson.pdf",
+    Portfolio: "https://ursulanelson.dev",
+    Linkedin: "https://linkedin.com/in/ursula-nelson-mn"
+  },
+  {
+    Name: "Vincent Parker",
+    Phno: "+1 218-555-0161",
+    Mail: "vincent.parker@email.com",
+    Resume: "https://example.com/resumes/vincent-parker.pdf",
+    Portfolio: "https://vincentparker.design",
+    Linkedin: "https://linkedin.com/in/vincent-parker-duluth"
+  },
+  {
+    Name: "Wendy Stewart",
+    Phno: "+1 612-555-0162",
+    Mail: "wendy.stewart@email.com",
+    Resume: "https://example.com/resumes/wendy-stewart.pdf",
+    Portfolio: "https://wendystewart.io",
+    Linkedin: "https://linkedin.com/in/wendy-stewart-twin"
+  },
+  {
+    Name: "Xavier Ramirez",
+    Phno: "+1 763-555-0163",
+    Mail: "xavier.ramirez@email.com",
+    Resume: "https://example.com/resumes/xavier-ramirez.pdf",
+    Portfolio: "https://xavierramirez.tech",
+    Linkedin: "https://linkedin.com/in/xavier-ramirez-msp"
+  },
+  {
+    Name: "Yasmine Flores",
+    Phno: "+1 952-555-0164",
+    Mail: "yasmine.flores@email.com",
+    Resume: "https://example.com/resumes/yasmine-flores.pdf",
+    Portfolio: "https://yasmineflores.dev",
+    Linkedin: "https://linkedin.com/in/yasmine-flores-mn"
+  },
+  {
+    Name: "Zachary Coleman",
+    Phno: "+1 320-555-0165",
+    Mail: "zachary.coleman@email.com",
+    Resume: "https://example.com/resumes/zachary-coleman.pdf",
+    Portfolio: "https://zacharycoleman.design",
+    Linkedin: "https://linkedin.com/in/zachary-coleman-stcloud"
+  },
+  {
+    Name: "Aaron Phillips",
+    Phno: "+1 507-555-0166",
+    Mail: "aaron.phillips@email.com",
+    Resume: "https://example.com/resumes/aaron-phillips.pdf",
+    Portfolio: "https://aaronphillips.io",
+    Linkedin: "https://linkedin.com/in/aaron-phillips-rochester"
+  },
+  {
+    Name: "Bailey Torres",
+    Phno: "+1 320-555-0167",
+    Mail: "bailey.torres@email.com",
