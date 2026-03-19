@@ -279,3 +279,73 @@ export default function ControlPanelPage() {
                   title="Add first agenda item"
                   className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 border border-white/20 bg-white/10 text-white/90 hover:bg-white/20 transition-colors"
                 >
+                  <IconPlus className="h-4 w-4" />
+                  Add
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="rounded-xl bg-white/[0.015] px-3 py-2.5 sm:px-4 sm:py-3.5 space-y-1.5 shadow-inner flex flex-col items-start">
+              {mounted && agenda.map((item, idx) => (
+                <div
+                  key={`agenda-${idx}`}
+                  className="flex items-center gap-2 rounded-lg bg-[#041a30]/85 px-2.5 py-1.25 shadow-[inset_0_0_0_1px_rgba(80,145,255,0.08)] w-full sm:w-[52%]"
+                >
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/12 border border-white/20 text-[12px] font-semibold text-white/85 self-center">
+                    {idx + 1}
+                  </span>
+                  <div className="flex-1">
+                    <textarea
+                      value={item}
+                      onChange={(e) => updateAgendaItem(idx, e.target.value)}
+                      placeholder="Add a talking point or question for this meeting."
+                      rows={2}
+                      className={[lexed.className, "w-full resize-none rounded-md border border-white/15 bg-white/10 px-2 py-1 text-[13px] text-white placeholder-white/45 focus:border-white/35 focus:outline-none backdrop-blur-sm tracking-[0.01em] leading-relaxed"].join(" ")}
+                      style={{ wordSpacing: '0.02em' }}
+                    />
+                  </div>
+                  <div className="flex items-center gap-1 ml-1 sm:ml-2">
+                    {idx === agenda.length - 1 && (
+                      <button
+                        type="button"
+                        onClick={addAgendaItem}
+                        title="Add agenda item"
+                        className="inline-flex items-center justify-center rounded-full p-1 text-white/60 hover:text-cyan-200 hover:bg-cyan-400/10 transition-colors"
+                      >
+                        <IconPlus className="h-4 w-4" />
+                      </button>
+                    )}
+                    {agenda.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => removeAgendaItem(idx)}
+                        className="inline-flex items-center justify-center rounded-full p-1 text-white/50 hover:text-red-200 hover:bg-red-400/10 transition-colors"
+                        title="Remove"
+                      >
+                        <IconTrash className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
+          <button
+            onClick={save}
+            disabled={saving}
+            className="bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold px-4 py-2 rounded-lg hover:bg-white/30 transition-all w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-white/20"
+          >
+            {saving ? "Saving…" : "Save"}
+          </button>
+          {saved && <span className="text-xs md:text-sm text-green-300">Saved</span>}
+          {saveError && <span className="text-xs md:text-sm text-red-300">{saveError}</span>}
+        </div>
+      </div>
+
+      {/* URL hint removed per request */}
+    </div>
+  )
+}
