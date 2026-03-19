@@ -354,3 +354,91 @@ export default function BookingPage() {
         ) : (
           // Success State
           <motion.div
+            key="success"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="max-w-2xl mx-auto mt-20"
+          >
+            <div className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-8 md:p-12 text-center space-y-6">
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                className="w-24 h-24 mx-auto rounded-full bg-white/10 border border-white/20 flex items-center justify-center"
+              >
+                <CheckCircle className="w-12 h-12 text-white" />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="space-y-4"
+              >
+                <h2 className="text-3xl md:text-4xl font-light text-white">
+                  Interview Scheduled!
+                </h2>
+                
+                <div className="bg-white/5 border border-white/10 rounded-xl p-6 space-y-3">
+                  <p className="text-white/90 text-lg">
+                    Your interview is scheduled at
+                  </p>
+                  <div className="text-2xl md:text-3xl font-medium text-white">
+                    {selectedDate && format(selectedDate, "MMMM d, yyyy")}
+                  </div>
+                  <div className="text-xl md:text-2xl text-white/80">
+                    {selectedTime}
+                  </div>
+                </div>
+
+                <p className="text-2xl font-light text-white mt-6">
+                  Good luck! 🎉
+                </p>
+
+                <p className="text-white/60 text-sm mt-4">
+                  A confirmation email has been sent to your inbox with all the details.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+              >
+                <Button
+                  onClick={() => {
+                    setIsBooked(false)
+                    setSelectedDate(undefined)
+                    setSelectedTime(undefined)
+                  }}
+                  variant="outline"
+                  className="border-white/20 text-white hover:bg-white/10 mt-4"
+                >
+                  Schedule Another Interview
+                </Button>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <style jsx global>{`
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(255, 255, 255, 0.3);
+        }
+      `}</style>
+    </div>
+  )
+}

@@ -312,3 +312,81 @@ export default async function JobBookingPage({ params }: { params: Promise<{ id:
               {/* Time Slots Section */}
               {selectedDate && (
                 <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  className="border-t border-white/10 pt-6"
+                >
+                  <h4 className="text-sm font-medium text-white mb-4 uppercase tracking-wider">
+                    Available times for {format(selectedDate, "EEEE, MMMM d")}
+                  </h4>
+                  <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-2 custom-scrollbar">
+                    {availableTimeSlots.map((slot, index) => (
+                      <button
+                        key={index}
+                        onClick={() => slot.available && setSelectedTime(slot.time)}
+                        disabled={!slot.available}
+                        className={`
+                          p-3 rounded-lg text-sm font-medium transition-all border
+                          ${selectedTime === slot.time
+                            ? "bg-blue-500 text-white border-blue-400 shadow-lg"
+                            : slot.available
+                            ? "bg-white/5 text-white border-white/20 hover:bg-white/10 hover:border-white/30"
+                            : "bg-white/5 text-white/30 border-white/10 cursor-not-allowed opacity-50"
+                          }
+                        `}
+                      >
+                        <Clock className="w-4 h-4 inline-block mr-1.5" />
+                        {slot.time}
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Booking Summary */}
+              {selectedDate && selectedTime && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="border-t border-white/10 pt-6 space-y-4"
+                >
+                  <div className="bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-400/30 rounded-lg p-4 space-y-2">
+                    <div className="text-xs text-white/60 uppercase tracking-wider">Selected slot</div>
+                    <div className="text-white font-medium">
+                      {format(selectedDate, "EEEE, MMMM d, yyyy")}
+                    </div>
+                    <div className="text-white/80 text-sm">{selectedTime}</div>
+                  </div>
+
+                  <Button
+                    onClick={handleBooking}
+                    className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-6 text-lg shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5"
+                  >
+                    Confirm Booking
+                  </Button>
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <style jsx global>{`
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(255, 255, 255, 0.3);
+        }
+      `}</style>
+    </div>
+  )
+}
