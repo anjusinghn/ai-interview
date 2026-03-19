@@ -333,3 +333,87 @@ export default function EditJobPostingPage() {
               {errors.title && <p className="text-red-400 text-xs">{errors.title}</p>}
             </div>
 
+            <div className="space-y-2" id="department">
+              <Label htmlFor="department" className="text-white/90">Department *</Label>
+              <Input
+                id="department"
+                value={formData.department}
+                onChange={(e) => {
+                  setFormData({ ...formData, department: e.target.value })
+                  if (errors.department) setErrors({ ...errors, department: "" })
+                }}
+                placeholder="e.g., Engineering"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              />
+              {errors.department && <p className="text-red-400 text-xs">{errors.department}</p>}
+            </div>
+
+            <div className="space-y-2" id="location">
+              <Label htmlFor="location" className="text-white/90">Location *</Label>
+              <Select value={formData.location} onValueChange={(v) => {
+                setFormData({ ...formData, location: v })
+                if (errors.location) setErrors({ ...errors, location: "" })
+              }}>
+                <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="Select location" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  <SelectItem value="onsite">Onsite</SelectItem>
+                  <SelectItem value="remote">Remote</SelectItem>
+                  <SelectItem value="hybrid">Hybrid</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.location && <p className="text-red-400 text-xs">{errors.location}</p>}
+            </div>
+
+            <div className="space-y-2" id="employmentType">
+              <Label htmlFor="employmentType" className="text-white/90">Employment Type *</Label>
+              <Select value={formData.employmentType} onValueChange={(v) => {
+                setFormData({ ...formData, employmentType: v })
+                if (errors.employmentType) setErrors({ ...errors, employmentType: "" })
+              }}>
+                <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="Select type" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  <SelectItem value="full-time">Full-time</SelectItem>
+                  <SelectItem value="part-time">Part-time</SelectItem>
+                  <SelectItem value="contract">Contract</SelectItem>
+                  <SelectItem value="internship">Internship</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.employmentType && <p className="text-red-400 text-xs">{errors.employmentType}</p>}
+            </div>
+
+            <div className="space-y-2" id="experienceLevel">
+              <Label htmlFor="experienceLevel" className="text-white/90">Experience Level *</Label>
+              <Select value={formData.experienceLevel} onValueChange={(v) => {
+                setFormData({ ...formData, experienceLevel: v })
+                if (errors.experienceLevel) setErrors({ ...errors, experienceLevel: "" })
+              }}>
+                <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="Select level" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  <SelectItem value="entry">Entry Level</SelectItem>
+                  <SelectItem value="mid">Mid Level</SelectItem>
+                  <SelectItem value="senior">Senior</SelectItem>
+                  <SelectItem value="lead">Lead</SelectItem>
+                  <SelectItem value="principal">Principal</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.experienceLevel && <p className="text-red-400 text-xs">{errors.experienceLevel}</p>}
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="salaryMin" className="text-white/90">Min Salary (Optional)</Label>
+                <Input
+                  id="salaryMin"
+                  type="number"
+                  value={formData.salaryMin}
+                  onChange={(e) => setFormData({ ...formData, salaryMin: e.target.value })}
+                  placeholder="50000"
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+              </div>
