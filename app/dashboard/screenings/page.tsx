@@ -291,3 +291,100 @@ function CandidateManager({
                   className="border border-white/20 text-white hover:bg-white/10 disabled:opacity-50 bg-transparent"
                 >
                   Next
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+interface CreateScreeningFormProps {
+  screeningName: string
+  setScreeningName: (value: string) => void
+  selectedJob: string
+  setSelectedJob: (value: string) => void
+  agenda: string[]
+  setAgenda: (value: string[]) => void
+  duration: string
+  setDuration: (value: string) => void
+  aiInstructions: string
+  setAiInstructions: (value: string) => void
+  candidates: any[]
+  setCandidates: (value: any[]) => void
+  errors: Record<string, string>
+  setErrors: (value: Record<string, string>) => void
+  createFormTab: "general" | "agenda" | "candidates"
+  setCreateFormTab: (value: "general" | "agenda" | "candidates") => void
+  showInfo: boolean
+  setShowInfo: (value: boolean) => void
+  mockJobPostings: { id: string; title: string }[]
+  handleCSVUpload: (data: any[], headers: string[]) => void
+  handleCreateScreening: () => void
+  setCurrentTab: (value: ViewTab) => void
+  openCandidateEdit: (candidate: any, index: number) => void
+}
+
+export function CreateScreeningForm({
+  screeningName,
+  setScreeningName,
+  selectedJob,
+  setSelectedJob,
+  agenda,
+  setAgenda,
+  duration,
+  setDuration,
+  aiInstructions,
+  setAiInstructions,
+  candidates,
+  setCandidates,
+  errors,
+  setErrors,
+  createFormTab,
+  setCreateFormTab,
+  showInfo,
+  setShowInfo,
+  mockJobPostings,
+  handleCSVUpload,
+  handleCreateScreening,
+  setCurrentTab,
+  openCandidateEdit,
+}: CreateScreeningFormProps) {
+  const tabs = [
+    { id: "general" as const, label: "General" },
+    { id: "agenda" as const, label: "Agenda" },
+    { id: "candidates" as const, label: "Candidates" },
+  ]
+
+  const generalCompleted = Boolean(screeningName && selectedJob && duration)
+  const agendaCompleted = Boolean(agenda.length > 0)
+  const candidatesCompleted = Boolean(candidates.length > 0)
+  const completedCount = [generalCompleted, agendaCompleted, candidatesCompleted].filter(Boolean).length
+
+  return (
+    <motion.div
+      key="create"
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-6"
+    >
+      {/* Header with Back Button */}
+      <div className="flex items-center gap-4">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setCurrentTab("list")}
+          className="text-white/80 hover:text-white hover:bg-white/10"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </Button>
+        <div>
+          <h1 className="text-3xl font-light tracking-tight text-white">Create Screening</h1>
+          <p className="text-white/70 text-sm mt-1">Set up a new candidate screening</p>
+        </div>
+      </div>
+
+      {/* Horizontal Tabs with Progress */}
