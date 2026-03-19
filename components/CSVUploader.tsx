@@ -204,3 +204,71 @@ export function CSVUploader({ onFileUpload, expectedHeaders = [], className }: C
               type="button"
               onClick={removeFile}
               className="p-2 rounded-lg hover:bg-white/10 transition-colors"
+              aria-label="Remove file"
+            >
+              <X className="w-5 h-5 text-white/70" />
+            </button>
+          </motion.div>
+        )}
+
+        {isProcessing && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="absolute inset-0 bg-[#00172B]/90 backdrop-blur-sm rounded-xl flex items-center justify-center"
+          >
+            <div className="text-center">
+              <div className="w-8 h-8 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-2" />
+              <p className="text-white/90 text-sm">Processing CSV...</p>
+            </div>
+          </motion.div>
+        )}
+      </div>
+
+      {/* Example CSV tooltip */}
+      {!file && expectedHeaders.length > 0 && (
+        <div className="text-xs text-white/60 bg-white/5 rounded-lg p-3 border border-white/10">
+          <p className="font-medium text-white/80 mb-1">Expected headers:</p>
+          <p className="font-mono">{expectedHeaders.join(', ')}</p>
+        </div>
+      )}
+
+      {/* Success message */}
+      <AnimatePresence>
+        {uploadSuccess && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="flex items-center gap-2 text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg p-3"
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            <span className="text-sm font-medium">CSV uploaded successfully!</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Error messages */}
+      <AnimatePresence>
+        {errors.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="space-y-2"
+          >
+            {errors.map((error, index) => (
+              <div
+                key={index}
+                className="flex items-start gap-2 text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg p-3"
+              >
+                <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                <span className="text-sm">{error}</span>
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
