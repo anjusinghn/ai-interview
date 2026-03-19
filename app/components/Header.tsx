@@ -285,3 +285,74 @@ export const NavbarButton = ({
       href={href || undefined}
       className={cn(baseStyles, variantStyles[variant], className)}
       {...props}
+    >
+      {children}
+    </Tag>
+  );
+};
+
+export default function Header() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [signupModalOpen, setSignupModalOpen] = useState(false);
+
+  const navItems = [
+    { name: "Features", link: "#features" },
+    { name: "How It Works", link: "#how-it-works" },
+    { name: "Pricing", link: "#pricing" },
+    { name: "FAQ", link: "#faq" },
+  ];
+
+  return (
+    <Navbar>
+          {/* Desktop Navigation */}
+      <NavBody>
+        <NavbarLogo />
+        <NavItems items={navItems} />
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            onClick={() => setSignupModalOpen(true)}
+            className="rounded-full px-5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5"
+          >
+            Get Started
+          </Button>
+        </div>
+      </NavBody>
+
+      {/* Mobile Navigation */}
+      <MobileNav>
+        <MobileNavHeader>
+          <NavbarLogo />
+          <div className="flex-1"></div>
+          <MobileNavToggle
+            isOpen={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          />
+        </MobileNavHeader>
+        <MobileNavMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)}>
+          {navItems.map((item, idx) => (
+            <a
+              key={idx}
+              href={item.link}
+              className="text-white hover:text-gray-300 transition-colors"
+              onClick={() => setMobileOpen(false)}
+            >
+              {item.name}
+            </a>
+          ))}
+          <Button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              setSignupModalOpen(true);
+            }}
+            className="w-full rounded-full text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5"
+          >
+            Get Started
+          </Button>
+        </MobileNavMenu>
+      </MobileNav>
+      <SignupModal open={signupModalOpen} onOpenChange={setSignupModalOpen} />
+    </Navbar>
+  );
+}

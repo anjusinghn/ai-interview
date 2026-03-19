@@ -373,3 +373,97 @@ export default function CreateJobPostingPage() {
                 </SelectTrigger>
                 <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
                   <SelectItem value="full-time">Full-time</SelectItem>
+                  <SelectItem value="part-time">Part-time</SelectItem>
+                  <SelectItem value="contract">Contract</SelectItem>
+                  <SelectItem value="internship">Internship</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.employmentType && <p className="text-red-400 text-xs">{errors.employmentType}</p>}
+            </div>
+
+            <div className="space-y-2" id="experienceLevel">
+              <Label htmlFor="experienceLevel" className="text-white/90">Experience Level *</Label>
+              <Select value={formData.experienceLevel} onValueChange={(v) => {
+                setFormData({ ...formData, experienceLevel: v })
+                if (errors.experienceLevel) setErrors({ ...errors, experienceLevel: "" })
+              }}>
+                <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="Select level" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  <SelectItem value="entry">Entry Level</SelectItem>
+                  <SelectItem value="mid">Mid Level</SelectItem>
+                  <SelectItem value="senior">Senior</SelectItem>
+                  <SelectItem value="lead">Lead</SelectItem>
+                  <SelectItem value="principal">Principal</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.experienceLevel && <p className="text-red-400 text-xs">{errors.experienceLevel}</p>}
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="salaryMin" className="text-white/90">Min Salary (Optional)</Label>
+                <Input
+                  id="salaryMin"
+                  type="number"
+                  value={formData.salaryMin}
+                  onChange={(e) => setFormData({ ...formData, salaryMin: e.target.value })}
+                  placeholder="50000"
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="salaryMax" className="text-white/90">Max Salary (Optional)</Label>
+                <Input
+                  id="salaryMax"
+                  type="number"
+                  value={formData.salaryMax}
+                  onChange={(e) => setFormData({ ...formData, salaryMax: e.target.value })}
+                  placeholder="80000"
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Description Tab */}
+        {activeTab === "description" && (
+          <motion.div
+            key="description"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            transition={{ duration: 0.3 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-4"
+          >
+            <h2 className="text-xl font-light text-white mb-4">Job Description</h2>
+
+            <div className="space-y-2" id="summary">
+              <Label htmlFor="summary" className="text-white/90">Summary *</Label>
+              <Textarea
+                id="summary"
+                value={formData.summary}
+                onChange={(e) => {
+                  setFormData({ ...formData, summary: e.target.value })
+                  if (errors.summary) setErrors({ ...errors, summary: "" })
+                }}
+                placeholder="Brief description of the role..."
+                rows={4}
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              />
+              {errors.summary && <p className="text-red-400 text-xs">{errors.summary}</p>}
+            </div>
+
+            <div className="space-y-2" id="responsibilities">
+              <Label className="text-white/90">Responsibilities *</Label>
+              <div className="flex gap-2">
+                <Input
+                  value={currentResponsibility}
+                  onChange={(e) => setCurrentResponsibility(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addResponsibility())}
+                  placeholder="Add a responsibility..."
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+                <Button
