@@ -328,3 +328,85 @@ export default function PlaygroundPage() {
           <div className="flex items-center gap-2">
             {loadedCount > 0 && (
               <button
+                onClick={unloadSelected}
+                disabled={indexing}
+                className={[
+                  "relative inline-flex items-center justify-center px-3.5 py-2 text-xs font-semibold tracking-wide rounded-lg transition-all overflow-hidden border",
+                  "bg-[linear-gradient(135deg,rgba(64,9,35,0.95),rgba(109,14,64,0.95))]",
+                  "border-rose-200/20 text-white",
+                  "hover:-translate-y-[1px] hover:bg-[linear-gradient(135deg,rgba(82,13,48,0.95),rgba(136,21,86,0.95))]",
+                  "disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0",
+                ].join(" ")}
+              >
+                {indexing ? 'Unloading…' : 'Unload'}
+              </button>
+            )}
+            <button
+              onClick={indexSelectedKB}
+              disabled={indexing || Array.from(selKB).length === 0}
+              className={[
+                "relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold tracking-wide rounded-xl transition-all overflow-hidden border",
+                "bg-[linear-gradient(135deg,rgba(9,35,64,0.95),rgba(14,64,109,0.95))]",
+                "border-cyan-200/20 text-white",
+                "shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:shadow-[0_0_32px_rgba(125,211,252,0.45)]",
+                "hover:-translate-y-[1px] hover:bg-[linear-gradient(135deg,rgba(13,48,82,0.95),rgba(21,86,136,0.95))]",
+                "disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0",
+              ].join(" ")}
+            >
+              {indexing ? (
+                <span className="inline-flex items-center gap-2"><span className="inline-block w-4 h-4 rounded-full border-2 border-white/70 border-t-transparent animate-spin" /> Loading…</span>
+              ) : (
+                <span>Load</span>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Chat UI */}
+      <div className={`${lexend.className} bg-[#00172B]/90 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl grid grid-rows-[minmax(140px,1fr)_auto] max-h-[65vh] md:max-h-[70vh] overflow-hidden ${indexing ? " blur-sm pointer-events-none select-none" : ""}`}>
+        <div className="overflow-auto p-4 space-y-3 text-sm">
+          {messages.length === 0 && (
+            <div className="text-white/60 text-xs text-center">{canChat ? 'Ask anything' : 'Load data to start chatting.'}</div>
+          )}
+          {messages.map((m, i) => (
+            <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div className={`${m.role === 'user' ? 'bg-blue-500/80 text-white' : 'bg-white/10 text-white/90'} px-3 py-2 rounded-2xl max-w-[75%] whitespace-pre-wrap`}>{m.content}</div>
+            </div>
+          ))}
+          {loading && (
+            <div className="flex justify-start">
+              <div className="bg-white/10 text-white/80 px-3 py-2 rounded-2xl">Thinking…</div>
+            </div>
+          )}
+          <div ref={endRef} />
+        </div>
+        <div className="p-3 border-t border-white/10 flex flex-col gap-2">
+          {error && <div className="text-red-300 text-xs px-1">{error}</div>}
+          <div className="flex items-center justify-end">
+            <button
+              onClick={clearChat}
+              disabled={messages.length === 0 && !input}
+              className={`text-xs px-3 py-1.5 rounded-lg border transition-colors ${
+                messages.length || input
+                  ? "border-white/20 text-white/70 hover:bg-white/10"
+                  : "border-white/10 text-white/40 cursor-not-allowed"
+              }`}
+            >
+              Clear chat
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={onKeyDown}
+            placeholder={canChat ? "Type a message…" : "Load data to start chatting"}
+            disabled={!canChat}
+            className="flex-1 px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:border-white/40 disabled:cursor-not-allowed disabled:opacity-60"
+          />
+          <button
+            onClick={send}
+            disabled={!canChat || loading || !input.trim()}
+            className={`px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${
+              canChat && input.trim() && !loading ? "bg-white/20 text-white border-white/30 hover:bg-white/30" : "bg-white/10 text-white/70 border-white/20 cursor-not-allowed"
