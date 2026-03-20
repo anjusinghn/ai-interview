@@ -286,3 +286,74 @@ export default function DashboardPage() {
               <motion.div
                 key={step.id}
                 initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="relative"
+              >
+                {/* Timeline connector */}
+                {!isLast && (
+                  <div className="absolute left-6 top-14 bottom-0 w-0.5 bg-gradient-to-b from-blue-400/30 to-transparent" />
+                )}
+
+                {/* Step card */}
+                <div className="flex gap-4">
+                  {/* Icon */}
+                  <div className={`relative z-10 flex-shrink-0 w-12 h-12 rounded-full border-2 ${
+                    step.completed 
+                      ? 'bg-green-400/20 border-green-400' 
+                      : 'bg-blue-400/10 border-blue-400/50'
+                  } flex items-center justify-center`}>
+                    {step.completed ? (
+                      <CheckCircle2 className="w-6 h-6 text-green-400" />
+                    ) : (
+                      <Icon className="w-6 h-6 text-blue-400" />
+                    )}
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex-1 pb-4">
+                    <h3 className="text-xl font-medium text-white mb-1">{step.title}</h3>
+                    <p className="text-white/70 text-sm mb-4">{step.description}</p>
+
+                    {/* Sub-steps */}
+                    <div className="space-y-2 mb-4">
+                      {step.subSteps.map((subStep, subIndex) => (
+                        <motion.div
+                          key={subIndex}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: index * 0.1 + subIndex * 0.05 + 0.2 }}
+                          className="flex items-start gap-2 text-sm"
+                        >
+                          {subStep.completed ? (
+                            <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                          ) : (
+                            <Circle className="w-4 h-4 text-white/40 mt-0.5 flex-shrink-0" />
+                          )}
+                          <div>
+                            <div className={`font-medium ${subStep.completed ? 'text-white' : 'text-white/90'}`}>
+                              {subStep.title}
+                            </div>
+                            <div className="text-white/60 text-xs mt-0.5">{subStep.description}</div>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+
+                    {/* Action button */}
+                    <Link href={step.action.href}>
+                      <Button className="font-medium transition-all hover:-translate-y-0.5 hover:shadow-blue-500/25">
+                        {step.action.label}
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
