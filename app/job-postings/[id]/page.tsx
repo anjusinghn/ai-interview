@@ -323,3 +323,84 @@ export default async function JobPostingViewPage({ params }: { params: Promise<{
               </Link>
 
               <div className="mt-6 pt-6 border-t border-white/10 space-y-4">
+                <div className="flex items-center gap-3">
+                  <Clock className="w-5 h-5 text-blue-400" />
+                  <div>
+                    <div className="text-xs text-white/60">Interview Duration</div>
+                    <div className="text-white text-sm font-medium">{jobData.interviewDuration} minutes</div>
+                  </div>
+                </div>
+                {jobData.teamSize && (
+                  <div className="flex items-center gap-3">
+                    <Users className="w-5 h-5 text-purple-400" />
+                    <div>
+                      <div className="text-xs text-white/60">Team Size</div>
+                      <div className="text-white text-sm font-medium">{jobData.teamSize}</div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+
+            {/* Benefits */}
+            {jobData.benefits && jobData.benefits.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.0 }}
+                className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-xl"
+              >
+                <h3 className="text-xl font-medium text-white mb-4">Benefits & Perks</h3>
+                <ul className="space-y-3">
+                  {jobData.benefits.map((benefit, index) => (
+                    <li key={index} className="flex items-start gap-2 text-white/80 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+
+            {/* Education */}
+            {jobData.education && (
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.1 }}
+                className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-xl"
+              >
+                <h3 className="text-xl font-medium text-white mb-3">Education</h3>
+                <p className="text-white/70 text-sm">{jobData.education}</p>
+              </motion.div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom CTA */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.2 }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+      >
+        <div className="rounded-2xl border border-white/20 bg-gradient-to-br from-blue-500/10 to-purple-500/10 backdrop-blur-xl p-8 md:p-12 shadow-xl text-center">
+          <h2 className="text-3xl md:text-4xl font-light text-white mb-4">
+            Interested in this position?
+          </h2>
+          <p className="text-white/70 text-lg mb-8 max-w-2xl mx-auto">
+            Take the first step towards joining our team. Schedule your interview today.
+          </p>
+          <Link href={`/booking/${jobData.id}`}>
+            <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-10 py-6 text-lg shadow-2xl hover:shadow-blue-500/25 transition-all hover:-translate-y-0.5">
+              <Calendar className="w-5 h-5 mr-2" />
+              Schedule Your Interview
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </Link>
+        </div>
+      </motion.div>
+    </div>
+  )
+}
