@@ -417,3 +417,86 @@ export default function EditJobPostingPage() {
                   className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
                 />
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="salaryMax" className="text-white/90">Max Salary (Optional)</Label>
+                <Input
+                  id="salaryMax"
+                  type="number"
+                  value={formData.salaryMax}
+                  onChange={(e) => setFormData({ ...formData, salaryMax: e.target.value })}
+                  placeholder="80000"
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Description Tab */}
+        {activeTab === "description" && (
+          <motion.div
+            key="description"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            transition={{ duration: 0.3 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-4"
+          >
+            <h2 className="text-xl font-light text-white mb-4">Job Description</h2>
+
+            <div className="space-y-2" id="summary">
+              <Label htmlFor="summary" className="text-white/90">Summary *</Label>
+              <Textarea
+                id="summary"
+                value={formData.summary}
+                onChange={(e) => {
+                  setFormData({ ...formData, summary: e.target.value })
+                  if (errors.summary) setErrors({ ...errors, summary: "" })
+                }}
+                placeholder="Brief description of the role..."
+                rows={4}
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              />
+              {errors.summary && <p className="text-red-400 text-xs">{errors.summary}</p>}
+            </div>
+
+            <div className="space-y-2" id="responsibilities">
+              <Label className="text-white/90">Responsibilities *</Label>
+              <div className="flex gap-2">
+                <Input
+                  value={currentResponsibility}
+                  onChange={(e) => setCurrentResponsibility(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addResponsibility())}
+                  placeholder="Add a responsibility..."
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+                <Button
+                  type="button"
+                  onClick={addResponsibility}
+                  className="bg-white/20 text-white hover:bg-white/30"
+                >
+                  Add
+                </Button>
+              </div>
+              {formData.responsibilities.length > 0 && (
+                <ul className="space-y-2 mt-2">
+                  {formData.responsibilities.map((resp, index) => (
+                    <li
+                      key={index}
+                      className="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white"
+                    >
+                      <span>{resp}</span>
+                      <button
+                        type="button"
+                        onClick={() => removeResponsibility(index)}
+                        className="text-red-400 hover:text-red-300 text-xs"
+                      >
+                        Remove
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {errors.responsibilities && <p className="text-red-400 text-xs">{errors.responsibilities}</p>}
+            </div>
+
