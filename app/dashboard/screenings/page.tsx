@@ -388,3 +388,100 @@ export function CreateScreeningForm({
       </div>
 
       {/* Horizontal Tabs with Progress */}
+      <div className="border-b border-white/10 relative rounded-t-xl overflow-hidden">
+        {/* Fade effect overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#00172B] via-transparent to-[#00172B]/20 pointer-events-none z-10 rounded-t-xl" />
+        <div className="flex items-center justify-between relative z-20">
+          <div className="flex gap-1 overflow-x-auto scrollbar-hide px-2">
+            {tabs.map((tab) => {
+              const isActive = createFormTab === tab.id
+              const isCompleted = 
+                (tab.id === "general" && generalCompleted) ||
+                (tab.id === "agenda" && agendaCompleted) ||
+                (tab.id === "candidates" && candidatesCompleted)
+              
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setCreateFormTab(tab.id)}
+                  className={`
+                    px-6 py-3 text-sm font-medium transition-all relative whitespace-nowrap rounded-t-lg
+                    ${isActive
+                      ? 'text-white bg-white/5'
+                      : 'text-white/60 hover:text-white/80 hover:bg-white/5'
+                    }
+                  `}
+                >
+                  {tab.label}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeCreateTab"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500"
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+          <div className="flex items-center gap-3 px-4 py-2 shrink-0">
+            <div className="w-28 h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-blue-500"
+                style={{ width: `${(completedCount / tabs.length) * 100}%` }}
+              />
+            </div>
+            <span className="text-xs text-white/60">{completedCount}/{tabs.length}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Tab Content */}
+      <AnimatePresence mode="wait">
+        {createFormTab === "general" && (
+          <motion.div
+            key="general"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-4"
+          >
+            <div className="space-y-2">
+              <Label htmlFor="screeningName" className="text-white/90">Screening Name *</Label>
+              <Input
+                id="screeningName"
+                value={screeningName}
+                onChange={(e) => {
+                  setScreeningName(e.target.value)
+                  if (errors.screeningName) setErrors({ ...errors, screeningName: "" })
+                }}
+                placeholder="e.g., Q1 Frontend Screening"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              />
+              {errors.screeningName && <p className="text-red-400 text-xs">{errors.screeningName}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="jobPosting" className="text-white/90">Select Job Posting *</Label>
+              <Select value={selectedJob} onValueChange={(v) => {
+                setSelectedJob(v)
+                if (errors.selectedJob) setErrors({ ...errors, selectedJob: "" })
+              }}>
+                <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="Choose a job posting" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  {mockJobPostings.map(job => (
+                    <SelectItem key={job.id} value={job.id}>{job.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {errors.selectedJob && <p className="text-red-400 text-xs">{errors.selectedJob}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Label className="text-white/90">Screening Duration *</Label>
+                <button
+                  type="button"
+                  onClick={() => setShowInfo(!showInfo)}
+                  className="w-4 h-4 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors"
