@@ -353,3 +353,92 @@ export default function MeetingsAutopilot() {
                                       setActionSuggestions((prev) => prev.filter((t) => t !== s))
                                       setBasket((prev) => [...prev, s])
                                     }}
+                                    initial={{ opacity: 0, y: 4 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.03 * idx }}
+                                    className="px-3 py-1.5 rounded-full bg-white/10 text-white/85 border border-white/20 text-[11px] shadow-sm backdrop-blur-md"
+                                  >
+                                    {s}
+                                  </motion.button>
+                                ))
+                              )}
+                            </div>
+                          </div>
+
+                          {/* basket drop zone */}
+                          <div className="mx-auto max-w-sm">
+                            <div className="flex items-center justify-between gap-3 bg-black/60 border border-white/20 rounded-xl px-3 py-2.5">
+                              <div className="flex items-center gap-2 text-white/90 whitespace-nowrap">
+                                <span className="h-5 w-[2px] bg-green-300 rounded-full" />
+                                <span className="text-xs">Ask about meeting</span>
+                              </div>
+                              <div ref={basketRef} className="relative flex items-center">
+                                <div className="relative h-9 w-12">
+                                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 h-3 w-8 rounded-full border border-white/30 bg-black/60" />
+                                  <div className="absolute bottom-0 left-0 right-0 h-7 rounded-md border border-white/30 bg-[linear-gradient(135deg,rgba(255,255,255,0.12)_8px,transparent_8px),linear-gradient(225deg,rgba(255,255,255,0.12)_8px,transparent_8px)] [background-size:12px_12px] bg-black/60 shadow-inner" />
+                                  <div className="absolute bottom-0 left-0 right-0 h-7 rounded-md ring-1 ring-white/20" />
+                                  <div className="absolute bottom-1 left-1/2 -translate-x-1/2 grid place-items-center">
+                                    <Inbox className="w-4 h-4 text-white/70" />
+                                  </div>
+                                </div>
+                                {basket.length > 0 && (
+                                  <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-400 text-[10px] grid place-items-center text-[#00172B] font-semibold">
+                                    {basket.length}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mt-3 rounded-xl border border-white/15 bg-white/5 overflow-hidden p-4" />
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden md:grid grid-cols-2 gap-6 md:gap-8 items-stretch">
+          {items.map((it, idx) => (
+            <motion.div
+              key={it.title}
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, ease: "easeOut", delay: 0.05 * idx }}
+              className="relative p-6 rounded-2xl bg-white/8 backdrop-blur-xl border border-white/20 shadow-xl overflow-hidden hover:bg-white/10 hover:border-white/30 transition-colors h-full md:h-[460px] flex flex-col"
+            >
+              {/* soft corner glow */}
+              <div className="pointer-events-none absolute -inset-0.5 rounded-3xl opacity-30" style={{
+                background: "radial-gradient(90% 60% at 0% 0%, rgba(147,197,253,0.18) 0%, transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(59,130,246,0.12) 0%, transparent 60%)"
+              }} />
+
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="mb-4">
+                  <div className={`${it.title === 'AI Transcription' ? 'w-10 h-10' : 'w-12 h-12'} bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl flex items-center justify-center`}>
+                    {it.title === 'AI Transcription' ? (
+                      <img src="/ai-transcription.svg" alt="AI Transcription" className="w-5 h-5 object-contain" />
+                    ) : it.title === 'Meeting notes' ? (
+                      <img src="/ai-notes.svg" alt="Meeting notes" className="w-6 h-6 object-contain" />
+                    ) : it.title === 'Post-meeting actions' ? (
+                      <img src="/post-actions.svg" alt="Post-meeting actions" className="w-6 h-6 object-contain" />
+                    ) : it.title === 'Ask anything' ? (
+                      <img src="/ask.png" alt="Ask anything" className="w-6 h-6 object-contain" />
+                    ) : (
+                      <it.icon className={`${it.title === 'AI Transcription' ? 'w-5 h-5' : 'w-6 h-6'} text-white/80`} />
+                    )}
+                  </div>
+                </div>
+                <h3 className="text-lg font-medium text-white mb-2 leading-tight">{it.title}</h3>
+                <p className="text-sm text-white/70 mb-3">{it.body}</p>
+                <div className={it.title === 'AI Transcription' ? "mt-2 flex-1 flex flex-col min-h-0" : it.title === 'Meeting notes' ? "mt-2 flex-1 flex flex-col min-h-0" : "mt-auto"}>
+                {it.title === 'AI Transcription' ? (
+                  <div className="mt-3 flex-1 flex flex-col min-h-0 rounded-xl border border-white/10 bg-black/50 overflow-hidden font-light">
+                    {/* mini UI header */}
+                    <div className="flex items-center justify-between px-3 py-2 bg-black/60 border-b border-white/10 flex-shrink-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-white/30" />
+                        <span className="h-2 w-2 rounded-full bg-white/30" />
+                        <span className="h-2 w-2 rounded-full bg-white/30" />
