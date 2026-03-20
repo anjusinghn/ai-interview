@@ -355,3 +355,92 @@ export const demoCandidates = [
     Name: "Bailey Torres",
     Phno: "+1 320-555-0167",
     Mail: "bailey.torres@email.com",
+    Resume: "https://example.com/resumes/bailey-torres.pdf",
+    Portfolio: "https://baileytorres.tech",
+    Linkedin: "https://linkedin.com/in/bailey-torres-stcloud"
+  },
+  {
+    Name: "Cameron Peterson",
+    Phno: "+1 218-555-0168",
+    Mail: "cameron.peterson@email.com",
+    Resume: "https://example.com/resumes/cameron-peterson.pdf",
+    Portfolio: "https://cameronpeterson.dev",
+    Linkedin: "https://linkedin.com/in/cameron-peterson-duluth"
+  },
+  {
+    Name: "Delilah Jenkins",
+    Phno: "+1 651-555-0169",
+    Mail: "delilah.jenkins@email.com",
+    Resume: "https://example.com/resumes/delilah-jenkins.pdf",
+    Portfolio: "https://delilahjenkins.design",
+    Linkedin: "https://linkedin.com/in/delilah-jenkins-stpaul"
+  },
+  {
+    Name: "Ethan Sullivan",
+    Phno: "+1 612-555-0170",
+    Mail: "ethan.sullivan@email.com",
+    Resume: "https://example.com/resumes/ethan-sullivan.pdf",
+    Portfolio: "https://ethansullivan.io",
+    Linkedin: "https://linkedin.com/in/ethan-sullivan-msp"
+  },
+  {
+    Name: "Fiona Murray",
+    Phno: "+1 952-555-0171",
+    Mail: "fiona.murray@email.com",
+    Resume: "https://example.com/resumes/fiona-murray.pdf",
+    Portfolio: "https://fionamurray.tech",
+    Linkedin: "https://linkedin.com/in/fiona-murray-bloomington"
+  },
+  {
+    Name: "Gabriel Castillo",
+    Phno: "+1 763-555-0172",
+    Mail: "gabriel.castillo@email.com",
+    Resume: "https://example.com/resumes/gabriel-castillo.pdf",
+    Portfolio: "https://gabrielcastillo.dev",
+    Linkedin: "https://linkedin.com/in/gabriel-castillo-plains"
+  },
+  {
+    Name: "Hannah Lawson",
+    Phno: "+1 507-555-0173",
+    Mail: "hannah.lawson@email.com",
+    Resume: "https://example.com/resumes/hannah-lawson.pdf",
+    Portfolio: "https://hannahlawson.design",
+    Linkedin: "https://linkedin.com/in/hannah-lawson-mankato"
+  },
+  {
+    Name: "Isaac Franklin",
+    Phno: "+1 320-555-0174",
+    Mail: "isaac.franklin@email.com",
+    Resume: "https://example.com/resumes/isaac-franklin.pdf",
+    Portfolio: "https://isaacfranklin.io",
+    Linkedin: "https://linkedin.com/in/isaac-franklin-stcloud"
+  },
+  {
+    Name: "Jasmine Montgomery",
+    Phno: "+1 218-555-0175",
+    Mail: "jasmine.montgomery@email.com",
+    Resume: "https://example.com/resumes/jasmine-montgomery.pdf",
+    Portfolio: "https://jasminemontgomery.tech",
+    Linkedin: "https://linkedin.com/in/jasmine-montgomery-duluth"
+  },
+  {
+    Name: "Kevin Richards",
+    Phno: "+1 651-555-0176",
+    Mail: "kevin.richards@email.com",
+    Resume: "https://example.com/resumes/kevin-richards.pdf",
+    Portfolio: "https://kevinrichards.dev",
+    Linkedin: "https://linkedin.com/in/kevin-richards-stpaul"
+  },
+  {
+    Name: "Luna Harrison",
+    Phno: "+1 612-555-0177",
+    Mail: "luna.harrison@email.com",
+    Resume: "https://example.com/resumes/luna-harrison.pdf",
+    Portfolio: "https://lunaharrison.design",
+    Linkedin: "https://linkedin.com/in/luna-harrison-msp"
+  },
+  {
+    Name: "Mason Crawford",
+    Phno: "+1 952-555-0178",
+    Mail: "mason.crawford@email.com",
+    Resume: "https://example.com/resumes/mason-crawford.pdf",
