@@ -500,3 +500,87 @@ export default function EditJobPostingPage() {
               {errors.responsibilities && <p className="text-red-400 text-xs">{errors.responsibilities}</p>}
             </div>
 
+            <div className="space-y-2" id="requiredSkills">
+              <Label className="text-white/90">Required Skills *</Label>
+              <div className="flex gap-2">
+                <Input
+                  value={currentRequiredSkill}
+                  onChange={(e) => setCurrentRequiredSkill(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addRequiredSkill())}
+                  placeholder="Add a required skill..."
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+                <Button
+                  type="button"
+                  onClick={addRequiredSkill}
+                  className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white"
+                >
+                  Add
+                </Button>
+              </div>
+              {formData.requiredSkills.length > 0 && (
+                <ul className="space-y-2 mt-2">
+                  {formData.requiredSkills.map((skill, index) => (
+                    <li
+                      key={index}
+                      className="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white"
+                    >
+                      <span>{skill}</span>
+                      <button
+                        type="button"
+                        onClick={() => removeRequiredSkill(index)}
+                        className="text-red-400 hover:text-red-300 text-xs"
+                      >
+                        Remove
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {errors.requiredSkills && <p className="text-red-400 text-xs">{errors.requiredSkills}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-white/90">Preferred Skills (Optional)</Label>
+              <div className="flex gap-2">
+                <Input
+                  value={currentPreferredSkill}
+                  onChange={(e) => setCurrentPreferredSkill(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addPreferredSkill())}
+                  placeholder="Add a preferred skill..."
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+                <Button
+                  type="button"
+                  onClick={addPreferredSkill}
+                  className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white"
+                >
+                  Add
+                </Button>
+              </div>
+              {formData.preferredSkills.length > 0 && (
+                <ul className="space-y-2 mt-2">
+                  {formData.preferredSkills.map((skill, index) => (
+                    <li
+                      key={index}
+                      className="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white"
+                    >
+                      <span>{skill}</span>
+                      <button
+                        type="button"
+                        onClick={() => removePreferredSkill(index)}
+                        className="text-red-400 hover:text-red-300 text-xs"
+                      >
+                        Remove
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="education" className="text-white/90">Education (Optional)</Label>
+              <Input
+                id="education"
+                value={formData.education}
