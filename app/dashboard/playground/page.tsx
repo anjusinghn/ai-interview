@@ -410,3 +410,85 @@ export default function PlaygroundPage() {
             disabled={!canChat || loading || !input.trim()}
             className={`px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${
               canChat && input.trim() && !loading ? "bg-white/20 text-white border-white/30 hover:bg-white/30" : "bg-white/10 text-white/70 border-white/20 cursor-not-allowed"
+            }`}
+          >
+            Send
+          </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {(overlay || indexing) && createPortal(
+      <div
+        className={["fixed inset-0 z-50 flex items-start justify-center pt-[10vh] bg-black/40 backdrop-blur-sm", jakarta.className].join(" ")}
+        onClick={() => { if (!indexing) setOverlay(null) }}
+      >
+        {indexing ? (
+          <div className="flex flex-col items-center gap-3 text-white/90">
+            <span className="inline-block w-6 h-6 rounded-full border-2 border-white/70 border-t-transparent animate-spin" />
+            <div className="text-sm">Processing data — please wait…</div>
+          </div>
+            ) : (
+              <div
+                className="w-[92vw] max-w-3xl max-h-[70vh] overflow-hidden rounded-2xl border border-white/20 bg-[#00172B]/95 shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+              <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-white/90 font-medium truncate">{overlay === 'kb' ? 'Knowledge Base Pages' : 'Uploaded Documents'}</span>
+              <span className="text-xs text-white/60">
+                {overlay === 'kb' ? `${Array.from(selKB).length} / ${kbPages.length}` : `${Array.from(selDocs).length} / ${docs.length}`} selected
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-xs">
+              {overlay === 'kb' ? (
+                <>
+                  <button onClick={selectAllKB} className="px-2 py-1 rounded border border-white/20 text-white/80 hover:bg-white/10">Select all</button>
+                  <button onClick={clearKB} className="px-2 py-1 rounded border border-white/20 text-white/70 hover:bg-white/10">Clear</button>
+                </>
+              ) : (
+                <>
+                  <button onClick={selectAllDocs} className="px-2 py-1 rounded border border-white/20 text-white/80 hover:bg-white/10">Select all</button>
+                  <button onClick={clearDocs} className="px-2 py-1 rounded border border-white/20 text-white/70 hover:bg-white/10">Clear</button>
+                </>
+              )}
+              <button onClick={() => setOverlay(null)} className="px-2 py-1 rounded border border-white/20 text-white/80 hover:bg-white/10">Close</button>
+            </div>
+          </div>
+          <div className="p-4 max-h-[60vh] overflow-auto space-y-2">
+            {overlay === 'kb' ? (
+              kbPages.length === 0 ? (
+                <p className="text-white/60 text-sm">No pages yet. Add some in <a className="underline" href="/dashboard/knowledge">Knowledge Base</a>.</p>
+              ) : (
+                kbPages.map((p) => (
+                  <label key={p.url} className="flex items-start gap-3 text-sm text-white/85 cursor-pointer">
+                    <input type="checkbox" checked={selKB.has(p.url)} onChange={() => toggleKB(p.url)} className="mt-1 rounded border-white/20 bg-[#00172B]/50" />
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium">{p.title || p.url}</span>
+                      <span className="block truncate text-[11px] text-white/60">{p.url}</span>
+                    </span>
+                  </label>
+                ))
+              )
+            ) : (
+              docs.length === 0 ? (
+                <p className="text-white/60 text-sm">No documents yet. Add some in <a className="underline" href="/dashboard/documents">Documents</a>.</p>
+              ) : (
+                docs.map((d) => (
+                  <label key={d.id} className="flex items-start gap-3 text-sm text-white/85 cursor-pointer">
+                    <input type="checkbox" checked={selDocs.has(d.id)} onChange={() => toggleDoc(d.id)} className="mt-1 rounded border-white/20 bg-[#00172B]/50" />
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium">{d.title}</span>
+                      {d.filename ? <span className="block truncate text-[11px] text-white/60">{d.filename}</span> : null}
+                    </span>
+                  </label>
+                ))
+              )
+            )}
+          </div>
+          </div>
+        )}
+      </div>, document.body)}
+    </>
+  )
+}
