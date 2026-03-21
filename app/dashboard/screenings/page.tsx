@@ -485,3 +485,101 @@ export function CreateScreeningForm({
                   type="button"
                   onClick={() => setShowInfo(!showInfo)}
                   className="w-4 h-4 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors"
+                  title="Duration information"
+                >
+                  <Info className="w-3 h-3 text-white/70" />
+                </button>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {[
+                  { value: "5", label: "5 mins" },
+                  { value: "10", label: "10 mins" },
+                  { value: "15", label: "15 mins" },
+                  { value: "20", label: "20 mins" }
+                ].map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => {
+                      setDuration(option.value)
+                      if (errors.duration) setErrors({ ...errors, duration: "" })
+                    }}
+                    className={`
+                      p-4 rounded-lg border-2 transition-all text-center
+                      ${duration === option.value
+                        ? "bg-blue-600 border-blue-500 text-white shadow-lg"
+                        : "bg-white/5 border-white/20 text-white/80 hover:bg-white/10 hover:border-white/30"
+                      }
+                    `}
+                  >
+                    <div className="font-semibold">{option.label}</div>
+                  </button>
+                ))}
+              </div>
+              {errors.duration && <p className="text-red-400 text-xs">{errors.duration}</p>}
+              {showInfo && (
+                <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 mt-2">
+                  <p className="text-blue-200 text-sm">
+                    The AI will try to end the meeting before it hits this duration limit. Sessions are typically 2-3 minutes shorter than the selected time.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="flex gap-3 pt-4">
+              <Button
+                onClick={() => setCurrentTab("list")}
+                variant="ghost"
+                className="flex-1 border border-white/20 text-white hover:bg-white/10 bg-transparent"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => setCreateFormTab("agenda")}
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+              >
+                Next: Agenda
+              </Button>
+            </div>
+          </motion.div>
+        )}
+
+        {createFormTab === "agenda" && (
+          <motion.div
+            key="agenda"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-4"
+          >
+            <AgendaComponent
+              agenda={agenda}
+              onChange={setAgenda}
+              placeholder="Add a talking point or question for this meeting."
+              label="Agenda *"
+            />
+            {errors.agenda && <p className="text-red-400 text-xs">{errors.agenda}</p>}
+
+            <div className="space-y-2">
+              <Label htmlFor="aiInstructions" className="text-white/90">Additional AI Instructions</Label>
+              <Textarea
+                id="aiInstructions"
+                value={aiInstructions}
+                onChange={(e) => setAiInstructions(e.target.value)}
+                placeholder="e.g., Focus on technical skills, be friendly and conversational..."
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50 min-h-[120px]"
+              />
+              <p className="text-white/60 text-xs">
+                Optional: Provide specific instructions for how the AI should conduct the screening
+              </p>
+            </div>
+
+            <div className="flex gap-3 pt-4">
+              <Button
+                onClick={() => setCreateFormTab("general")}
+                variant="ghost"
+                className="flex-1 border border-white/20 text-white hover:bg-white/10 bg-transparent"
+              >
+                Back
+              </Button>
+              <Button
