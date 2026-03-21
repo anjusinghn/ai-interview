@@ -444,3 +444,92 @@ export const demoCandidates = [
     Phno: "+1 952-555-0178",
     Mail: "mason.crawford@email.com",
     Resume: "https://example.com/resumes/mason-crawford.pdf",
+    Portfolio: "https://masoncrawford.io",
+    Linkedin: "https://linkedin.com/in/mason-crawford-edina"
+  },
+  {
+    Name: "Natalie Dixon",
+    Phno: "+1 763-555-0179",
+    Mail: "natalie.dixon@email.com",
+    Resume: "https://example.com/resumes/natalie-dixon.pdf",
+    Portfolio: "https://nataliedixon.tech",
+    Linkedin: "https://linkedin.com/in/natalie-dixon-maple"
+  },
+  {
+    Name: "Owen Hunter",
+    Phno: "+1 507-555-0180",
+    Mail: "owen.hunter@email.com",
+    Resume: "https://example.com/resumes/owen-hunter.pdf",
+    Portfolio: "https://owenhunter.dev",
+    Linkedin: "https://linkedin.com/in/owen-hunter-winona"
+  },
+  {
+    Name: "Penelope Quinn",
+    Phno: "+1 320-555-0181",
+    Mail: "penelope.quinn@email.com",
+    Resume: "https://example.com/resumes/penelope-quinn.pdf",
+    Portfolio: "https://penelopequinn.design",
+    Linkedin: "https://linkedin.com/in/penelope-quinn-alex"
+  },
+  {
+    Name: "Quincy Butler",
+    Phno: "+1 218-555-0182",
+    Mail: "quincy.butler@email.com",
+    Resume: "https://example.com/resumes/quincy-butler.pdf",
+    Portfolio: "https://quincybutler.io",
+    Linkedin: "https://linkedin.com/in/quincy-butler-brainerd"
+  },
+  {
+    Name: "Riley Graham",
+    Phno: "+1 651-555-0183",
+    Mail: "riley.graham@email.com",
+    Resume: "https://example.com/resumes/riley-graham.pdf",
+    Portfolio: "https://rileygraham.tech",
+    Linkedin: "https://linkedin.com/in/riley-graham-woodbury"
+  },
+  {
+    Name: "Samantha West",
+    Phno: "+1 612-555-0184",
+    Mail: "samantha.west@email.com",
+    Resume: "https://example.com/resumes/samantha-west.pdf",
+    Portfolio: "https://samanthawest.dev",
+    Linkedin: "https://linkedin.com/in/samantha-west-msp"
+  },
+  {
+    Name: "Tristan Ellis",
+    Phno: "+1 952-555-0185",
+    Mail: "tristan.ellis@email.com",
+    Resume: "https://example.com/resumes/tristan-ellis.pdf",
+    Portfolio: "https://tristanellis.design",
+    Linkedin: "https://linkedin.com/in/tristan-ellis-burnsville"
+  },
+  {
+    Name: "Violet Carpenter",
+    Phno: "+1 763-555-0186",
+    Mail: "violet.carpenter@email.com",
+    Resume: "https://example.com/resumes/violet-carpenter.pdf",
+    Portfolio: "https://violetcarpenter.io",
+    Linkedin: "https://linkedin.com/in/violet-carpenter-andover"
+  },
+  {
+    Name: "Wyatt Ferguson",
+    Phno: "+1 507-555-0187",
+    Mail: "wyatt.ferguson@email.com",
+    Resume: "https://example.com/resumes/wyatt-ferguson.pdf",
+    Portfolio: "https://wyattferguson.tech",
+    Linkedin: "https://linkedin.com/in/wyatt-ferguson-owatonna"
+  },
+  {
+    Name: "Xander Gill",
+    Phno: "+1 320-555-0188",
+    Mail: "xander.gill@email.com",
+    Resume: "https://example.com/resumes/xander-gill.pdf",
+    Portfolio: "https://xandergill.dev",
+    Linkedin: "https://linkedin.com/in/xander-gill-willmar"
+  },
+  {
+    Name: "Yara Henderson",
+    Phno: "+1 218-555-0189",
+    Mail: "yara.henderson@email.com",
+    Resume: "https://example.com/resumes/yara-henderson.pdf",
+    Portfolio: "https://yarahenderson.design",
