@@ -654,3 +654,96 @@ export default function CreateJobPostingPage() {
                         mode="single"
                         selected={endDate}
                         onSelect={setEndDate}
+                        disabled={(date) => !startDate || date < startDate}
+                        className="rounded-md bg-transparent"
+                      />
+                      {endDate && (
+                        <p className="text-white/80 text-sm mt-2">Selected: {format(endDate, 'MMM dd, yyyy')}</p>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Time Slots Selection */}
+              <div className="space-y-4">
+                <Label className="text-white/90">Available Time Slots (2 hour intervals)</Label>
+                <div className="grid grid-cols-2 gap-3">
+                  {timeSlotOptions.map((slot) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => {
+                        if (selectedTimeSlots.includes(slot)) {
+                          setSelectedTimeSlots(selectedTimeSlots.filter(s => s !== slot))
+                        } else {
+                          setSelectedTimeSlots([...selectedTimeSlots, slot])
+                        }
+                      }}
+                      className={`
+                        p-3 rounded-lg text-sm font-medium transition-all border
+                        ${selectedTimeSlots.includes(slot)
+                          ? 'bg-blue-600 text-white border-blue-500'
+                          : 'bg-white/5 text-white/80 border-white/20 hover:bg-white/10'
+                        }
+                      `}
+                    >
+                      {slot}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Summary */}
+              {startDate && endDate && selectedTimeSlots.length > 0 && (
+                <div className="rounded-lg border border-green-500/20 bg-green-500/10 p-4">
+                  <h4 className="text-white font-medium mb-2 flex items-center gap-2">
+                    <CalendarIcon className="w-4 h-4" />
+                    Slots Summary
+                  </h4>
+                  <p className="text-white/80 text-sm">
+                    Available from <span className="font-medium">{format(startDate, "MMM dd")}</span> to{" "}
+                    <span className="font-medium">{format(endDate, "MMM dd, yyyy")}</span>
+                  </p>
+                  <p className="text-white/80 text-sm mt-1">
+                    Time slots: {selectedTimeSlots.length} selected
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {selectedTimeSlots.map((slot) => (
+                      <span
+                        key={slot}
+                        className="px-2 py-1 rounded bg-green-500/20 text-green-300 text-xs border border-green-500/30"
+                      >
+                        {slot}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Action Buttons */}
+      <div className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl">
+        <div className="flex gap-3">
+            <Button
+              onClick={handleSaveDraft}
+              className="bg-white text-gray-900 hover:bg-gray-100"
+            >
+              <Save className="w-4 h-4 mr-2" />
+              Save Draft
+            </Button>
+            <Button
+              onClick={handlePublish}
+              disabled={!isFormValid}
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </Button>
+          </div>
+      </div>
+    </div>
+  )
+}
