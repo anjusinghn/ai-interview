@@ -530,3 +530,92 @@ export default function MeetingsAutopilot() {
                           <div className="flex items-center gap-2">
                             <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
                             <div className="h-2 bg-white/20 rounded-full w-3/4" />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                            <div className="h-2 bg-white/20 rounded-full w-1/2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-sm font-light text-white mb-2">Decision-making insights</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                            <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                            <div className="h-2 bg-white/20 rounded-full w-4/6" />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                            <div className="h-2 bg-white/20 rounded-full w-2/3" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-sm font-light text-white mb-2">Budget & Timeline</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                            <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                            <div className="h-2 bg-white/20 rounded-full w-3/4" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-sm font-light text-white mb-2">Next Steps</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                            <div className="h-2 bg-white/20 rounded-full w-2/3" />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                            <div className="h-2 bg-white/20 rounded-full w-1/2" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : it.title === 'Ask anything' ? (
+                  <div className="mt-3 rounded-xl border border-white/10 bg-black/50 overflow-hidden font-light">
+                    {/* mini chat UI */}
+                    <div className="px-3 py-2 bg-black/60 border-b border-white/10 flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-white/80 text-xs">
+                        <MessageSquare className="w-3.5 h-3.5 text-white/70" />
+                        Chat about this meeting
+                      </div>
+                      <div className="text-[10px] text-white/50">Instant answers</div>
+                    </div>
+                    <div className="p-3 space-y-2 max-h-48 overflow-y-auto">
+                      {askMessages.map((m, idx) => (
+                        <div key={idx} className={`flex items-start gap-2 ${m.role === 'user' ? 'justify-end' : ''}`}>
+                          {m.role === 'ai' && (
+                            <div className="h-6 w-6 rounded-full bg-white/10 border border-white/20 grid place-items-center">
+                              <Bot className="w-3.5 h-3.5 text-white/80" />
+                            </div>
+                          )}
+                          <div className={`${m.role === 'user' ? 'bg-blue-400/20 border-blue-300/20 rounded-br-sm' : 'bg-white/10 border-white/20 rounded-bl-sm'} max-w-[78%] rounded-xl px-3 py-2 text-xs text-white/90 shadow-sm border`}> 
+                            {m.text.split('\n').map((line, i) => (
+                              <p key={i} className="whitespace-pre-wrap">{line}</p>
+                            ))}
+                          </div>
+                          {m.role === 'user' && (
+                            <div className="h-6 w-6 rounded-full bg-white/10 border border-white/20 grid place-items-center">
+                              <User className="w-3.5 h-3.5 text-white/80" />
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                      {/* suggestion chips */}
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {askSuggestions.map((s, i) => (
+                          <motion.button
