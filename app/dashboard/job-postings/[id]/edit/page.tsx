@@ -584,3 +584,87 @@ export default function EditJobPostingPage() {
               <Input
                 id="education"
                 value={formData.education}
+                onChange={(e) => setFormData({ ...formData, education: e.target.value })}
+                placeholder="e.g., Bachelor's in Computer Science"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+              />
+            </div>
+          </motion.div>
+        )}
+
+        {/* Slots Tab */}
+        {activeTab === "slots" && (
+          <motion.div
+            key="slots"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            transition={{ duration: 0.3 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-6"
+          >
+            <h2 className="text-xl font-light text-white mb-4">Interview Slots</h2>
+            
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="interviewDuration" className="text-white/90">Interview Duration (minutes)</Label>
+                <Input
+                  id="interviewDuration"
+                  type="number"
+                  value={formData.interviewDuration}
+                  onChange={(e) => setFormData({ ...formData, interviewDuration: e.target.value })}
+                  placeholder="30"
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+              </div>
+
+              {/* Date Range Selection - with Start/End tabs */}
+              <div className="space-y-3">
+                <Label className="text-white/90">Select Date Range</Label>
+                <div className="flex items-center gap-1 border-b border-white/10">
+                  {(['start','end'] as const).map(tab => {
+                    const isActive = dateTab === tab
+                    return (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => setDateTab(tab)}
+                        className={`px-4 py-2 text-sm relative ${isActive ? 'text-white' : 'text-white/60 hover:text-white/80'}`}
+                      >
+                        {tab === 'start' ? 'Start' : 'End'}
+                        {isActive && (
+                          <motion.div layoutId="dateTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500" />
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+                <div className="rounded-lg border border-white/20 bg-white/5 p-4">
+                  {dateTab === 'start' ? (
+                    <>
+                      <Calendar
+                        mode="single"
+                        selected={startDate}
+                        onSelect={setStartDate}
+                        disabled={(date) => date < new Date()}
+                        className="rounded-md bg-transparent"
+                      />
+                      {startDate && (
+                        <p className="text-white/80 text-sm mt-2">Selected: {format(startDate, 'MMM dd, yyyy')}</p>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <Calendar
+                        mode="single"
+                        selected={endDate}
+                        onSelect={setEndDate}
+                        disabled={(date) => !startDate || date < startDate}
+                        className="rounded-md bg-transparent"
+                      />
+                      {endDate && (
+                        <p className="text-white/80 text-sm mt-2">Selected: {format(endDate, 'MMM dd, yyyy')}</p>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
