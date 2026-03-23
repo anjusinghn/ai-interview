@@ -583,3 +583,100 @@ export function CreateScreeningForm({
                 Back
               </Button>
               <Button
+                onClick={() => setCreateFormTab("candidates")}
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+              >
+                Next: Candidates
+              </Button>
+            </div>
+          </motion.div>
+        )}
+
+        {createFormTab === "candidates" && (
+          <motion.div
+            key="candidates"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="space-y-4"
+          >
+            <CandidateManager
+              candidates={candidates}
+              setCandidates={setCandidates}
+              handleCSVUpload={handleCSVUpload}
+              errors={errors}
+              openCandidateEdit={openCandidateEdit}
+            />
+
+            <div className="flex gap-3 pt-4">
+              <Button
+                onClick={() => setCreateFormTab("agenda")}
+                variant="ghost"
+                className="flex-1 border border-white/20 text-white hover:bg-white/10 bg-transparent"
+              >
+                Back
+              </Button>
+              <Button
+                onClick={handleCreateScreening}
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+              >
+                Create Screening
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  )
+}
+
+interface EditScreeningFormProps {
+  screeningName: string
+  setScreeningName: (value: string) => void
+  selectedJob: string
+  setSelectedJob: (value: string) => void
+  agenda: string[]
+  setAgenda: (value: string[]) => void
+  duration: string
+  setDuration: (value: string) => void
+  aiInstructions: string
+  setAiInstructions: (value: string) => void
+  candidates: any[]
+  setCandidates: (value: any[]) => void
+  errors: Record<string, string>
+  setErrors: (value: Record<string, string>) => void
+  createFormTab: "general" | "agenda" | "candidates"
+  setCreateFormTab: (value: "general" | "agenda" | "candidates") => void
+  showInfo: boolean
+  setShowInfo: (value: boolean) => void
+  mockJobPostings: { id: string; title: string }[]
+  handleCSVUpload: (data: any[], headers: string[]) => void
+  handleCreateScreening: () => void
+  setCurrentTab: (value: ViewTab) => void
+  selectedScreening: Screening
+  allCandidates: any[]
+  openCandidateEdit: (candidate: any, index: number) => void
+}
+
+export function EditScreeningForm({
+  screeningName,
+  setScreeningName,
+  selectedJob,
+  setSelectedJob,
+  agenda,
+  setAgenda,
+  duration,
+  setDuration,
+  aiInstructions,
+  setAiInstructions,
+  candidates,
+  setCandidates,
+  errors,
+  setErrors,
+  createFormTab,
+  setCreateFormTab,
+  showInfo,
+  setShowInfo,
+  mockJobPostings,
+  handleCSVUpload,
+  handleCreateScreening,

@@ -533,3 +533,92 @@ export const demoCandidates = [
     Mail: "yara.henderson@email.com",
     Resume: "https://example.com/resumes/yara-henderson.pdf",
     Portfolio: "https://yarahenderson.design",
+    Linkedin: "https://linkedin.com/in/yara-henderson-bemidji"
+  },
+  {
+    Name: "Zane Ingram",
+    Phno: "+1 651-555-0190",
+    Mail: "zane.ingram@email.com",
+    Resume: "https://example.com/resumes/zane-ingram.pdf",
+    Portfolio: "https://zaneingram.io",
+    Linkedin: "https://linkedin.com/in/zane-ingram-cottage"
+  },
+  {
+    Name: "Abigail Jensen",
+    Phno: "+1 612-555-0191",
+    Mail: "abigail.jensen@email.com",
+    Resume: "https://example.com/resumes/abigail-jensen.pdf",
+    Portfolio: "https://abigailjensen.tech",
+    Linkedin: "https://linkedin.com/in/abigail-jensen-msp"
+  },
+  {
+    Name: "Brandon Keller",
+    Phno: "+1 952-555-0192",
+    Mail: "brandon.keller@email.com",
+    Resume: "https://example.com/resumes/brandon-keller.pdf",
+    Portfolio: "https://brandonkeller.dev",
+    Linkedin: "https://linkedin.com/in/brandon-keller-shakopee"
+  },
+  {
+    Name: "Claire Larson",
+    Phno: "+1 763-555-0193",
+    Mail: "claire.larson@email.com",
+    Resume: "https://example.com/resumes/claire-larson.pdf",
+    Portfolio: "https://clairelarson.design",
+    Linkedin: "https://linkedin.com/in/claire-larson-coon"
+  },
+  {
+    Name: "Dylan Morales",
+    Phno: "+1 507-555-0194",
+    Mail: "dylan.morales@email.com",
+    Resume: "https://example.com/resumes/dylan-morales.pdf",
+    Portfolio: "https://dylanmorales.io",
+    Linkedin: "https://linkedin.com/in/dylan-morales-austin"
+  },
+  {
+    Name: "Elena Nichols",
+    Phno: "+1 320-555-0195",
+    Mail: "elena.nichols@email.com",
+    Resume: "https://example.com/resumes/elena-nichols.pdf",
+    Portfolio: "https://elenanichols.tech",
+    Linkedin: "https://linkedin.com/in/elena-nichols-stcloud"
+  },
+  {
+    Name: "Finn Olson",
+    Phno: "+1 218-555-0196",
+    Mail: "finn.olson@email.com",
+    Resume: "https://example.com/resumes/finn-olson.pdf",
+    Portfolio: "https://finnolson.dev",
+    Linkedin: "https://linkedin.com/in/finn-olson-virginia"
+  },
+  {
+    Name: "Grace Patterson",
+    Phno: "+1 651-555-0197",
+    Mail: "grace.patterson@email.com",
+    Resume: "https://example.com/resumes/grace-patterson.pdf",
+    Portfolio: "https://gracepatterson.design",
+    Linkedin: "https://linkedin.com/in/grace-patterson-eagan"
+  },
+  {
+    Name: "Hunter Quinn",
+    Phno: "+1 612-555-0198",
+    Mail: "hunter.quinn@email.com",
+    Resume: "https://example.com/resumes/hunter-quinn.pdf",
+    Portfolio: "https://hunterquinn.io",
+    Linkedin: "https://linkedin.com/in/hunter-quinn-msp"
+  },
+  {
+    Name: "Ivy Ramirez",
+    Phno: "+1 952-555-0199",
+    Mail: "ivy.ramirez@email.com",
+    Resume: "https://example.com/resumes/ivy-ramirez.pdf",
+    Portfolio: "https://ivyramirez.tech",
+    Linkedin: "https://linkedin.com/in/ivy-ramirez-prior"
+  },
+  {
+    Name: "Jacob Snyder",
+    Phno: "+1 763-555-0200",
+    Mail: "jacob.snyder@email.com",
+    Resume: "https://example.com/resumes/jacob-snyder.pdf",
+    Portfolio: "https://jacobsnyder.dev",
+    Linkedin: "https://linkedin.com/in/jacob-snyder-hamel"
