@@ -680,3 +680,101 @@ export function EditScreeningForm({
   mockJobPostings,
   handleCSVUpload,
   handleCreateScreening,
+  setCurrentTab,
+  selectedScreening,
+  allCandidates,
+  openCandidateEdit,
+}: EditScreeningFormProps) {
+  const tabs = [
+    { id: "general" as const, label: "General" },
+    { id: "agenda" as const, label: "Agenda" },
+    { id: "candidates" as const, label: "Candidates" },
+  ]
+
+  const generalCompleted = Boolean(screeningName && selectedJob && duration)
+  const agendaCompleted = Boolean(agenda.length > 0)
+  const candidatesCompleted = Boolean(candidates.length > 0)
+  const completedCount = [generalCompleted, agendaCompleted, candidatesCompleted].filter(Boolean).length
+
+  // Pagination state for edit candidates
+  const [editCurrentPage, setEditCurrentPage] = useState(1)
+  const editItemsPerPage = 5 // Fixed at 5 per page as requested
+  
+  const totalEditPages = Math.ceil(allCandidates.length / editItemsPerPage)
+  const editStartIndex = (editCurrentPage - 1) * editItemsPerPage
+  const editEndIndex = editStartIndex + editItemsPerPage
+  const paginatedEditCandidates = allCandidates.slice(editStartIndex, editEndIndex)
+
+  return (
+    <motion.div
+      key="edit"
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-6"
+    >
+      {/* Header with Back Button */}
+      <div className="flex items-center gap-4">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setCurrentTab("details")}
+          className="text-white/80 hover:text-white hover:bg-white/10"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </Button>
+        <div>
+          <h1 className="text-3xl font-light tracking-tight text-white">Edit Screening</h1>
+          <p className="text-white/70 text-sm mt-1">Update screening details</p>
+        </div>
+      </div>
+
+      {/* Horizontal Tabs with Progress */}
+      <div className="border-b border-white/10 relative rounded-t-xl overflow-hidden">
+        {/* Fade effect overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#00172B] via-transparent to-[#00172B]/20 pointer-events-none z-10 rounded-t-xl" />
+        <div className="flex items-center justify-between relative z-20">
+          <div className="flex gap-1 overflow-x-auto scrollbar-hide px-2">
+            {tabs.map((tab) => {
+              const isActive = createFormTab === tab.id
+              const isCompleted = 
+                (tab.id === "general" && generalCompleted) ||
+                (tab.id === "agenda" && agendaCompleted) ||
+                (tab.id === "candidates" && candidatesCompleted)
+              
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setCreateFormTab(tab.id)}
+                  className={`
+                    px-6 py-3 text-sm font-medium transition-all relative whitespace-nowrap rounded-t-lg
+                    ${isActive
+                      ? 'text-white bg-white/5'
+                      : 'text-white/60 hover:text-white/80 hover:bg-white/5'
+                    }
+                  `}
+                >
+                  {tab.label}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeEditTab"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500"
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+          <div className="flex items-center gap-3 px-4 py-2 shrink-0">
+            <div className="w-28 h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-blue-500"
+                style={{ width: `${(completedCount / tabs.length) * 100}%` }}
+              />
+            </div>
+            <span className="text-xs text-white/60">{completedCount}/{tabs.length}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Tab Content */}
