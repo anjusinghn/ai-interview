@@ -619,3 +619,92 @@ export default function MeetingsAutopilot() {
                       <div className="flex flex-wrap gap-2 pt-1">
                         {askSuggestions.map((s, i) => (
                           <motion.button
+                            key={s}
+                            onClick={() => handleAskSuggestion(s)}
+                            initial={{ opacity: 0, y: 4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.05 * i }}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-white/85 border border-white/20 text-[11px] shadow-sm hover:bg-white/15"
+                          >
+                            <Sparkles className="w-3 h-3 text-white/70" />
+                            {s}
+                          </motion.button>
+                        ))}
+                      </div>
+                    </div>
+                    {/* input */}
+                    <div className="px-3 pb-3">
+                      <div className="flex items-center justify-between gap-2 bg-white/10 border border-white/20 rounded-xl px-3 py-2">
+                        <div className="flex items-center gap-2 text-white/90">
+                          <span className="h-5 w-[2px] bg-green-300 rounded-full" />
+                          <input value={askInput} onChange={(e)=>setAskInput(e.target.value)} className="bg-transparent outline-none text-xs md:text-sm placeholder-white/60 text-white w-48 md:w-72" placeholder="Ask about the meeting..." />
+                        </div>
+                        <button onClick={handleAskSend} className="p-2 rounded-lg bg-white/15 border border-white/20 text-white/90 hover:bg-white/20 transition-colors">
+                          <Send className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : it.title === 'Post-meeting actions' ? (
+                  <div className="mt-3 rounded-xl border border-white/10 bg-black/50 overflow-hidden p-4 relative font-light">
+                    <div className="relative z-10 space-y-4">
+
+                      {/* draggable floating area (kept minimal as accent) */}
+                       <div ref={floatAreaRef} className="relative h-40 md:h-44 overflow-hidden rounded-lg">
+                        <div className="absolute inset-0 flex flex-wrap content-start gap-2 p-2">
+                          {actionSuggestions.map((s, idx) => (
+                            <motion.div
+                              key={s}
+                              drag
+                              dragConstraints={floatAreaRef}
+                              whileDrag={{ scale: 1.05 }}
+                              onDragEnd={(e: any) => {
+                                const br = basketRef.current?.getBoundingClientRect()
+                                const target = (e.target as HTMLElement)
+                                const tr = target.getBoundingClientRect()
+                                const cx = tr.left + tr.width / 2
+                                const cy = tr.top + tr.height / 2
+                                if (br && cx >= br.left && cx <= br.right && cy >= br.top && cy <= br.bottom) {
+                                  setActionSuggestions((prev) => prev.filter((t) => t !== s))
+                                  setBasket((prev) => [...prev, s])
+                                }
+                              }}
+                              animate={{ y: [0, -6, 0] }}
+                              transition={{ duration: pillDelays[idx], repeat: Infinity, ease: "easeInOut", delay: (idx % 5) * 0.1 }}
+                              className="cursor-grab active:cursor-grabbing select-none px-3 py-1.5 rounded-full bg-white/10 text-white/85 border border-white/20 text-[11px] md:text-xs shadow-sm backdrop-blur-md"
+                            >
+                              {s}
+                            </motion.div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* ask box with basket drop zone - styled like a basket */}
+                      <div className="mx-auto max-w-md">
+                        <div className="flex items-center justify-between gap-4 bg-black/60 border border-white/20 rounded-xl px-4 py-2.5">
+                          <div className="flex items-center gap-2 text-white/90 whitespace-nowrap">
+                            <span className="h-5 w-[2px] bg-green-300 rounded-full" />
+                            <span className="text-sm">Ask about meeting</span>
+                          </div>
+                          <div ref={basketRef} className="relative flex items-center">
+                            <div className="relative h-10 w-14">
+                              {/* handle */}
+                              <div className="absolute -top-2 left-1/2 -translate-x-1/2 h-3 w-9 rounded-full border border-white/30 bg-black/60" />
+                              {/* basket body with weave pattern */}
+                              <div className="absolute bottom-0 left-0 right-0 h-7 rounded-md border border-white/30 bg-[linear-gradient(135deg,rgba(255,255,255,0.12)_8px,transparent_8px),linear-gradient(225deg,rgba(255,255,255,0.12)_8px,transparent_8px)] [background-size:12px_12px] bg-black/60 shadow-inner" />
+                              {/* drop zone overlay highlight */}
+                              <div className="absolute bottom-0 left-0 right-0 h-7 rounded-md ring-1 ring-white/20" />
+                              <div className="absolute bottom-1 left-1/2 -translate-x-1/2 grid place-items-center">
+                                <Inbox className="w-4 h-4 text-white/70" />
+                              </div>
+                            </div>
+                            {basket.length > 0 && (
+                              <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-blue-400 text-[10px] grid place-items-center text-[#00172B] font-semibold">
+                                {basket.length}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
