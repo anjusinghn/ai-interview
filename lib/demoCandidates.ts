@@ -622,3 +622,92 @@ export const demoCandidates = [
     Resume: "https://example.com/resumes/jacob-snyder.pdf",
     Portfolio: "https://jacobsnyder.dev",
     Linkedin: "https://linkedin.com/in/jacob-snyder-hamel"
+  },
+  {
+    Name: "Kylie Thompson",
+    Phno: "+1 507-555-0201",
+    Mail: "kylie.thompson@email.com",
+    Resume: "https://example.com/resumes/kylie-thompson.pdf",
+    Portfolio: "https://kyliethompson.design",
+    Linkedin: "https://linkedin.com/in/kylie-thompson-fairmont"
+  },
+  {
+    Name: "Lincoln Underwood",
+    Phno: "+1 320-555-0202",
+    Mail: "lincoln.underwood@email.com",
+    Resume: "https://example.com/resumes/lincoln-underwood.pdf",
+    Portfolio: "https://lincolnunderwood.io",
+    Linkedin: "https://linkedin.com/in/lincoln-underwood-sauk"
+  },
+  {
+    Name: "Maya Vasquez",
+    Phno: "+1 218-555-0203",
+    Mail: "maya.vasquez@email.com",
+    Resume: "https://example.com/resumes/maya-vasquez.pdf",
+    Portfolio: "https://mayavasquez.tech",
+    Linkedin: "https://linkedin.com/in/maya-vasquez-crookston"
+  },
+  {
+    Name: "Noah Williams",
+    Phno: "+1 651-555-0204",
+    Mail: "noah.williams@email.com",
+    Resume: "https://example.com/resumes/noah-williams.pdf",
+    Portfolio: "https://noahwilliams.dev",
+    Linkedin: "https://linkedin.com/in/noah-williams-hastings"
+  },
+  {
+    Name: "Olivia Xiong",
+    Phno: "+1 612-555-0205",
+    Mail: "olivia.xiong@email.com",
+    Resume: "https://example.com/resumes/olivia-xiong.pdf",
+    Portfolio: "https://oliviaxiong.design",
+    Linkedin: "https://linkedin.com/in/olivia-xiong-msp"
+  },
+  {
+    Name: "Parker Young",
+    Phno: "+1 952-555-0206",
+    Mail: "parker.young@email.com",
+    Resume: "https://example.com/resumes/parker-young.pdf",
+    Portfolio: "https://parkeryoung.io",
+    Linkedin: "https://linkedin.com/in/parker-young-minnetonka"
+  },
+  {
+    Name: "Quinn Zimmerman",
+    Phno: "+1 763-555-0207",
+    Mail: "quinn.zimmerman@email.com",
+    Resume: "https://example.com/resumes/quinn-zimmerman.pdf",
+    Portfolio: "https://quinnzimmerman.tech",
+    Linkedin: "https://linkedin.com/in/quinn-zimmerman-rogers"
+  },
+  {
+    Name: "Ryan Alvarez",
+    Phno: "+1 507-555-0208",
+    Mail: "ryan.alvarez@email.com",
+    Resume: "https://example.com/resumes/ryan-alvarez.pdf",
+    Portfolio: "https://ryanalvarez.dev",
+    Linkedin: "https://linkedin.com/in/ryan-alvarez-newulm"
+  },
+  {
+    Name: "Sophia Bradley",
+    Phno: "+1 320-555-0209",
+    Mail: "sophia.bradley@email.com",
+    Resume: "https://example.com/resumes/sophia-bradley.pdf",
+    Portfolio: "https://sophiabradley.design",
+    Linkedin: "https://linkedin.com/in/sophia-bradley-sartell"
+  },
+  {
+    Name: "Tyler Collins",
+    Phno: "+1 218-555-0210",
+    Mail: "tyler.collins@email.com",
+    Resume: "https://example.com/resumes/tyler-collins.pdf",
+    Portfolio: "https://tylercollins.io",
+    Linkedin: "https://linkedin.com/in/tyler-collins-moorhead"
+  },
+  {
+    Name: "Ulysses Donovan",
+    Phno: "+1 651-555-0211",
+    Mail: "ulysses.donovan@email.com",
+    Resume: "https://example.com/resumes/ulysses-donovan.pdf",
+    Portfolio: "https://ulyssesdonovan.tech",
+    Linkedin: "https://linkedin.com/in/ulysses-donovan-lakeville"
+  },
