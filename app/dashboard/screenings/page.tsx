@@ -875,3 +875,198 @@ export function EditScreeningForm({
                 className="flex-1 border border-white/20 text-white hover:bg-white/10 bg-transparent"
               >
                 Cancel
+              </Button>
+              <Button
+                onClick={() => setCreateFormTab("agenda")}
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+              >
+                Next: Agenda
+              </Button>
+            </div>
+          </motion.div>
+        )}
+
+        {createFormTab === "agenda" && (
+          <motion.div
+            key="agenda"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-4"
+          >
+            <AgendaComponent
+              agenda={agenda}
+              onChange={setAgenda}
+              placeholder="Add a talking point or question for this meeting."
+              label="Agenda *"
+            />
+            {errors.agenda && <p className="text-red-400 text-xs">{errors.agenda}</p>}
+
+            <div className="space-y-2">
+              <Label htmlFor="aiInstructions" className="text-white/90">Additional AI Instructions</Label>
+              <Textarea
+                id="aiInstructions"
+                value={aiInstructions}
+                onChange={(e) => setAiInstructions(e.target.value)}
+                placeholder="e.g., Focus on technical skills, be friendly and conversational..."
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50 min-h-[120px]"
+              />
+              <p className="text-white/60 text-xs">
+                Optional: Provide specific instructions for how the AI should conduct the screening
+              </p>
+            </div>
+
+            <div className="flex gap-3 pt-4">
+              <Button
+                onClick={() => setCreateFormTab("general")}
+                variant="ghost"
+                className="flex-1 border border-white/20 text-white hover:bg-white/10 bg-transparent"
+              >
+                Back
+              </Button>
+              <Button
+                onClick={() => setCreateFormTab("candidates")}
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+              >
+                Next: Candidates
+              </Button>
+            </div>
+          </motion.div>
+        )}
+
+        {createFormTab === "candidates" && (
+          <motion.div
+            key="candidates"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="space-y-6"
+          >
+            {/* Candidates Table for Editing */}
+            <div className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl overflow-hidden shadow-2xl">
+              <div className="p-4 border-b border-white/10">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-lg font-medium text-white">Edit Candidate List</h3>
+                    <p className="text-white/60 text-sm">Select which candidates to include in this screening</p>
+                  </div>
+                  {totalEditPages > 1 && (
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => setEditCurrentPage(prev => Math.max(prev - 1, 1))}
+                        disabled={editCurrentPage === 1}
+                        className="p-2 rounded border border-white/20 text-white hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed bg-transparent"
+                        title="Previous page"
+                      >
+                        ‹
+                      </button>
+                      <span className="text-sm text-white/60">
+                        {editCurrentPage} of {totalEditPages}
+                      </span>
+                      <button
+                        onClick={() => setEditCurrentPage(prev => Math.min(prev + 1, totalEditPages))}
+                        disabled={editCurrentPage === totalEditPages}
+                        className="p-2 rounded border border-white/20 text-white hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed bg-transparent"
+                        title="Next page"
+                      >
+                        ›
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    {/* Filter Row */}
+                    <TableRow className="border-white/10 bg-[#00172B]/60">
+                      <TableHead className="text-white/70 font-normal text-xs">
+                        <Select defaultValue="all">
+                          <SelectTrigger className="h-8 w-full bg-transparent border-white/10 text-white/70 text-xs hover:bg-white/5">
+                            <SelectValue placeholder="Filter" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                            <SelectItem value="all">Show All</SelectItem>
+                            <SelectItem value="5">Show 5</SelectItem>
+                            <SelectItem value="10">Show 10</SelectItem>
+                            <SelectItem value="15">Show 15</SelectItem>
+                            <SelectItem value="20">Show 20</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </TableHead>
+                      <TableHead className="text-white/70 font-normal text-xs">
+                        <Select defaultValue="all">
+                          <SelectTrigger className="h-8 w-full bg-transparent border-white/10 text-white/70 text-xs hover:bg-white/5">
+                            <SelectValue placeholder="Filter" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                            <SelectItem value="all">Show All</SelectItem>
+                            <SelectItem value="5">Show 5</SelectItem>
+                            <SelectItem value="10">Show 10</SelectItem>
+                            <SelectItem value="15">Show 15</SelectItem>
+                            <SelectItem value="20">Show 20</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </TableHead>
+                      <TableHead className="text-white/70 font-normal text-xs">
+                        <Select defaultValue="all">
+                          <SelectTrigger className="h-8 w-full bg-transparent border-white/10 text-white/70 text-xs hover:bg-white/5">
+                            <SelectValue placeholder="Filter" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                            <SelectItem value="all">Show All</SelectItem>
+                            <SelectItem value="5">Show 5</SelectItem>
+                            <SelectItem value="10">Show 10</SelectItem>
+                            <SelectItem value="15">Show 15</SelectItem>
+                            <SelectItem value="20">Show 20</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </TableHead>
+                      <TableHead className="text-white/70 font-normal text-xs">
+                        <Select defaultValue="all">
+                          <SelectTrigger className="h-8 w-full bg-transparent border-white/10 text-white/70 text-xs hover:bg-white/5">
+                            <SelectValue placeholder="Filter" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                            <SelectItem value="all">Show All</SelectItem>
+                            <SelectItem value="5">Show 5</SelectItem>
+                            <SelectItem value="10">Show 10</SelectItem>
+                            <SelectItem value="15">Show 15</SelectItem>
+                            <SelectItem value="20">Show 20</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </TableHead>
+                      <TableHead className="text-white/70 font-normal text-xs">
+                        <Select defaultValue="all">
+                          <SelectTrigger className="h-8 w-full bg-transparent border-white/10 text-white/70 text-xs hover:bg-white/5">
+                            <SelectValue placeholder="Filter" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                            <SelectItem value="all">Show All</SelectItem>
+                            <SelectItem value="5">Show 5</SelectItem>
+                            <SelectItem value="10">Show 10</SelectItem>
+                            <SelectItem value="15">Show 15</SelectItem>
+                            <SelectItem value="20">Show 20</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </TableHead>
+                      <TableHead className="text-white/70 font-normal text-xs">
+                        <Select defaultValue="all">
+                          <SelectTrigger className="h-8 w-full bg-transparent border-white/10 text-white/70 text-xs hover:bg-white/5">
+                            <SelectValue placeholder="Filter" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                            <SelectItem value="all">Show All</SelectItem>
+                            <SelectItem value="5">Show 5</SelectItem>
+                            <SelectItem value="10">Show 10</SelectItem>
+                            <SelectItem value="15">Show 15</SelectItem>
+                            <SelectItem value="20">Show 20</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </TableHead>
+                      <TableHead className="text-white/70 font-normal text-xs">
+                        <Select defaultValue="all">
+                          <SelectTrigger className="h-8 w-full bg-transparent border-white/10 text-white/70 text-xs hover:bg-white/5">
+                            <SelectValue placeholder="Filter" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
