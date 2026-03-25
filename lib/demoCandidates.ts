@@ -711,3 +711,92 @@ export const demoCandidates = [
     Portfolio: "https://ulyssesdonovan.tech",
     Linkedin: "https://linkedin.com/in/ulysses-donovan-lakeville"
   },
+  {
+    Name: "Victoria Estrada",
+    Phno: "+1 612-555-0212",
+    Mail: "victoria.estrada@email.com",
+    Resume: "https://example.com/resumes/victoria-estrada.pdf",
+    Portfolio: "https://victoriaestrada.dev",
+    Linkedin: "https://linkedin.com/in/victoria-estrada-msp"
+  },
+  {
+    Name: "Wyatt Finley",
+    Phno: "+1 952-555-0213",
+    Mail: "wyatt.finley@email.com",
+    Resume: "https://example.com/resumes/wyatt-finley.pdf",
+    Portfolio: "https://wyattfinley.design",
+    Linkedin: "https://linkedin.com/in/wyatt-finley-apple"
+  },
+  {
+    Name: "Xanthe Gallagher",
+    Phno: "+1 763-555-0214",
+    Mail: "xanthe.gallagher@email.com",
+    Resume: "https://example.com/resumes/xanthe-gallagher.pdf",
+    Portfolio: "https://xanthegallagher.io",
+    Linkedin: "https://linkedin.com/in/xanthe-gallagher-big"
+  },
+  {
+    Name: "Yosef Hernandez",
+    Phno: "+1 507-555-0215",
+    Mail: "yosef.hernandez@email.com",
+    Resume: "https://example.com/resumes/yosef-hernandez.pdf",
+    Portfolio: "https://yosefhernandez.tech",
+    Linkedin: "https://linkedin.com/in/yosef-hernandez-marshall"
+  },
+  {
+    Name: "Zara Ingram",
+    Phno: "+1 320-555-0216",
+    Mail: "zara.ingram@email.com",
+    Resume: "https://example.com/resumes/zara-ingram.pdf",
+    Portfolio: "https://zaraingram.dev",
+    Linkedin: "https://linkedin.com/in/zara-ingram-litchfield"
+  },
+  {
+    Name: "Adrian Jacobson",
+    Phno: "+1 218-555-0217",
+    Mail: "adrian.jacobson@email.com",
+    Resume: "https://example.com/resumes/adrian-jacobson.pdf",
+    Portfolio: "https://adrianjacobson.design",
+    Linkedin: "https://linkedin.com/in/adrian-jacobson-hibbing"
+  },
+  {
+    Name: "Bella Khan",
+    Phno: "+1 651-555-0218",
+    Mail: "bella.khan@email.com",
+    Resume: "https://example.com/resumes/bella-khan.pdf",
+    Portfolio: "https://bellakhan.io",
+    Linkedin: "https://linkedin.com/in/bella-khan-rochester"
+  },
+  {
+    Name: "Caleb Liu",
+    Phno: "+1 612-555-0219",
+    Mail: "caleb.liu@email.com",
+    Resume: "https://example.com/resumes/caleb-liu.pdf",
+    Portfolio: "https://calebliu.tech",
+    Linkedin: "https://linkedin.com/in/caleb-liu-msp"
+  },
+  {
+    Name: "Diana Morales",
+    Phno: "+1 952-555-0220",
+    Mail: "diana.morales@email.com",
+    Resume: "https://example.com/resumes/diana-morales.pdf",
+    Portfolio: "https://dianamorales.dev",
+    Linkedin: "https://linkedin.com/in/diana-morales-savage"
+  },
+  {
+    Name: "Ethan Nguyen",
+    Phno: "+1 763-555-0221",
+    Mail: "ethan.nguyen@email.com",
+    Resume: "https://example.com/resumes/ethan-nguyen.pdf",
+    Portfolio: "https://ethannguyen.design",
+    Linkedin: "https://linkedin.com/in/ethan-nguyen-fridley"
+  },
+  {
+    Name: "Faith Ortiz",
+    Phno: "+1 507-555-0222",
+    Mail: "faith.ortiz@email.com",
+    Resume: "https://example.com/resumes/faith-ortiz.pdf",
+    Portfolio: "https://faithortiz.io",
+    Linkedin: "https://linkedin.com/in/faith-ortiz-albert"
+  }
+]
