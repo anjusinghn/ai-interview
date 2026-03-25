@@ -1167,3 +1167,100 @@ export function EditScreeningForm({
                               <a
                                 href={candidate.Linkedin}
                                 target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm"
+                              >
+                                <Linkedin className="w-4 h-4" />
+                                <span>Profile</span>
+                              </a>
+                            )}
+                          </TableCell>
+                        </motion.tr>
+                      )
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+            </div>
+
+            <div className="flex gap-3 pt-4">
+              <Button
+                onClick={() => setCreateFormTab("agenda")}
+                variant="ghost"
+                className="flex-1 border border-white/20 text-white hover:bg-white/10 bg-transparent"
+              >
+                Back
+              </Button>
+              <Button
+                onClick={handleCreateScreening}
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+              >
+                Update Screening
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  )
+}
+
+export default function ScreeningsPage() {
+  const [currentTab, setCurrentTab] = useState<ViewTab>("list")
+  const [selectedScreening, setSelectedScreening] = useState<Screening | null>(null)
+  const [searchQuery, setSearchQuery] = useState("")
+  const [filterJob, setFilterJob] = useState<string>("all")
+  const [sendingInvitations, setSendingInvitations] = useState(false)
+  
+  // Reset page when screening or search changes
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [selectedScreening, searchQuery])
+  
+  // Create form state
+  const [screeningName, setScreeningName] = useState("")
+  const [selectedJob, setSelectedJob] = useState("")
+  const [agenda, setAgenda] = useState<string[]>([])
+  const [duration, setDuration] = useState("15")
+  const [aiInstructions, setAiInstructions] = useState("")
+  const [candidates, setCandidates] = useState<any[]>([])
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [createFormTab, setCreateFormTab] = useState<"general" | "agenda" | "candidates">("general")
+
+  // Edit form state
+  const [editScreeningName, setEditScreeningName] = useState("")
+  const [editSelectedJob, setEditSelectedJob] = useState("")
+  const [editAgenda, setEditAgenda] = useState<string[]>([])
+  const [editDuration, setEditDuration] = useState("15")
+  const [editAiInstructions, setEditAiInstructions] = useState("")
+  const [editCandidates, setEditCandidates] = useState<any[]>([])
+  const [editFormTab, setEditFormTab] = useState<"general" | "agenda" | "candidates">("general")
+
+  // Info tooltip state
+  const [showInfo, setShowInfo] = useState(false)
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1)
+  const [itemsPerPage, setItemsPerPage] = useState(6)
+
+  // Candidate editing modal state
+  const [editingCandidate, setEditingCandidate] = useState<any>(null)
+  const [editingCandidateIndex, setEditingCandidateIndex] = useState<number>(-1)
+
+  // Populate edit form when entering edit mode
+  const handleEditScreening = () => {
+    if (selectedScreening) {
+      setEditScreeningName(selectedScreening.name)
+      setEditSelectedJob(selectedScreening.jobPostingId)
+      setEditAgenda(selectedScreening.agenda)
+      setEditDuration(selectedScreening.duration.toString())
+      setEditAiInstructions("") // This would come from screening data in a real app
+      setEditCandidates(selectedScreening.candidates)
+    }
+    setCurrentTab("edit")
+    setEditFormTab("general")
+  }
+
+  // Mock data
+  const mockJobPostings = [
+    { id: "demo-1", title: "Senior Frontend Developer (Demo)" },
