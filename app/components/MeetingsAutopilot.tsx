@@ -708,3 +708,91 @@ export default function MeetingsAutopilot() {
                       </div>
                     </div>
                   </div>
+                ) : (
+                  <div className="mt-3 p-3 rounded-xl bg-white/5 border border-white/15">
+                    <p className="text-xs text-white/80">
+                      <span className="text-white/60">Example:</span> {it.example}
+                    </p>
+                  </div>
+                )}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bottom highlight callout */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+          className="relative overflow-hidden mt-12 md:mt-16 p-5 md:p-6 rounded-2xl bg-white/8 backdrop-blur-xl border border-white/20 text-white"
+        >
+          {/* animated thick water waves across full width with angled leading edge */}
+          <motion.svg
+            viewBox="0 0 720 140"
+            className="pointer-events-none absolute -top-12 -left-[20%] w-[260%] h-40 opacity-60"
+            initial={{ x: 0 }}
+            animate={{ x: [0, -200, 0] }}
+            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <defs>
+              <linearGradient id="waveFill1" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stopColor="rgba(59,130,246,0.55)" />
+                <stop offset="100%" stopColor="rgba(147,197,253,0.35)" />
+              </linearGradient>
+              <linearGradient id="waveFill2" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stopColor="rgba(59,130,246,0.40)" />
+                <stop offset="100%" stopColor="rgba(147,197,253,0.22)" />
+              </linearGradient>
+              <linearGradient id="waveFill3" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stopColor="rgba(59,130,246,0.28)" />
+                <stop offset="100%" stopColor="rgba(147,197,253,0.16)" />
+              </linearGradient>
+              <filter id="blurWave" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="4" />
+              </filter>
+              {/* vertical fade */}
+              <linearGradient id="fadeMaskV" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="white" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="white" stopOpacity="0" />
+              </linearGradient>
+              <mask id="maskV">
+                <rect x="0" y="0" width="100%" height="100%" fill="url(#fadeMaskV)" />
+              </mask>
+              {/* horizontal fade for edges to avoid straight cut */}
+              <linearGradient id="fadeMaskH" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stopColor="transparent" />
+                <stop offset="10%" stopColor="white" />
+                <stop offset="90%" stopColor="white" />
+                <stop offset="100%" stopColor="transparent" />
+              </linearGradient>
+              <mask id="maskH">
+                <rect x="0" y="0" width="100%" height="100%" fill="url(#fadeMaskH)" />
+              </mask>
+            </defs>
+            <g mask="url(#maskV)">
+              <g mask="url(#maskH)" filter="url(#blurWave)">
+                <path d="M0,60 C60,35 120,85 180,60 C240,35 300,85 360,60 C420,35 480,85 540,60 C600,35 660,85 720,60 L720,140 L0,140 Z" fill="url(#waveFill1)"/>
+                <path d="M0,72 C60,47 120,95 180,72 C240,47 300,95 360,72 C420,47 480,95 540,72 C600,47 660,95 720,72 L720,140 L0,140 Z" fill="url(#waveFill2)"/>
+                <path d="M0,84 C60,59 120,105 180,84 C240,59 300,105 360,84 C420,59 480,105 540,84 C600,59 660,105 720,84 L720,140 L0,140 Z" fill="url(#waveFill3)"/>
+              </g>
+            </g>
+            {/* foam line */}
+            <path d="M0,70 C60,50 120,90 180,70 C240,50 300,90 360,70 C420,50 480,90 540,70 C600,50 660,90 720,70" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
+          </motion.svg>
+
+          <div className="relative z-10 flex items-center gap-3 md:gap-4">
+            <div className="inline-flex items-center justify-center">
+              <Star className="w-6 h-6 text-yellow-400 fill-yellow-400" fill="currentColor" strokeWidth={1.5} />
+            </div>
+            <p className="text-sm md:text-base text-white/90">
+              Your sales rep learns and adapts after every meeting—better responses, smarter follow-ups, higher win-rates.
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
