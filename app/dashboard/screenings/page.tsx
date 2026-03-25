@@ -1070,3 +1070,100 @@ export function EditScreeningForm({
                             <SelectValue placeholder="Filter" />
                           </SelectTrigger>
                           <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                            <SelectItem value="all">Show All</SelectItem>
+                            <SelectItem value="5">Show 5</SelectItem>
+                            <SelectItem value="10">Show 10</SelectItem>
+                            <SelectItem value="15">Show 15</SelectItem>
+                            <SelectItem value="20">Show 20</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </TableHead>
+                    </TableRow>
+                    {/* Header Row */}
+                    <TableRow className="border-white/10 hover:bg-white/5">
+                      <TableHead className="text-white/90 font-medium w-12">
+                        <input
+                          type="checkbox"
+                          checked={candidates.length === allCandidates.length}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setCandidates(allCandidates.map(c => ({ ...c, status: "pending" })))
+                            } else {
+                              setCandidates([])
+                            }
+                          }}
+                          className="rounded border-white/20 bg-[#00172B]/50"
+                        />
+                      </TableHead>
+                      <TableHead className="text-white/90 font-medium">Name</TableHead>
+                      <TableHead className="text-white/90 font-medium">Email</TableHead>
+                      <TableHead className="text-white/90 font-medium">Phone</TableHead>
+                      <TableHead className="text-white/90 font-medium">Resume</TableHead>
+                      <TableHead className="text-white/90 font-medium">Portfolio</TableHead>
+                      <TableHead className="text-white/90 font-medium">LinkedIn</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {paginatedEditCandidates.map((candidate, index) => {
+                      const isSelected = candidates.some(c => c.Name === candidate.Name)
+                      return (
+                        <motion.tr
+                          key={index}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.02 }}
+                          className="border-white/10 hover:bg-white/5 transition-colors"
+                        >
+                          <TableCell>
+                            <input
+                              type="checkbox"
+                              checked={isSelected}
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  setCandidates([...candidates, { ...candidate, status: "pending" }])
+                                } else {
+                                  setCandidates(candidates.filter(c => c.Name !== candidate.Name))
+                                }
+                              }}
+                              className="rounded border-white/20 bg-[#00172B]/50"
+                            />
+                          </TableCell>
+                          <TableCell 
+                            className="text-white font-medium cursor-pointer hover:text-blue-300 transition-colors"
+                            onClick={() => openCandidateEdit(candidate, candidates.findIndex(c => c.Name === candidate.Name))}
+                          >
+                            {candidate.Name}
+                          </TableCell>
+                          <TableCell className="text-white/80">{candidate.Mail}</TableCell>
+                          <TableCell className="text-white/80">{candidate.Phno}</TableCell>
+                          <TableCell>
+                            {candidate.Resume && (
+                              <a
+                                href={candidate.Resume}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm"
+                              >
+                                <FileText className="w-4 h-4" />
+                                <span>View</span>
+                              </a>
+                            )}
+                          </TableCell>
+                          <TableCell>
+                            {candidate.Portfolio && (
+                              <a
+                                href={candidate.Portfolio}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm"
+                              >
+                                <Globe className="w-4 h-4" />
+                                <span>Visit</span>
+                              </a>
+                            )}
+                          </TableCell>
+                          <TableCell>
+                            {candidate.Linkedin && (
+                              <a
+                                href={candidate.Linkedin}
+                                target="_blank"
