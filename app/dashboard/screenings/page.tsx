@@ -1362,3 +1362,100 @@ export default function ScreeningsPage() {
   }
 
   const openCandidateEdit = (candidate: any, index: number) => {
+    setEditingCandidate({ ...candidate })
+    setEditingCandidateIndex(index)
+  }
+
+  const saveCandidateEdit = () => {
+    if (editingCandidate && editingCandidateIndex >= 0 && selectedScreening) {
+      const updatedCandidates = [...selectedScreening.candidates]
+      updatedCandidates[editingCandidateIndex] = { ...editingCandidate }
+      setSelectedScreening({ ...selectedScreening, candidates: updatedCandidates })
+      setEditingCandidate(null)
+      setEditingCandidateIndex(-1)
+    }
+  }
+
+  const cancelCandidateEdit = () => {
+    setEditingCandidate(null)
+    setEditingCandidateIndex(-1)
+  }
+
+  const handleSendInvitations = async () => {
+    if (!selectedScreening) return
+    
+    const pendingCandidates = selectedScreening.candidates.filter(c => c.status === "pending")
+    
+    if (pendingCandidates.length === 0) {
+      alert("No pending candidates to invite")
+      return
+    }
+
+    setSendingInvitations(true)
+    
+    try {
+      const response = await fetch('/api/invitations/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          candidates: pendingCandidates,
+          jobPostingId: selectedScreening.jobPostingId,
+          screeningId: selectedScreening.id,
+          companyName: "Demo Inc."
+        })
+      })
+
+      const data = await response.json()
+
+      if (data.success) {
+        const updatedCandidates = selectedScreening.candidates.map(c => 
+          c.status === "pending" ? { ...c, status: "invitation-sent" as const } : c
+        )
+        setSelectedScreening({ ...selectedScreening, candidates: updatedCandidates })
+        alert(`Successfully sent ${pendingCandidates.length} invitations!`)
+      } else {
+        alert("Failed to send invitations: " + data.error)
+      }
+    } catch (error) {
+      console.error("Error sending invitations:", error)
+      alert("Failed to send invitations")
+    } finally {
+      setSendingInvitations(false)
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <AnimatePresence mode="wait">
+        {/* LIST TAB */}
+        {currentTab === "list" && (
+          <motion.div
+            key="list"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            className="space-y-6"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-3xl font-light tracking-tight text-white">Screenings</h1>
+                <p className="text-white/70 text-sm mt-1">Manage candidate screenings and interviews</p>
+              </div>
+              <Button
+                onClick={() => setCurrentTab("create")}
+                className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Create Screening
+              </Button>
+            </div>
+
+            {/* Screening Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              onClick={() => {
+                setSelectedScreening(mockScreening)
+                setCurrentTab("details")
+              }}
