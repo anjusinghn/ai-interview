@@ -1849,3 +1849,100 @@ export default function ScreeningsPage() {
                       setCurrentPage(1)
                     }}>
                       <SelectTrigger className="w-[80px] h-8 bg-white/10 border-white/20 text-white text-sm">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                        <SelectItem value="5">5</SelectItem>
+                        <SelectItem value="10">10</SelectItem>
+                        <SelectItem value="15">15</SelectItem>
+                        <SelectItem value="20">20</SelectItem>
+                        <SelectItem value="25">25</SelectItem>
+                        <SelectItem value="50">50</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                    disabled={currentPage === 1}
+                    className="border border-white/20 text-white hover:bg-white/10 disabled:opacity-50 bg-transparent"
+                  >
+                    Previous
+                  </Button>
+                  
+                  {/* Page Numbers */}
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                      <button
+                        key={page}
+                        onClick={() => setCurrentPage(page)}
+                        className={`px-3 py-1 rounded text-sm transition-colors ${
+                          currentPage === page
+                            ? "bg-blue-600 text-white"
+                            : "text-white/70 hover:text-white hover:bg-white/10"
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    ))}
+                  </div>
+
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                    disabled={currentPage === totalPages}
+                    className="border border-white/20 text-white hover:bg-white/10 disabled:opacity-50 bg-transparent"
+                  >
+                    Next
+                  </Button>
+                </div>
+              </div>
+            )}
+          </motion.div>
+        )}
+
+        {/* EDIT TAB */}
+        {currentTab === "edit" && selectedScreening && (
+          <EditScreeningForm
+            screeningName={editScreeningName}
+            setScreeningName={setEditScreeningName}
+            selectedJob={editSelectedJob}
+            setSelectedJob={setEditSelectedJob}
+            agenda={editAgenda}
+            setAgenda={setEditAgenda}
+            duration={editDuration}
+            setDuration={setEditDuration}
+            aiInstructions={editAiInstructions}
+            setAiInstructions={setEditAiInstructions}
+            candidates={editCandidates}
+            setCandidates={setEditCandidates}
+            errors={errors}
+            setErrors={setErrors}
+            createFormTab={editFormTab}
+            setCreateFormTab={setEditFormTab}
+            showInfo={showInfo}
+            setShowInfo={setShowInfo}
+            mockJobPostings={mockJobPostings}
+            handleCSVUpload={handleCSVUpload}
+            handleCreateScreening={handleUpdateScreening}
+            setCurrentTab={setCurrentTab}
+            selectedScreening={selectedScreening}
+            allCandidates={demoCandidates}
+            openCandidateEdit={openCandidateEdit}
+          />
+        )}
+      </AnimatePresence>
+      
+      {/* Candidate Edit Modal */}
+      {editingCandidate && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+          <div className="w-full max-w-lg mx-4">
+            <div className="rounded-2xl border border-white/20 bg-[#00172B]/95 backdrop-blur-xl p-6 shadow-2xl">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-xl font-medium text-white">Edit Candidate</h3>
+                <button
+                  onClick={cancelCandidateEdit}
