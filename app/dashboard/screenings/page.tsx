@@ -1459,3 +1459,101 @@ export default function ScreeningsPage() {
                 setSelectedScreening(mockScreening)
                 setCurrentTab("details")
               }}
+              className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 hover:bg-white/5 transition-all hover:-translate-y-0.5 hover:shadow-xl cursor-pointer relative"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <h3 className="text-lg font-medium text-white mb-1">{mockScreening.name}</h3>
+                  <p className="text-white/60 text-sm mb-3">{mockScreening.jobTitle}</p>
+                </div>
+                <div className="text-red-400/60 text-xs font-medium">
+                  {mockScreening.candidates.length} candidates
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {/* CREATE TAB */}
+        {currentTab === "create" && (
+          <CreateScreeningForm
+            screeningName={screeningName}
+            setScreeningName={setScreeningName}
+            selectedJob={selectedJob}
+            setSelectedJob={setSelectedJob}
+            agenda={agenda}
+            setAgenda={setAgenda}
+            duration={duration}
+            setDuration={setDuration}
+            aiInstructions={aiInstructions}
+            setAiInstructions={setAiInstructions}
+            candidates={candidates}
+            setCandidates={setCandidates}
+            errors={errors}
+            setErrors={setErrors}
+            createFormTab={createFormTab}
+            setCreateFormTab={setCreateFormTab}
+            showInfo={showInfo}
+            setShowInfo={setShowInfo}
+            mockJobPostings={mockJobPostings}
+            handleCSVUpload={handleCSVUpload}
+            handleCreateScreening={handleCreateScreening}
+            setCurrentTab={setCurrentTab}
+            openCandidateEdit={openCandidateEdit}
+          />
+        )}
+
+        {/* CREATE TAB OLD */}
+        {false && (
+          <motion.div
+            key="create"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="space-y-6"
+          >
+            {/* Header with Back Button */}
+            <div className="flex items-center gap-4">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setCurrentTab("list")}
+                className="text-white/80 hover:text-white hover:bg-white/10"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </Button>
+              <div>
+                <h1 className="text-3xl font-light tracking-tight text-white">Create Screening</h1>
+                <p className="text-white/70 text-sm mt-1">Set up a new candidate screening</p>
+              </div>
+            </div>
+
+            {/* Create Form */}
+            <div className="rounded-2xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-6 shadow-2xl space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="screeningName" className="text-white/90">Screening Name *</Label>
+                <Input
+                  id="screeningName"
+                  value={screeningName}
+                  onChange={(e) => {
+                    setScreeningName(e.target.value)
+                    if (errors.screeningName) setErrors({ ...errors, screeningName: "" })
+                  }}
+                  placeholder="e.g., Q1 Frontend Screening"
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                />
+                {errors.screeningName && <p className="text-red-400 text-xs">{errors.screeningName}</p>}
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="jobPosting" className="text-white/90">Select Job Posting *</Label>
+                <Select value={selectedJob} onValueChange={(v) => {
+                  setSelectedJob(v)
+                  if (errors.selectedJob) setErrors({ ...errors, selectedJob: "" })
+                }}>
+                  <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                    <SelectValue placeholder="Choose a job posting" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                    {mockJobPostings.map(job => (
+                      <SelectItem key={job.id} value={job.id}>{job.title}</SelectItem>
