@@ -1654,3 +1654,198 @@ export default function ScreeningsPage() {
         {currentTab === "details" && selectedScreening && (
           <motion.div
             key="details"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="space-y-6"
+          >
+            {/* Header with Back Button */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setCurrentTab("list")}
+                  className="text-white/80 hover:text-white hover:bg-white/10"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </Button>
+                <div>
+                  <h1 className="text-3xl font-light tracking-tight text-white">{selectedScreening.name}</h1>
+                  <p className="text-white/70 text-sm mt-1">{selectedScreening.jobTitle}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Button
+                  onClick={handleSendInvitations}
+                  disabled={sendingInvitations || selectedScreening.candidates.filter(c => c.status === "pending").length === 0}
+                  className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {sendingInvitations ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4 mr-2" />
+                      Send Invitations ({selectedScreening.candidates.filter(c => c.status === "pending").length})
+                    </>
+                  )}
+                </Button>
+                <Button
+                  onClick={handleEditScreening}
+                  variant="ghost"
+                  className="border border-white/20 text-white hover:bg-white/10"
+                >
+                  <Edit className="w-4 h-4 mr-2" />
+                  Edit
+                </Button>
+              </div>
+            </div>
+
+            {/* Candidate Funnel */}
+            <CandidateFunnel stages={getDefaultFunnelStages(selectedScreening.candidates)} />
+
+            {/* Filters */}
+            <div className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-4 flex items-center gap-4">
+              <div className="flex-1">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50" />
+                  <Input
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search candidates..."
+                    className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                  />
+                </div>
+              </div>
+              <Select value={filterJob} onValueChange={setFilterJob}>
+                <SelectTrigger className="w-[200px] bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="Filter by job" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                  <SelectItem value="all">All Jobs</SelectItem>
+                  {mockJobPostings.map(job => (
+                    <SelectItem key={job.id} value={job.id}>{job.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Candidates Table */}
+            <div className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl overflow-hidden shadow-2xl">
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-white/10 hover:bg-white/5">
+                      <TableHead className="text-white/90 font-medium">Name</TableHead>
+                      <TableHead className="text-white/90 font-medium">Email</TableHead>
+                      <TableHead className="text-white/90 font-medium">Phone</TableHead>
+                      <TableHead className="text-white/90 font-medium">Resume</TableHead>
+                      <TableHead className="text-white/90 font-medium">Portfolio</TableHead>
+                      <TableHead className="text-white/90 font-medium">LinkedIn</TableHead>
+                      <TableHead className="text-white/90 font-medium">Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {paginatedCandidates.map((candidate, index) => (
+                      <motion.tr
+                        key={index}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="border-white/10 hover:bg-white/5 transition-colors"
+                      >
+                        <TableCell 
+                          className="text-white font-medium cursor-pointer hover:text-blue-300 transition-colors"
+                          onClick={() => openCandidateEdit(candidate, startIndex + index)}
+                        >
+                          {candidate.Name}
+                        </TableCell>
+                        <TableCell className="text-white/80">{candidate.Mail}</TableCell>
+                        <TableCell className="text-white/80">{candidate.Phno}</TableCell>
+                        <TableCell>
+                          {candidate.Resume && (
+                            <a
+                              href={candidate.Resume}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm"
+                            >
+                              <FileText className="w-4 h-4" />
+                              <span>View</span>
+                            </a>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          {candidate.Portfolio && (
+                            <a
+                              href={candidate.Portfolio}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm"
+                            >
+                              <Globe className="w-4 h-4" />
+                              <span>Visit</span>
+                            </a>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          {candidate.Linkedin && (
+                            <a
+                              href={candidate.Linkedin}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm"
+                            >
+                              <Linkedin className="w-4 h-4" />
+                              <span>Profile</span>
+                            </a>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          <Select 
+                            value={candidate.status} 
+                            onValueChange={(value: Candidate["status"]) => updateCandidateStatus(index, value)}
+                          >
+                            <SelectTrigger className="w-[160px] bg-transparent border-white/20 text-white h-8 text-xs hover:bg-white/5">
+                              <SelectValue placeholder="Select status" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
+                              <SelectItem value="pending">
+                                {statusConfig.pending.label}
+                              </SelectItem>
+                              <SelectItem value="invitation-sent">
+                                {statusConfig["invitation-sent"].label}
+                              </SelectItem>
+                              <SelectItem value="scheduled">
+                                {statusConfig.scheduled.label}
+                              </SelectItem>
+                              <SelectItem value="screened">
+                                {statusConfig.screened.label}
+                              </SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </TableCell>
+                      </motion.tr>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="text-sm text-white/60">
+                    Showing {startIndex + 1}-{Math.min(endIndex, filteredCandidates.length)} of {filteredCandidates.length} candidates
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-white/60">Per page:</span>
+                    <Select value={itemsPerPage.toString()} onValueChange={(value) => {
+                      setItemsPerPage(parseInt(value))
+                      setCurrentPage(1)
+                    }}>
+                      <SelectTrigger className="w-[80px] h-8 bg-white/10 border-white/20 text-white text-sm">
