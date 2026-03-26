@@ -1264,3 +1264,101 @@ export default function ScreeningsPage() {
   // Mock data
   const mockJobPostings = [
     { id: "demo-1", title: "Senior Frontend Developer (Demo)" },
+  ]
+
+  const mockScreening: Screening = {
+    id: "1",
+    name: "Q1 Frontend Screening",
+    jobPostingId: "demo-1",
+    jobTitle: "Senior Frontend Developer (Demo)",
+    candidates: demoCandidates.slice(0, 50).map(candidate => ({
+      ...candidate,
+      status: "pending" as const
+    })),
+    agenda: [
+      "Introduction and overview of the role",
+      "Technical assessment - React and TypeScript skills",
+      "Problem-solving and coding challenges",
+      "Questions about past projects and experience",
+      "Cultural fit and team dynamics discussion"
+    ],
+    duration: 15,
+    createdAt: new Date().toISOString()
+  }
+
+  const handleCSVUpload = (data: any[], headers: string[]) => {
+    const candidatesWithStatus = data.map(c => ({ ...c, status: "pending" as const }))
+    setCandidates(candidatesWithStatus)
+    if (errors.csv) {
+      setErrors({ ...errors, csv: "" })
+    }
+  }
+
+  const handleCreateScreening = () => {
+    const newErrors: Record<string, string> = {}
+    if (!screeningName.trim()) newErrors.screeningName = "Screening name is required"
+    if (!selectedJob) newErrors.selectedJob = "Please select a job posting"
+    if (agenda.length === 0) newErrors.agenda = "Please add at least one agenda item"
+    if (!duration) newErrors.duration = "Duration is required"
+    if (candidates.length === 0) newErrors.csv = "Please upload candidates CSV"
+
+    setErrors(newErrors)
+
+    if (Object.keys(newErrors).length === 0) {
+      console.log("Creating screening:", { screeningName, selectedJob, agenda, duration, candidates })
+      // Reset form and go back to list
+      setScreeningName("")
+      setSelectedJob("")
+      setAgenda([])
+      setDuration("15")
+      setCandidates([])
+      setCurrentTab("list")
+    }
+  }
+
+  const handleUpdateScreening = () => {
+    const newErrors: Record<string, string> = {}
+    if (!editScreeningName.trim()) newErrors.editScreeningName = "Screening name is required"
+    if (!editSelectedJob) newErrors.editSelectedJob = "Please select a job posting"
+    if (editAgenda.length === 0) newErrors.editAgenda = "Please add at least one agenda item"
+    if (!editDuration) newErrors.editDuration = "Duration is required"
+
+    setErrors(newErrors)
+
+    if (Object.keys(newErrors).length === 0) {
+      console.log("Updating screening:", { editScreeningName, editSelectedJob, editAgenda, editDuration })
+      // Update the screening data
+      if (selectedScreening) {
+        const updatedScreening = {
+          ...selectedScreening,
+          name: editScreeningName,
+          jobPostingId: editSelectedJob,
+          agenda: editAgenda,
+          duration: parseInt(editDuration)
+        }
+        setSelectedScreening(updatedScreening)
+      }
+      setCurrentTab("details")
+    }
+  }
+
+  const filteredCandidates = selectedScreening?.candidates.filter(candidate =>
+    candidate.Name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    candidate.Mail.toLowerCase().includes(searchQuery.toLowerCase())
+  ) || []
+
+  // Pagination logic
+  const totalPages = Math.ceil(filteredCandidates.length / itemsPerPage)
+  const startIndex = (currentPage - 1) * itemsPerPage
+  const endIndex = startIndex + itemsPerPage
+  const paginatedCandidates = filteredCandidates.slice(startIndex, endIndex)
+
+  const updateCandidateStatus = (candidateIndex: number, newStatus: Candidate["status"]) => {
+    if (selectedScreening) {
+      const updatedCandidates = [...selectedScreening.candidates]
+      updatedCandidates[candidateIndex] = { ...updatedCandidates[candidateIndex], status: newStatus }
+      setSelectedScreening({ ...selectedScreening, candidates: updatedCandidates })
+    }
+  }
+
+  const openCandidateEdit = (candidate: any, index: number) => {
