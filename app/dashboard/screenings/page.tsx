@@ -1557,3 +1557,100 @@ export default function ScreeningsPage() {
                   <SelectContent className="bg-[#00172B]/95 border-white/20 text-white">
                     {mockJobPostings.map(job => (
                       <SelectItem key={job.id} value={job.id}>{job.title}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {errors.selectedJob && <p className="text-red-400 text-xs">{errors.selectedJob}</p>}
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <Label className="text-white/90">Screening Duration *</Label>
+                  <button
+                    type="button"
+                    onClick={() => setShowInfo(!showInfo)}
+                    className="w-4 h-4 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors"
+                    title="Duration information"
+                  >
+                    <Info className="w-3 h-3 text-white/70" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {[
+                    { value: "5", label: "5 mins" },
+                    { value: "10", label: "10 mins" },
+                    { value: "15", label: "15 mins" },
+                    { value: "20", label: "20 mins" }
+                  ].map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        setDuration(option.value)
+                        if (errors.duration) setErrors({ ...errors, duration: "" })
+                      }}
+                      className={`
+                        p-4 rounded-lg border-2 transition-all text-center
+                        ${duration === option.value
+                          ? "bg-blue-500/30 border-blue-500/50 text-white shadow-md"
+                          : "bg-white/5 border-white/20 text-white/80 hover:bg-white/10 hover:border-white/30"
+                        }
+                      `}
+                    >
+                      <div className="font-semibold">{option.label}</div>
+                    </button>
+                  ))}
+                </div>
+                {errors.duration && <p className="text-red-400 text-xs">{errors.duration}</p>}
+                {showInfo && (
+                  <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 mt-2">
+                    <p className="text-blue-200 text-sm">
+                      The AI will try to end the meeting before it hits this duration limit. Sessions are typically 2-3 minutes shorter than the selected time.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <AgendaComponent
+                agenda={agenda}
+                onChange={setAgenda}
+                placeholder="Add a talking point or question for this meeting."
+                label="Agenda *"
+              />
+              {errors.agenda && <p className="text-red-400 text-xs">{errors.agenda}</p>}
+
+              <div className="space-y-2">
+                <Label className="text-white/90">Upload Candidates CSV *</Label>
+                <CSVUploader
+                  onFileUpload={handleCSVUpload}
+                  expectedHeaders={["Name", "Phno", "Mail", "Resume", "Portfolio", "Linkedin"]}
+                />
+                {errors.csv && <p className="text-red-400 text-xs">{errors.csv}</p>}
+                {candidates.length > 0 && (
+                  <p className="text-green-400 text-sm">✓ {candidates.length} candidates loaded</p>
+                )}
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <Button
+                  onClick={() => setCurrentTab("list")}
+                  variant="ghost"
+                  className="flex-1 border border-white/20 text-white hover:bg-white/10 bg-transparent"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={handleCreateScreening}
+                  className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+                >
+                  Create Screening
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* DETAILS TAB */}
+        {currentTab === "details" && selectedScreening && (
+          <motion.div
+            key="details"
