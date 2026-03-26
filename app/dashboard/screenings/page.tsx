@@ -1946,3 +1946,100 @@ export default function ScreeningsPage() {
                 <h3 className="text-xl font-medium text-white">Edit Candidate</h3>
                 <button
                   onClick={cancelCandidateEdit}
+                  className="text-white/50 hover:text-white transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="edit-candidate-name" className="text-white/90">Name *</Label>
+                  <Input
+                    id="edit-candidate-name"
+                    value={editingCandidate.Name || ""}
+                    onChange={(e) => setEditingCandidate({ ...editingCandidate, Name: e.target.value })}
+                    className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    placeholder="Enter candidate name"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="edit-candidate-email" className="text-white/90">Email *</Label>
+                  <Input
+                    id="edit-candidate-email"
+                    type="email"
+                    value={editingCandidate.Mail || ""}
+                    onChange={(e) => setEditingCandidate({ ...editingCandidate, Mail: e.target.value })}
+                    className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    placeholder="Enter email address"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="edit-candidate-phone" className="text-white/90">Phone</Label>
+                  <Input
+                    id="edit-candidate-phone"
+                    value={editingCandidate.Phno || ""}
+                    onChange={(e) => setEditingCandidate({ ...editingCandidate, Phno: e.target.value })}
+                    className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    placeholder="Enter phone number"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="edit-candidate-resume" className="text-white/90">Resume URL</Label>
+                  <Input
+                    id="edit-candidate-resume"
+                    value={editingCandidate.Resume || ""}
+                    onChange={(e) => setEditingCandidate({ ...editingCandidate, Resume: e.target.value })}
+                    className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    placeholder="https://example.com/resume.pdf"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="edit-candidate-portfolio" className="text-white/90">Portfolio URL</Label>
+                  <Input
+                    id="edit-candidate-portfolio"
+                    value={editingCandidate.Portfolio || ""}
+                    onChange={(e) => setEditingCandidate({ ...editingCandidate, Portfolio: e.target.value })}
+                    className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    placeholder="https://portfolio.example.com"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="edit-candidate-linkedin" className="text-white/90">LinkedIn URL</Label>
+                  <Input
+                    id="edit-candidate-linkedin"
+                    value={editingCandidate.Linkedin || ""}
+                    onChange={(e) => setEditingCandidate({ ...editingCandidate, Linkedin: e.target.value })}
+                    className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                    placeholder="https://linkedin.com/in/username"
+                  />
+                </div>
+              </div>
+              
+              <div className="flex gap-3 pt-6">
+                <Button
+                  onClick={cancelCandidateEdit}
+                  variant="ghost"
+                  className="flex-1 border border-white/20 text-white hover:bg-white/10 bg-transparent"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={saveCandidateEdit}
+                  className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-blue-500/25"
+                >
+                  Save Changes
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
