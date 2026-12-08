@@ -82,11 +82,11 @@ export default function Pricing() {
             >
               <h3 className="text-2xl font-bold text-white mb-6">{plan.name}</h3>
               <a
-                href="mailto:rishi@saleslift.in"
+                href="/onboard"
                 className="bg-[#00172B]/80 backdrop-blur-xl border border-white/30 text-white font-semibold px-4 py-2 text-sm w-full text-center hover:bg-[#00172B]/90 rounded-full flex items-center justify-center gap-2 transition-all duration-300"
               >
                 <Mail size={16} />
-                Contact Us
+                Get Started
               </a>
 
               {/* features */}

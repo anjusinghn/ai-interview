@@ -3,22 +3,11 @@
 import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
-import { Mail, Send } from "lucide-react"
-import { Patrick_Hand } from "next/font/google"
-
-const emailHand = Patrick_Hand({ subsets: ["latin"], weight: "400" })
+import { Send } from "lucide-react"
 
 export default function FinalCTA() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
-
-  const openCalendly = () => {
-    if (typeof window !== 'undefined' && (window as any).Calendly) {
-      (window as any).Calendly.initPopupWidget({
-        url: 'https://calendly.com/rishivhavle21/15-mins-demo',
-      })
-    }
-  }
 
   return (
     <section className="relative py-20 md:py-28 overflow-hidden ocean-bg" ref={ref}>
@@ -54,16 +43,12 @@ export default function FinalCTA() {
             Let AI handle candidate screening while you focus on building your dream team.
           </p>
           <div className="flex items-center justify-center">
-            <button
-              onClick={openCalendly}
+            <a
+              href="/onboard"
               className="bg-[#00172B] border border-white/40 text-white px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#00172B]/90 rounded-lg"
             >
-              Book Demo
-            </button>
-          </div>
-          <div className="mt-6 md:mt-8 flex items-center justify-center gap-2 text-white/85">
-            <Mail className="w-4 h-4" />
-            <a href="mailto:rishi@saleslift.in" className={`${emailHand.className} hover:underline`}>rishi@saleslift.in</a>
+              Get Started
+            </a>
           </div>
         </motion.div>
       </div>

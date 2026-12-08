@@ -1,5 +1,3 @@
-import { Instagram, Linkedin, Mail } from "lucide-react"
-
 export default function Footer() {
   return (
     <footer className="relative bg-[#00172B]/80 text-white py-8 md:py-12">
@@ -74,11 +72,6 @@ export default function Footer() {
           <div className="flex items-center gap-2">
             <img src="/logo.svg" alt="SalesLift" width={20} height={20} />
             <p className="text-gray-400 text-xs md:text-sm">© 2024 Saleslift</p>
-          </div>
-          <div className="flex items-center space-x-3">
-            <a href="mailto:rishi@saleslift.in" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Mail size={16} /></a>
-            <a href="https://www.instagram.com/rishivhavle" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Instagram size={16} /></a>
-            <a href="https://www.linkedin.com/in/rishi-vhavle-35a166296/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Linkedin size={16} /></a>
           </div>
         </div>
       </div>

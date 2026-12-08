@@ -50,14 +50,6 @@ function FloatingPaths({ position }: { position: number }) {
 export default function Hero() {
   const words = "Your AI Recruiter That Works 24/7".split(" ")
 
-  const openCalendly = () => {
-    if (typeof window !== 'undefined' && (window as any).Calendly) {
-      (window as any).Calendly.initPopupWidget({
-        url: 'https://calendly.com/rishivhavle21/15-mins-demo'
-      });
-    }
-  };
-
   
 
   return (
@@ -169,13 +161,6 @@ export default function Hero() {
             transition={{ delay: 1.2, duration: 0.6, ease: "easeOut" }}
             className="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center w-full max-w-xl mx-auto px-4"
           >
-            
-            <button
-              className="bg-[#00172B] border border-white/40 text-white px-4 py-3 text-sm font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#00172B]/90 rounded-lg w-full sm:flex-1 sm:max-w-[200px]"
-              onClick={openCalendly}
-            >
-              Book Demo
-            </button>
             <a
               href="/onboard"
               className="bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold px-4 py-3 text-sm rounded-full hover:bg-white/20 hover:-translate-y-0.5 transition-all duration-200 w-full sm:flex-1 sm:max-w-[200px] text-center"
